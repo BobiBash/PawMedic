@@ -11,7 +11,6 @@ from .forms import (
 from .views import PawMedicPasswordResetView
 
 urlpatterns = [
-    path('register/', views.RegisterOptionsView.as_view(), name='register'),
     path('register-user/', views.RegisterView.as_view(), name='register_user'),
     path('register-vet/', views.RegisterVetView.as_view(), name='register_vet'),
     path('login/', views.LoginUserView.as_view(), name='login'),

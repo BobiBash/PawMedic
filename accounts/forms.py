@@ -30,8 +30,14 @@ class RegistrationForm(UserCreationForm):
         super().__init__(*args, **kwargs)
         self.role = role
 
+        input_classes = (
+            "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
+            "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
+            "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
+        )
         for field in self.fields:
-            self.fields[field].widget.attrs["class"] = "outline-none w-60"
+            css = f"{input_classes} pr-11" if field in ("password1", "password2") else input_classes
+            self.fields[field].widget.attrs["class"] = css
             self.fields[field].help_text = None
             self.fields[field].error_messages = {
                 "required": f"This field is required.",
@@ -54,8 +60,13 @@ class VetProfileForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        input_classes = (
+            "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
+            "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
+            "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
+        )
         for field in self.fields:
-            self.fields[field].widget.attrs["class"] = "outline-none w-60"
+            self.fields[field].widget.attrs["class"] = input_classes
             self.fields[field].help_text = None
             self.fields[field].error_messages = {
                 "required": f"This field is required.",
@@ -69,9 +80,7 @@ class VetProfileForm(forms.ModelForm):
             "bio": forms.Textarea(
                 attrs={
                     "rows": 6,
-                    "cols": 25,
                     "style": "resize:none",
-                    "class": "focus:outline-none",
                 }
             ),
             "years_of_experience": forms.NumberInput(attrs={}),

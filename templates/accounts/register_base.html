@@ -2,68 +2,86 @@
 {% load static %}
 
 {% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/errorstyling.css' %}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@26.7.6/build/css/intlTelInput.css">
 <style>
+    @media (prefers-reduced-motion: reduce) {
+        .login-reveal {
+            animation: none !important;
+        }
+    }
     .iti__dropdown-content {
         width: 228px !important;
     }
 </style>
 {% endblock %}
-{% block content %}
-<form method="post" novalidate class="container mx-auto px-4 py-8">
-    <div class="flex flex-col justify-center align-middle w-120 items-center gap-4 mx-auto bg-white p-12 rounded shadow">
-        <h1 class="text-2xl font-semibold mb-8">Sign up</h1>
-        {% csrf_token %}
-        <div class="mb-4 w-60" >
-            <label class="text-lg">{{ form.username.label }}</label>
-            <p class="border rounded-sm w-60 p-1">{{ form.username }}</p>
-            {{ form.username.errors }}
-        </div>
-        <div class="mb-4 w-60">
-            <label class="text-lg">{{ form.first_name.label }}</label>
-            <p class="border rounded-sm w-60 p-1">{{ form.first_name }}</p>
-            {{ form.first_name.errors }}
-        </div>
-        <div class="mb-4 w-60">
-            <label class="text-lg">{{ form.last_name.label }}</label>
-            <p class="border rounded-sm w-60 p-1">{{ form.last_name }}</p>
-            {{ form.last_name.errors }}
-        </div>
-        <div class="mb-4 w-60">
-            <label class="text-lg">{{ form.email.label }}</label>
-            <p class="border rounded-sm w-60 p-1">{{ form.email }}</p>
-            {{ form.email.errors }}
-        </div>
-        <div class="flex flex-col items-start mb-2 w-60">
-            <label class="text-lg">{{ form.password1.label }}</label>
-            <div class="border rounded-sm w-60 p-1 flex">
-                {{ form.password1 }}
-                <button id="TogglePassword" type="button">
-                    <i id="pass-icon" class="fa-solid fa-eye"></i>
-                </button>
-            </div>
-            {{ form.password1.errors }}
-        </div>
-        <div class="mb-4 w-60">
-            <label class="text-lg">{{ form.password2.label }}</label>
-            <div class="border rounded-sm w-60 p-1 flex">
-                {{ form.password2 }}
-                <button id="TogglePassword2" type="button">
-                    <i id="pass-icon2" class="fa-solid fa-eye"></i>
-                </button>
-            </div>
-            <p>{{ form.password2.errors }}</p>
-        </div>
-        <div class="mb-4 w-60">
-            <label class="text-lg">{{ form.phone.label }}</label>
-            <p class="border rounded-sm w-60 p-1">{{ form.phone }}</p>
-            {{ form.phone.errors }}
-        </div>
-        {% block extra_fields %}{% endblock %}
 
-         <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded">Register</button>
-    </div>
-</form>
+{% block content %}
+<div class="relative isolate w-full">
+
+    <form method="post" novalidate class="relative mx-auto w-full max-w-300 px-4 py-8">
+        <div class="login-reveal animate-fade-in flex w-full max-w-130 flex-col items-start rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8 lg:p-12">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Create your account</p>
+            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Sign up</h1>
+
+            {% csrf_token %}
+            <div class="mt-8 flex w-full flex-col gap-5">
+                <div class="w-full">
+                    <label for="{{ form.username.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+                <div class="w-full">
+                    <label for="{{ form.first_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.first_name.label }}</label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+                <div class="w-full">
+                    <label for="{{ form.last_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.last_name.label }}</label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+                <div class="w-full">
+                    <label for="{{ form.email.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+                <div class="w-full">
+                    <label for="{{ form.password1.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.password1.label }}</label>
+                    <div class="relative">
+                        {{ form.password1 }}
+                        <button id="TogglePassword" type="button" aria-label="Show or hide password" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-emerald-700 transition hover:text-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                            <i id="pass-icon" class="fa-solid fa-eye text-sm" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    {{ form.password1.errors }}
+                </div>
+                <div class="w-full">
+                    <label for="{{ form.password2.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.password2.label }}</label>
+                    <div class="relative">
+                        {{ form.password2 }}
+                        <button id="TogglePassword2" type="button" aria-label="Show or hide password" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-emerald-700 transition hover:text-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                            <i id="pass-icon2" class="fa-solid fa-eye text-sm" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    {{ form.password2.errors }}
+                </div>
+                <div class="w-full">
+                    <label for="{{ form.phone.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.phone.label }}</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+                {% block extra_fields %}{% endblock %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="mt-5 w-full">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <button type="submit" class="mt-7 w-full rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">Register</button>
+        </div>
+    </form>
+</div>
 <script src="{% static 'password_eye.js' %}"></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@26.7.6/build/js/intlTelInput.min.js"></script>
 <script>

@@ -95,14 +95,6 @@ class RegisterVetView(View):
 
         return render(request, self.template_name, context)
 
-class RegisterOptionsView(TemplateView):
-    template_name = 'accounts/register.html'
-
-    def dispatch(self, request, *args, **kwargs):
-        if request.user.is_authenticated:
-            return redirect('home')
-        return super().dispatch(request, *args, **kwargs)
-
 class LoginUserView(LoginView):
     template_name = 'accounts/login.html'
     form_class = LoginForm
