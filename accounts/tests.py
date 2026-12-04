@@ -1,5 +1,9 @@
-from django.test import TestCase
+import re
+
 from django.core.exceptions import ValidationError
+from django.template.loader import render_to_string
+from django.test import RequestFactory, SimpleTestCase, TestCase
+from django.urls import reverse
 from accounts.models import PawMedicUser, VetProfile, EmailConfirmation
 from accounts.choices import PawMedicUserType
 from accounts.forms import RegistrationForm, VetProfileForm, LoginForm
@@ -128,3 +132,54 @@ class LoginFormTest(TestCase):
         form = LoginForm(data={"username": "testuser", "password": "testpass"})
         self.assertFalse(form.is_valid())
         self.assertIn("__all__", form.errors)
+
+
+class EmailConfirmationPageTest(SimpleTestCase):
+    """The post-signup "check your inbox" interstitial served by `needed-email-confirmation`."""
+
+    template_name = "accounts/email_confirmation.html"
+
+    def render_page(self):
+        request = RequestFactory().get(reverse("needed-email-confirmation"))
+        return render_to_string(self.template_name, request=request)
+
+    def cta_pattern(self, url_name, label):
+        return r'<a[^>]*href="%s"[^>]*>\s*%s\s*</a>' % (
+            re.escape(reverse(url_name)),
+            re.escape(label),
+        )
+
+    def test_shows_confirm_your_email_heading_and_paw_icon(self):
+        html = self.render_page()
+        self.assertIn("Confirm your email", html)
+        self.assertIn("fas fa-paw", html)
+
+    def test_explains_the_confirmation_link_and_spam_folder(self):
+        html = self.render_page()
+        self.assertIn("confirmation link", html)
+        self.assertIn("spam folder", html)
+
+    def test_links_to_login_and_home(self):
+        html = self.render_page()
+        self.assertRegex(html, self.cta_pattern("login", "Go to login"))
+        self.assertRegex(html, self.cta_pattern("home", "Back to home"))
+
+
+class SuccessfulEmailConfirmationPageTest(SimpleTestCase):
+    """The post-confirmation landing page served by `successful-email-confirmation`."""
+
+    template_name = "accounts/successful_email_confirmation.html"
+
+    def render_page(self):
+        request = RequestFactory().get(reverse("successful-email-confirmation"))
+        return render_to_string(self.template_name, request=request)
+
+    def test_shows_success_heading_and_check_icon(self):
+        html = self.render_page()
+        self.assertIn("Email confirmed", html)
+        self.assertIn("fa-circle-check", html)
+
+    def test_links_to_login_and_home(self):
+        html = self.render_page()
+        self.assertRegex(html, r'<a[^>]*href="%s"[^>]*>\s*Go to login\s*</a>' % re.escape(reverse("login")))
+        self.assertRegex(html, r'<a[^>]*href="%s"[^>]*>\s*Back to home\s*</a>' % re.escape(reverse("home")))
