@@ -1,16 +1,22 @@
+from django import forms
 from django.contrib.auth.forms import (
-    UserCreationForm,
     AuthenticationForm,
-    UserChangeForm,
-    PasswordResetForm,
     PasswordChangeForm,
+    PasswordResetForm,
     SetPasswordForm,
+    UserCreationForm,
 )
 from django.core.exceptions import ValidationError
-from django import forms
-from .mixins import PasswordValidationMixin, AnonymousRequiredMixin
+
+from .mixins import AnonymousRequiredMixin, PasswordValidationMixin
 from .models import PawMedicUser, VetProfile
 from .validators import validate_password_strength, validate_username_taken
+
+INPUT_CLASSES = (
+    "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
+    "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
+    "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
+)
 
 
 class RegistrationForm(UserCreationForm):
@@ -36,11 +42,15 @@ class RegistrationForm(UserCreationForm):
             "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
         )
         for field in self.fields:
-            css = f"{input_classes} pr-11" if field in ("password1", "password2") else input_classes
+            css = (
+                f"{input_classes} pr-11"
+                if field in ("password1", "password2")
+                else input_classes
+            )
             self.fields[field].widget.attrs["class"] = css
             self.fields[field].help_text = None
             self.fields[field].error_messages = {
-                "required": f"This field is required.",
+                "required": "This field is required.",
             }
 
         self.fields["phone"].required = False
@@ -69,7 +79,7 @@ class VetProfileForm(forms.ModelForm):
             self.fields[field].widget.attrs["class"] = input_classes
             self.fields[field].help_text = None
             self.fields[field].error_messages = {
-                "required": f"This field is required.",
+                "required": "This field is required.",
             }
 
     class Meta:
@@ -94,7 +104,7 @@ class LoginForm(AuthenticationForm):
     }
 
     def __init__(self, *args, **kwargs):
-        super(LoginForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
         input_classes = (
             "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
@@ -130,6 +140,7 @@ class PawMedicUserPasswordReset(PasswordResetForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        self.fields["email"].widget.attrs["class"] = INPUT_CLASSES
         self.fields["email"].error_messages = {
             "required": "Please enter your email address to reset your password.",
             "invalid": "Please enter a valid email address.",
@@ -148,6 +159,8 @@ class PawMedicPasswordResetForm(AnonymousRequiredMixin, SetPasswordForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        for field in ("new_password1", "new_password2"):
+            self.fields[field].widget.attrs["class"] = f"{INPUT_CLASSES} pr-11"
         self.fields["new_password1"].validators = []
 
         self.fields["new_password1"].error_messages = {
@@ -175,4 +188,8 @@ class PawMedicPasswordResetForm(AnonymousRequiredMixin, SetPasswordForm):
 
 
 class PawMedicPasswordChangeForm(PasswordValidationMixin, PasswordChangeForm):
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in ("old_password", "new_password1", "new_password2"):
+            self.fields[field].widget.attrs["class"] = f"{INPUT_CLASSES} pr-11"

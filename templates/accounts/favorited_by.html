@@ -1,35 +1,37 @@
 {% extends 'accounts/profile_card.html' %}
 
 {% block content %}
-    <h1 class="mb-10 h-10 justify-center text-3xl font-bold">Users who favorited you</h1>
-    <div>
+<div class="mx-auto my-10 w-full max-w-4xl">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Saved</p>
+    <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Users who favorited you</h1>
+    <div aria-hidden="true" class="mt-3 mb-8 h-1 w-16 rounded-full bg-lime-400"></div>
+    <div class="flex flex-col gap-4">
         {% for object in object_list %}
-            <div class="border flex rounded-sm bg-white">
-                <div class="flex flex-col p-2">
-                    <div class="flex text-xl font-semibold gap-2 capitalize">
-                        <p>{{ object.owner.get_full_name }}</p>
+            <div class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
+                <div class="flex flex-col gap-1">
+                    <p class="text-xl font-semibold capitalize text-emerald-950">{{ object.owner.get_full_name }}</p>
+                    <div class="flex items-center gap-2 text-sm">
+                        <label class="font-semibold text-emerald-900">Email:</label>
+                        <p class="text-emerald-800/80">{{ object.owner.email }}</p>
                     </div>
-                    <div class="flex gap-2 items-center">
-                        <label class="font-semibold text-lg">Email:</label>
-                        <p>{{ object.owner.email }}</p>
-                    </div>
-                    <div class="flex gap-2 items-center">
-                        <label class="font-semibold text-lg">Phone Number:</label>
-                        <p>{{ object.owner.phone }}</p>
+                    <div class="flex items-center gap-2 text-sm">
+                        <label class="font-semibold text-emerald-900">Phone number:</label>
+                        <p class="text-emerald-800/80">{{ object.owner.phone }}</p>
                     </div>
                 </div>
             </div>
-          <div class="flex justify-center mx-auto gap-2 mt-5">
-            {% if page_obj.has_previous %}
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=1">First</a>
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.prev_page_number }}">Previous</a>
-              {% endif %}
-              Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-              {% if page_obj.has_next %}
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.next_page_number }}">Next</a>
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=last">Last</a>
-            {% endif %}
-          </div>
         {% endfor %}
     </div>
+    <div class="mx-auto mt-5 flex justify-center gap-2 text-sm">
+        {% if page_obj.has_previous %}
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=1">First</a>
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.prev_page_number }}">Previous</a>
+        {% endif %}
+        <span class="px-2 py-1 text-emerald-800/80">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.next_page_number }}">Next</a>
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=last">Last</a>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

@@ -4,17 +4,16 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0013_service_vetprofile_services'),
+        ("accounts", "0013_service_vetprofile_services"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='vetprofile',
-            name='services',
+            model_name="vetprofile",
+            name="services",
         ),
         migrations.DeleteModel(
-            name='Service',
+            name="Service",
         ),
     ]

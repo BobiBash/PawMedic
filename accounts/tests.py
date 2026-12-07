@@ -1,12 +1,12 @@
 import re
 
-from django.core.exceptions import ValidationError
 from django.template.loader import render_to_string
 from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
-from accounts.models import PawMedicUser, VetProfile, EmailConfirmation
+
 from accounts.choices import PawMedicUserType
-from accounts.forms import RegistrationForm, VetProfileForm, LoginForm
+from accounts.forms import LoginForm, RegistrationForm, VetProfileForm
+from accounts.models import PawMedicUser, VetProfile
 
 
 class PawMedicUserModelTest(TestCase):
@@ -181,5 +181,13 @@ class SuccessfulEmailConfirmationPageTest(SimpleTestCase):
 
     def test_links_to_login_and_home(self):
         html = self.render_page()
-        self.assertRegex(html, r'<a[^>]*href="%s"[^>]*>\s*Go to login\s*</a>' % re.escape(reverse("login")))
-        self.assertRegex(html, r'<a[^>]*href="%s"[^>]*>\s*Back to home\s*</a>' % re.escape(reverse("home")))
+        self.assertRegex(
+            html,
+            r'<a[^>]*href="%s"[^>]*>\s*Go to login\s*</a>'
+            % re.escape(reverse("login")),
+        )
+        self.assertRegex(
+            html,
+            r'<a[^>]*href="%s"[^>]*>\s*Back to home\s*</a>'
+            % re.escape(reverse("home")),
+        )

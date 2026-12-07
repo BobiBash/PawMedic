@@ -1,7 +1,8 @@
 from django.test import TestCase
+
 from accounts.models import PawMedicUser
-from forum.models import ForumPost, Comment
 from forum.forms import ForumCommentForm
+from forum.models import Comment, ForumPost
 
 
 class ForumPostModelTest(TestCase):

@@ -1,21 +1,22 @@
+import cloudinary.uploader
 from django.conf import settings
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.tokens import default_token_generator
-from django.contrib.auth.views import LoginView, PasswordResetView, LogoutView
+from django.contrib.auth.views import LoginView, PasswordResetView
 from django.core.mail import send_mail
-from django.shortcuts import render, redirect, get_object_or_404
-from django.urls import reverse_lazy, reverse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse, reverse_lazy
 from django.views import View
 from django.views.generic import (
     CreateView,
-    TemplateView, ListView,
+    ListView,
+    TemplateView,
 )
-import cloudinary.uploader
-from .choices import PawMedicUserType
-from .forms import RegistrationForm, LoginForm, VetProfileForm
-from .mixins import AnonymousRequiredMixin
-from .models import EmailConfirmation, VetProfile, FavoriteVet
 
+from .choices import PawMedicUserType
+from .forms import LoginForm, RegistrationForm, VetProfileForm
+from .mixins import AnonymousRequiredMixin
+from .models import EmailConfirmation, FavoriteVet, VetProfile
 
 # Create your views here.
 
@@ -83,10 +84,10 @@ class RegisterVetView(View):
 
             vet_profile = vet_form.save(commit=False)
             vet_profile.user = user
-            photo = request.FILES.get('photo')
+            photo = request.FILES.get("photo")
             if photo:
                 result = cloudinary.uploader.upload(photo)
-                vet_profile.photo = result['public_id']
+                vet_profile.photo = result["public_id"]
             vet_profile.save()
 
             return redirect("confirm-vet")
@@ -95,10 +96,11 @@ class RegisterVetView(View):
 
         return render(request, self.template_name, context)
 
+
 class LoginUserView(LoginView):
-    template_name = 'accounts/login.html'
+    template_name = "accounts/login.html"
     form_class = LoginForm
-    next_page = 'home'
+    next_page = "home"
 
 
 class ConfirmEmailView(View):
@@ -108,7 +110,7 @@ class ConfirmEmailView(View):
         user.is_active = True
         user.save()
         confirmation.delete()
-        return redirect('successful-email-confirmation')
+        return redirect("successful-email-confirmation")
 
 
 class UserProfileView(LoginRequiredMixin, TemplateView):
@@ -135,12 +137,13 @@ class VetProfileView(LoginRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         user = self.request.user
         vet = user.vet_profile
-        context['profile'] = user
-        context['vet'] = vet
+        context["profile"] = user
+        context["vet"] = vet
         return context
 
+
 class PawMedicPasswordResetView(AnonymousRequiredMixin, PasswordResetView):
-    template_name = 'accounts/password_reset_form.html'
+    template_name = "accounts/password_reset_form.html"
 
 
 class UpdateProfilePhotoView(LoginRequiredMixin, View):
@@ -151,12 +154,13 @@ class UpdateProfilePhotoView(LoginRequiredMixin, View):
 
     def post(self, request):
         vet = request.user.vet_profile
-        photo = request.FILES.get('photo')
+        photo = request.FILES.get("photo")
         if photo:
             result = cloudinary.uploader.upload(photo)
-            vet.photo = result['public_id']
+            vet.photo = result["public_id"]
             vet.save()
-        return redirect('vet-profile')
+        return redirect("vet-profile")
+
 
 class UpdateProfileBioView(LoginRequiredMixin, View):
     def dispatch(self, request, *args, **kwargs):
@@ -166,12 +170,12 @@ class UpdateProfileBioView(LoginRequiredMixin, View):
 
     def post(self, request):
         vet = request.user.vet_profile
-        vet.bio = request.POST.get('bio')
+        vet.bio = request.POST.get("bio")
         vet.save()
-        return redirect('vet-profile')
+        return redirect("vet-profile")
+
 
 class AddFavoriteVet(LoginRequiredMixin, View):
-
     def post(self, request, pk):
         owner_id = request.user.id
         print(pk)
@@ -181,21 +185,18 @@ class AddFavoriteVet(LoginRequiredMixin, View):
         if favorite:
             favorite.delete()
         else:
-            FavoriteVet.objects.create(
-                owner_id=owner_id,
-                vet_id=vet.pk
-            )
+            FavoriteVet.objects.create(owner_id=owner_id, vet_id=vet.pk)
 
-        return redirect('vets-detail', slug=vet.slug, pk=vet.pk)
+        return redirect("vets-detail", slug=vet.slug, pk=vet.pk)
 
 
 class UserFavorites(LoginRequiredMixin, ListView):
     model = FavoriteVet
-    template_name = 'accounts/favorite_vets.html'
+    template_name = "accounts/favorite_vets.html"
     paginate_by = 10
 
 
 class VetFavoritedBy(LoginRequiredMixin, ListView):
     model = FavoriteVet
-    template_name = 'accounts/favorited_by.html'
+    template_name = "accounts/favorited_by.html"
     paginate_by = 10

@@ -1,9 +1,10 @@
-from django.test import TestCase
-from django.core.exceptions import ValidationError
 from datetime import date, timedelta
+
+from django.test import TestCase
+
 from accounts.models import PawMedicUser
-from pets.models import Pet
 from pets.forms import PetForm
+from pets.models import Pet
 
 
 class PetModelTest(TestCase):

@@ -6,38 +6,55 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('forum', '0005_alter_comment_author_alter_forumpost_author_and_more'),
+        ("forum", "0005_alter_comment_author_alter_forumpost_author_and_more"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Tag',
+            name="Tag",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=50, unique=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=50, unique=True)),
             ],
         ),
         migrations.AddField(
-            model_name='forumpost',
-            name='created_on',
-            field=models.DateField(auto_now_add=True, default=django.utils.timezone.now),
+            model_name="forumpost",
+            name="created_on",
+            field=models.DateField(
+                auto_now_add=True, default=django.utils.timezone.now
+            ),
             preserve_default=False,
         ),
         migrations.AddField(
-            model_name='forumpost',
-            name='updated_on',
+            model_name="forumpost",
+            name="updated_on",
             field=models.DateField(auto_now=True),
         ),
         migrations.AlterField(
-            model_name='forumpost',
-            name='content',
-            field=models.TextField(validators=[django.core.validators.MinLengthValidator(30, message='Content needs to be at least 30 characters long.')]),
+            model_name="forumpost",
+            name="content",
+            field=models.TextField(
+                validators=[
+                    django.core.validators.MinLengthValidator(
+                        30, message="Content needs to be at least 30 characters long."
+                    )
+                ]
+            ),
         ),
         migrations.AddField(
-            model_name='forumpost',
-            name='tags',
-            field=models.ManyToManyField(blank=True, related_name='posts', to='forum.tag'),
+            model_name="forumpost",
+            name="tags",
+            field=models.ManyToManyField(
+                blank=True, related_name="posts", to="forum.tag"
+            ),
         ),
     ]

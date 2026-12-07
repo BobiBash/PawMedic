@@ -1,6 +1,4 @@
-import time
 from datetime import datetime
-from time import strftime, strptime
 
 from django.utils.dateparse import parse_datetime
 
@@ -11,9 +9,10 @@ def posted_time_ago(value):
     now = datetime.now()
     print(now - value)
 
+
 current_time = datetime.now()
 # print(current_time)
-test_time = '2026-04-05 23:05:00.000000'
+test_time = "2026-04-05 23:05:00.000000"
 formatted_time = parse_datetime(test_time)
 # print(formatted_time)
 diff = current_time - formatted_time
@@ -34,8 +33,6 @@ elif hours < 24:
 elif days < 7:
     print(f"Days ago: {int(days)}")
 else:
-    print(f'Weeks ago: {int(weeks)}')
+    print(f"Weeks ago: {int(weeks)}")
 
 # posted_time_ago(formatted_time)
-
-

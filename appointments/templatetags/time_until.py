@@ -26,4 +26,3 @@ def time_until(value):
         return f"{int(days)} days"
     else:
         return f"{int(weeks)} weeks"
-

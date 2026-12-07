@@ -1,28 +1,33 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    {% block header %}{% endblock %}
-    <form method="post" novalidate>
-        {% csrf_token %}
-        <div class="flex flex-col gap-4">
-            <div>
-                <label>{{ form.title.label }}</label>
-                <p>{{ form.title }}</p>
-                {{ form.title.errors }}
-            </div>
-            <div>
-                <label>{{ form.tags.label }}</label>
-                <p>{{ form.tags }}</p>
-                {{ form.tags.errors }}
-            </div>
-            <div>
-                <label>{{ form.content.label }}</label>
-                <p>{{ form.content }}</p>
-                {{ form.content.errors }}
-            </div>
-            <div class="flex justify-center">
-                {% block buttons %}{% endblock %}
-            </div>
+<div class="relative isolate w-full">
+    <div class="mx-auto w-full max-w-300 px-4 py-8">
+        <div class="flex w-full max-w-130 flex-col items-start rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8 lg:p-12">
+            {% block header %}{% endblock %}
+
+            <form method="post" novalidate class="mt-8 flex w-full flex-col gap-5">
+                {% csrf_token %}
+                <div class="w-full">
+                    <label for="{{ form.title.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.title.label }}</label>
+                    {{ form.title }}
+                    {{ form.title.errors }}
+                </div>
+                <fieldset class="w-full">
+                    <legend class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.tags.label }}</legend>
+                    {{ form.tags }}
+                    {{ form.tags.errors }}
+                </fieldset>
+                <div class="w-full">
+                    <label for="{{ form.content.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.content.label }}</label>
+                    {{ form.content }}
+                    {{ form.content.errors }}
+                </div>
+                <div class="mt-2 flex w-full flex-wrap justify-center gap-2">
+                    {% block buttons %}{% endblock %}
+                </div>
+            </form>
         </div>
-    </form>
+    </div>
+</div>
 {% endblock %}

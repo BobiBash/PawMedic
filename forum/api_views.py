@@ -1,5 +1,4 @@
 from rest_framework.views import APIView
 
 
-class SearchAPI(APIView):
-    ...
+class SearchAPI(APIView): ...

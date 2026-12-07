@@ -6,25 +6,42 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0009_delete_vetprofile'),
+        ("accounts", "0009_delete_vetprofile"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='VetProfile',
+            name="VetProfile",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('specialization', models.CharField(max_length=100)),
-                ('years_of_experience', models.IntegerField()),
-                ('bio', models.TextField()),
-                ('photo', models.ImageField(blank=True, null=True, upload_to='vet_photos/')),
-                ('is_published', models.BooleanField(default=False)),
-                ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='vet_profile', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("specialization", models.CharField(max_length=100)),
+                ("years_of_experience", models.IntegerField()),
+                ("bio", models.TextField()),
+                (
+                    "photo",
+                    models.ImageField(blank=True, null=True, upload_to="vet_photos/"),
+                ),
+                ("is_published", models.BooleanField(default=False)),
+                (
+                    "user",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="vet_profile",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
         migrations.DeleteModel(
-            name='UserProfile',
+            name="UserProfile",
         ),
     ]

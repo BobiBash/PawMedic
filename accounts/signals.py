@@ -1,8 +1,10 @@
-from django.db.models.signals import post_migrate, post_save
-from django.contrib.auth.models import Group, Permission
+from django.contrib.auth.models import Group
+from django.db.models.signals import post_save
 from django.dispatch import receiver
-from .models import PawMedicUser
+
 from .choices import PawMedicUserType
+from .models import PawMedicUser
+
 
 @receiver(post_save, sender=PawMedicUser)
 def assign_user_to_group(sender, instance, created, **kwargs):

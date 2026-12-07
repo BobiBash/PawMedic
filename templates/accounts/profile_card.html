@@ -2,45 +2,43 @@
 
 
 {% block content %}
-<div class="m-10 rounded-sm w-xl h-fit gap-4 bg-white shadow-2xl">
+<div class="mx-auto my-10 w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
     <!-- Top Section -->
     <div class="flex flex-col">
-        <div class="flex gap-4 px-8 py-4 border-b border-gray-500">
+        <div class="flex gap-4 border-b border-gray-200 px-2 py-4">
             <form method="POST" action="{% url 'update-vet-photo' %}" enctype="multipart/form-data" class="flex flex-col gap-2">
                 {% csrf_token %}
                 {% block profile_pic %}{% endblock %}
                 {% block change_pic_button %}{% endblock %}
             </form>
-            <div class="flex flex-col gap-2 mt-5">
-                <div class="flex flex-row text-2xl">
-                    <p>{{ user.username }}</p>
-                </div>
-                <div class="flex flex-row gap-2">
-                    <label class="font-light">Joined On </label>
-                    <p>{{ user.date_joined|date:"d/m/Y" }}</p>
+            <div class="mt-5 flex flex-col gap-2">
+                <p class="text-2xl font-bold text-emerald-950">{{ user.username }}</p>
+                <div class="flex flex-row gap-2 text-sm">
+                    <label class="font-semibold text-emerald-900">Joined on</label>
+                    <p class="text-emerald-800/80">{{ user.date_joined|date:"d/m/Y" }}</p>
                 </div>
             </div>
         </div>
     <!-- Middle Section -->
-        <h1 class="text-gray-400 text-lg ml-8 mt-5">Account</h1>
-        <div class="px-8 py-4">
-            <div class="grid grid-cols-2 gap-2 border-b py-2 border-gray-300">
-                        <div class="flex flex-row gap-2">
-                <label class="font-light">First Name </label>
-                <p>{{ user.first_name }}</p>
-                </div>
-                    <div class="flex flex-row gap-2">
-                    <label class="font-light">Last Name </label>
-                    <p>{{ user.last_name }}</p>
+        <h1 class="ml-2 mt-5 text-lg font-bold text-emerald-950">Account</h1>
+        <div class="px-2 py-4">
+            <div class="grid grid-cols-2 gap-2 border-b border-gray-200 py-2">
+                <div class="flex flex-row gap-2">
+                    <label class="text-sm font-semibold text-emerald-900">First name</label>
+                    <p class="text-emerald-800/80">{{ user.first_name }}</p>
                 </div>
                 <div class="flex flex-row gap-2">
-                    <label class="font-light">Email </label>
-                    <p>{{ user.email }}</p>
+                    <label class="text-sm font-semibold text-emerald-900">Last name</label>
+                    <p class="text-emerald-800/80">{{ user.last_name }}</p>
                 </div>
-                <div class="flex flex-row gap-2 mb-6">
-                    <label class="font-light">Phone Number </label>
+                <div class="flex flex-row gap-2">
+                    <label class="text-sm font-semibold text-emerald-900">Email</label>
+                    <p class="text-emerald-800/80">{{ user.email }}</p>
+                </div>
+                <div class="mb-6 flex flex-row gap-2">
+                    <label class="text-sm font-semibold text-emerald-900">Phone number</label>
                     {% if user.phone %}
-                        <p>{{ user.phone }}</p>
+                        <p class="text-emerald-800/80">{{ user.phone }}</p>
                     {% else %}
                         <p></p>
                     {% endif %}
@@ -50,13 +48,12 @@
     <!-- Bottom Section -->
         {% block vet_bottom_section %}
         {% endblock %}
-         <footer class="flex my-4 mx-6 justify-between">
+         <footer class="flex my-4 mx-2 justify-between border-t border-gray-200 pt-4">
             {% block publish_button %}
             {% endblock %}
-            <form method="post" action="{% url 'logout' %}"
-            class=" bg-slate-400 flex border py-1 px-2 rounded-sm w-fit">
+            <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit" class="hover:cursor-pointer">Logout</button>
+            <button type="submit" class="rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50">Logout</button>
             </form>
         </footer>
     </div>

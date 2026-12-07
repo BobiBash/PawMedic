@@ -4,13 +4,12 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0008_pawmedicuser_profile_picture_userprofile_vetprofile'),
+        ("accounts", "0008_pawmedicuser_profile_picture_userprofile_vetprofile"),
     ]
 
     operations = [
         migrations.DeleteModel(
-            name='VetProfile',
+            name="VetProfile",
         ),
     ]

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from accounts.models import VetProfile, PawMedicUser
+from accounts.models import PawMedicUser
 
 
 class VetSerializer(serializers.ModelSerializer):
@@ -9,7 +9,7 @@ class VetSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = PawMedicUser
-        fields = ['slug', 'vet_id', 'first_name', 'last_name']
+        fields = ["slug", "vet_id", "first_name", "last_name"]
 
     def get_slug(self, obj):
         return obj.vet_profile.slug

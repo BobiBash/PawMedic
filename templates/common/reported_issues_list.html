@@ -1,41 +1,64 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <div class="flex flex-col gap-2">
-        {% for issue in issues_list %}
-            <a href="{% url 'reported-issue-detail' pk=issue.id %}" class="flex border border-red-500 cursor-pointer rounded-sm p-1 gap-2 w-md justify-items-stretch">
-                <div class="flex flex-col w-xs border-r border-gray-400 p-1">
-                    <div class="flex">
-                        <label class="font-semibold">Title: </label>
-                        <p class="ms-1">{{ issue.title }}</p>
+    <div class="w-full max-w-5xl">
+        <header class="mb-6">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Moderator queue</p>
+            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Reported issues</h1>
+            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
+            <p class="mt-5 text-sm leading-relaxed text-emerald-800/80">
+                Open a report to review the details, then resolve it once the reporter has been answered.
+            </p>
+        </header>
+
+        <div class="flex flex-col gap-4">
+            {% for issue in issues_list %}
+                <a href="{% url 'reported-issue-detail' pk=issue.id %}"
+                   class="group flex w-full flex-col gap-3 rounded-2xl border-l-4 border-red-500 bg-white p-4 text-left shadow-lg ring-1 ring-gray-900/5 transition hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="flex min-w-0 flex-col gap-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">Open report</span>
+                            <h2 class="break-words text-base font-bold text-emerald-950">{{ issue.title }}</h2>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-semibold">#{{ issue.id }}</span>
                     </div>
-                    <div class="flex">
-                        <label class="font-semibold">Content: </label>
-                        <p class="ms-1 break-all line-clamp-2">{{ issue.issue }}</p>
+
+                    <p class="line-clamp-2 text-sm leading-relaxed break-all text-emerald-800/80">{{ issue.issue }}</p>
+
+                    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-gray-200 pt-3">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-user text-xs text-emerald-700" aria-hidden="true"></i>
+                                {{ issue.user.get_fullname }}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <i class="fas fa-calendar-day text-xs text-emerald-700" aria-hidden="true"></i>
+                                {{ issue.created_at }}
+                            </span>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:underline">
+                            Review
+                            <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1" aria-hidden="true"></i>
+                        </span>
                     </div>
+                </a>
+            {% empty %}
+                <div class="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
+                    <p class="text-sm leading-relaxed text-emerald-800/80">No issues have been reported yet.</p>
                 </div>
-                <div class="flex flex-col w-2xs justify-evenly text-md p-1">
-                    <div class="flex">
-                        <label class="font-semibold">Created by: </label>
-                        <p class="ms-1">{{ issue.user.get_fullname }}</p>
-                    </div>
-                   <div class="flex">
-                        <label class="font-semibold">Created at: </label>
-                        <p class="ms-1">{{ issue.created_at }}</p>
-                    </div>
-                </div>
-            </a>
-        {% endfor %}
-        <div class="inline mx-auto gap-2">
-            {% if page_obj.has_previous %}
-                <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=1">First</a>
-                <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.prev_page_number }}">Previous</a>
-            {% endif %}
-              Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-              {% if page_obj.has_next %}
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.next_page_number }}">Next</a>
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=last">Last</a>
-            {% endif %}
+            {% endfor %}
+
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+                {% if page_obj.has_previous %}
+                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=1">First</a>
+                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.prev_page_number }}">Previous</a>
+                {% endif %}
+                <span class="text-sm font-semibold text-emerald-900">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=last">Last</a>
+                {% endif %}
+            </div>
         </div>
     </div>
 {% endblock %}

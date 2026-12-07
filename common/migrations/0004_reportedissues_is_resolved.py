@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('common', '0003_reportedissues_created_at_alter_reportedissues_issue'),
+        ("common", "0003_reportedissues_created_at_alter_reportedissues_issue"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='reportedissues',
-            name='is_resolved',
+            model_name="reportedissues",
+            name="is_resolved",
             field=models.BooleanField(default=False),
         ),
     ]

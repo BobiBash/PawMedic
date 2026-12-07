@@ -3,6 +3,12 @@ from django.core.exceptions import ValidationError
 
 from .models import Pet
 
+INPUT_CLASSES = (
+    "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base "
+    "text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 "
+    "focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
+)
+
 
 class PetForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
@@ -15,16 +21,14 @@ class PetForm(forms.ModelForm):
             if is_editing and name in ["species", "date_of_birth"]:
                 field.widget.attrs.update(
                     {
-                        "class": "bg-gray-100 w-60 border rounded-sm p-1 focus:outline-none cursor-not-allowed",
+                        "class": f"{INPUT_CLASSES} cursor-not-allowed",
                         "readonly": "readonly",
                         "disabled": "disabled",
                     }
                 )
                 field.required = False
             else:
-                field.widget.attrs.update(
-                    {"class": "bg-white w-60 border rounded-sm p-1 focus:outline-none"}
-                )
+                field.widget.attrs.update({"class": INPUT_CLASSES})
 
     def clean_date_of_birth(self):
         date = self.cleaned_data.get("date_of_birth")

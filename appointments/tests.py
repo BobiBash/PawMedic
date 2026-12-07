@@ -1,8 +1,10 @@
-from django.test import TestCase
 from datetime import date, time
+
+from django.test import TestCase
+
 from accounts.models import PawMedicUser, VetProfile
+from appointments.models import Appointment, AppointmentSlot
 from pets.models import Pet
-from appointments.models import AppointmentSlot, Appointment
 
 
 class AppointmentSlotModelTest(TestCase):

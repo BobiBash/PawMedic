@@ -5,15 +5,16 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0002_alter_pawmedicuser_phone'),
+        ("accounts", "0002_alter_pawmedicuser_phone"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='pawmedicuser',
-            name='phone',
-            field=phonenumber_field.modelfields.PhoneNumberField(max_length=128, null=True, region=None, unique=True),
+            model_name="pawmedicuser",
+            name="phone",
+            field=phonenumber_field.modelfields.PhoneNumberField(
+                max_length=128, null=True, region=None, unique=True
+            ),
         ),
     ]

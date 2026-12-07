@@ -4,14 +4,13 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0010_vetprofile_delete_userprofile'),
+        ("accounts", "0010_vetprofile_delete_userprofile"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='pawmedicuser',
-            name='profile_picture',
+            model_name="pawmedicuser",
+            name="profile_picture",
         ),
     ]

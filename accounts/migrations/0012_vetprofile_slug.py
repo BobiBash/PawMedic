@@ -5,16 +5,17 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0011_remove_pawmedicuser_profile_picture'),
+        ("accounts", "0011_remove_pawmedicuser_profile_picture"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='vetprofile',
-            name='slug',
-            field=autoslug.fields.AutoSlugField(default=1, editable=False, populate_from='get_fullname', unique=True),
+            model_name="vetprofile",
+            name="slug",
+            field=autoslug.fields.AutoSlugField(
+                default=1, editable=False, populate_from="get_fullname", unique=True
+            ),
             preserve_default=False,
         ),
     ]

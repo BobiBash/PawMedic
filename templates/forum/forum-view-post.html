@@ -1,60 +1,71 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <div class="flex flex-col gap-4 items-center">
-        <div class="flex flex-col w-2xl border p-4 m-8 rounded-sm">
-            <p class="text-3xl">{{ post.title }}</p>
-            <p>{{ post.author.get_fullname }}</p>
-            <p class="wrap-break-word">{{ post.content }}</p>
-            {% if post.tags.all %}
-                <div class="flex flex-wrap gap-2 mt-2">
-                    {% for tag in post.tags.all %}
-                        <a href="{% url 'tag-detail' pk=tag.pk %}" class="bg-blue-100 text-blue-700 px-2 py-1 rounded-sm text-sm hover:underline">#{{ tag.name }}</a>
-                    {% endfor %}
-                </div>
-            {% endif %}
-        </div>
-        <div class="flex flex-col items-center">
-            <h1 class="text-3xl flex justify-center">Comments</h1>
-            <form class="flex flex-col items-center" novalidate method="post" action="{% url 'forum-create-comment' pk=post.pk %}">
-                {% csrf_token %}
-                {{ form.content }}
-                <p>{{ form.content.errors }}</p>
-                <br>
-                <button type="submit">Submit</button>
-            </form>
-        </div>
-        <div class="mt-10 flex flex-col gap-4">
-            {% if comments %}
-                {% for comment in comments %}
-                    <div class="flex flex-col border w-lg rounded-sm p-2" id="comment-{{ comment.pk }}">
-                        <p class="text-xl font-extralight">By {{ comment.author }}</p>
-                        <p class="comment-text">{{ comment.content }}</p>
-                        <form method="post" action="{% url 'forum-update-comment' pk=comment.pk %}" class="comment-form" style="display:none;">
-                            {% csrf_token %}
-                            <textarea name="content" class="border p-2 rounded-sm w-full focus:outline-none" rows="3" style="resize:none;">{{ comment.content }}</textarea>
-                            <div class="flex gap-2 mt-2">
-                                <button type="submit" class="bg-green-500 text-white px-3 py-1 rounded-sm">Save</button>
-                                <button type="button" onclick="cancelEdit({{ comment.pk }})" class="bg-gray-400 text-white px-3 py-1 rounded-sm">Cancel</button>
-                            </div>
-                        </form>
-                        <div class="flex gap-2">
-                            {% if comment.author == user %}
-                                <button id="edit-btn" class="edit-btn text-sm bg-blue-500 w-10 rounded-sm border border-black p-1 text-white hover:underline mt-1" onclick="enableEdit({{ comment.pk }})">Edit</button>
-                                <form method="post" action="{% url 'forum-delete-comment' pk=comment.pk %}">
-                                    {% csrf_token %}
-                                    <button type="button" id="delete-btn" class="edit-btn text-sm bg-red-500 w-15 rounded-sm border border-black p-1 text-white hover:underline mt-1" onclick="DeleteConfirmation()">Delete</button>
-                                    <p id="delete-p" class="hidden font-medium">Are you sure you want to permanently delete your comment?</p>
-                                    <button id="confirm-btn" type="submit" class="hidden edit-btn text-sm bg-red-500 w-15 rounded-sm border border-black p-1 text-white hover:underline mt-1">Confirm</button>
-                                    <button id="cancel-btn" type="button" class="hidden bg-gray-400 text-white px-3 py-1 rounded-sm" onclick="CancelDeleteConfirmation()">Cancel</button>
-                                </form>
-                            {% endif %}
-                        </div>
+<div class="relative isolate w-full">
+    <div class="mx-auto w-full max-w-300 px-4 py-8">
+        <div class="flex w-full max-w-130 flex-col items-start gap-6">
+
+            <article class="w-full rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Forum post</p>
+                <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">{{ post.title }}</h1>
+                <p class="mt-2 text-xs font-semibold text-gray-500">By {{ post.author.get_fullname }}</p>
+                <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
+                <p class="mt-4 wrap-break-word text-sm leading-relaxed text-emerald-800/80">{{ post.content }}</p>
+                {% if post.tags.all %}
+                    <div class="mt-4 flex flex-wrap gap-1">
+                        {% for tag in post.tags.all %}
+                            <a href="{% url 'tag-detail' pk=tag.pk %}" class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-semibold hover:underline">#{{ tag.name }}</a>
+                        {% endfor %}
                     </div>
-                {% endfor %}
-            {% else %}
-                <p>No comments yet. Be the first to comment!</p>
-            {% endif %}
+                {% endif %}
+            </article>
+
+            <section class="flex w-full flex-col gap-4">
+                <h2 class="text-xl font-bold tracking-tight text-emerald-950">Comments</h2>
+
+                <form class="flex w-full flex-col gap-3 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5" novalidate method="post" action="{% url 'forum-create-comment' pk=post.pk %}">
+                    {% csrf_token %}
+                    <label for="{{ form.content.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">Add a comment</label>
+                    {{ form.content }}
+                    {{ form.content.errors }}
+                    <button type="submit" class="self-start rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">Submit</button>
+                </form>
+
+                <div class="flex w-full flex-col gap-4">
+                    {% if comments %}
+                        {% for comment in comments %}
+                            <div class="flex flex-col gap-2 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5" id="comment-{{ comment.pk }}">
+                                <p class="text-xs font-semibold text-gray-500">By {{ comment.author }}</p>
+                                <p class="comment-text wrap-break-word text-sm leading-relaxed text-emerald-800/80">{{ comment.content }}</p>
+                                <form method="post" action="{% url 'forum-update-comment' pk=comment.pk %}" class="comment-form w-full" style="display:none;">
+                                    {% csrf_token %}
+                                    <textarea name="content" aria-label="Edit comment" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20" rows="3" style="resize:none;">{{ comment.content }}</textarea>
+                                    <div class="mt-2 flex flex-wrap gap-2">
+                                        <button type="submit" class="rounded-lg bg-emerald-900 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">Save</button>
+                                        <button type="button" onclick="cancelEdit({{ comment.pk }})" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Cancel</button>
+                                    </div>
+                                </form>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    {% if comment.author == user %}
+                                        <button id="edit-btn" class="edit-btn rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" onclick="enableEdit({{ comment.pk }})">Edit</button>
+                                        <form method="post" action="{% url 'forum-delete-comment' pk=comment.pk %}" class="flex flex-wrap items-center gap-2">
+                                            {% csrf_token %}
+                                            <button type="button" id="delete-btn" class="edit-btn rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50" onclick="DeleteConfirmation()">Delete</button>
+                                            <p id="delete-p" class="hidden text-sm font-medium text-gray-600">Are you sure you want to permanently delete your comment?</p>
+                                            <button id="confirm-btn" type="submit" class="hidden rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white transition">Confirm</button>
+                                            <button id="cancel-btn" type="button" class="hidden rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" onclick="CancelDeleteConfirmation()">Cancel</button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
+                            <p class="text-sm leading-relaxed text-emerald-800/80">No comments yet. Be the first to comment!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
         </div>
     </div>
     <script>
@@ -95,5 +106,5 @@
             deleteP.classList.add('hidden')
         }
     </script>
-    </div>
+</div>
 {% endblock %}

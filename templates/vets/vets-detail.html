@@ -1,116 +1,114 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-[300px_1fr] gap-6 items-start">
+<div class="relative isolate w-full">
+  <div class="mx-auto w-full max-w-300 px-4 py-8">
+    <div class="mx-auto grid w-full max-w-4xl grid-cols-1 items-start gap-6 md:grid-cols-[300px_1fr]">
 
-  <!-- Left: Vet info card -->
-  <div class="bg-white rounded-xl border border-gray-200 p-6">
-    {% if vet.photo %}
-      <img src="{{ vet.photo.url }}" class="w-24 h-24 rounded-full mx-auto mb-3 object-cover">
-    {% else %}
-        <p class="w-24 h-24 flex items-center justify-center rounded-full mx-auto mb-3 bg-gray-100 text-gray-400 border-0">No Photo</p>
-    {% endif %}
-    <p class="text-center font-medium text-lg">Dr. {{ vet.get_fullname }}</p>
-    <p class="text-center text-sm text-gray-500 mb-3">{{ vet.specialization }}</p>
-    <form method="post" action="{% url 'add-favoriteVet' pk=vet.pk %}" class="flex justify-center">
-        {% csrf_token %}
-        <button id="star-btn"
-          class="gap-2 px-2 py-2 rounded-xl border border-gray-200
-                 bg-transparent text-gray-400 text-sm font-medium cursor-pointer
-                 transition-all duration-150 hover:bg-gray-100 whitespace-nowrap">
-            {% if user in vet.favorite_vets.all %}
-                <span id="star-icon" class="text-lg leading-none">★</span>
-                <span id="star-label">Favorited</span>
-            {% else %}
-                <span id="star-icon" class="text-lg leading-none">☆</span>
-                <span id="star-label">Add to favorites</span>
-            {% endif %}
-        </button>
-    </form>
-    <hr class="border-gray-100 my-4">
-    <div class="text-sm space-y-2">
-      <div class="flex justify-between">
-        <span class="text-gray-400">Experience</span>
-        <span class="font-medium">{{ vet.years_of_experience }} years</span>
-      </div>
-    </div>
-    <hr class="border-gray-100 my-4">
-    <p class="text-sm text-gray-500 break-all leading-relaxed">{{ vet.bio }}</p>
-  </div>
-
-  <!-- Right: Booking card -->
-  <div class="bg-white rounded-xl border w-sm border-gray-200 p-6">
-    <p class="font-medium mb-4">Book an appointment</p>
-    <form method="POST" action="{% url 'make-appointment' slug=vet.slug %}">
-      {% csrf_token %}
-      <label class="text-xs text-gray-400 block mb-1">Select pet</label>
-      <select name="pet" class="w-full border border-gray-200 rounded-lg p-2 text-sm mb-4">
-        {% for pet in pets %}
-          <option value="{{ pet.pk }}">{{ pet.name }}</option>
-        {% endfor %}
-      </select>
-
-      <label class="text-xs text-gray-400 block mb-2">Select date & time</label>
-      <!-- render your available slots here -->
-      <label id="dateLabel" class="border rounded-sm placeholder:'Pick a Date'"><input class="focus:outline-none" type="text" name="date" id="date-input" placeholder="Pick a date"></label>
-        <div class="flex mb-4">
-          <div id="appointment-hours" class="flex flex-wrap gap-2 w-sm">
+      <!-- Left: Vet info card -->
+      <div class="rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
+        {% if vet.photo %}
+          <img src="{{ vet.photo.url }}" class="mx-auto mb-4 h-24 w-24 rounded-full object-cover ring-1 ring-gray-900/5" alt="Photo of Dr. {{ vet.get_fullname }}">
+        {% else %}
+          <div class="mx-auto mb-4 flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-full bg-emerald-100 text-emerald-700">
+            <i class="fas fa-user-md text-xl" aria-hidden="true"></i>
+            <span class="text-[10px] font-bold uppercase tracking-wide">No photo</span>
           </div>
+        {% endif %}
+
+        <h2 class="text-center text-xl font-bold tracking-tight text-emerald-950">Dr. {{ vet.get_fullname }}</h2>
+        <p class="mt-2 text-center">
+          <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">{{ vet.specialization }}</span>
+        </p>
+
+        <form method="post" action="{% url 'add-favoriteVet' pk=vet.pk %}" class="mt-5">
+            {% csrf_token %}
+            <button id="star-btn" type="submit" aria-pressed="{% if user in vet.favorite_vets.all %}true{% else %}false{% endif %}"
+              class="flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                {% if user in vet.favorite_vets.all %}
+                    <span id="star-icon" class="text-lg leading-none">★</span>
+                    <span id="star-label">Favorited</span>
+                {% else %}
+                    <span id="star-icon" class="text-lg leading-none">☆</span>
+                    <span id="star-label">Add to favorites</span>
+                {% endif %}
+            </button>
+        </form>
+
+        <hr class="my-5 border-emerald-100">
+
+        <dl class="space-y-2 text-sm">
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-gray-500">Experience</dt>
+            <dd class="font-semibold text-emerald-950">{{ vet.years_of_experience }} years</dd>
+          </div>
+        </dl>
+
+        <hr class="my-5 border-emerald-100">
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Biography</p>
+          <p class="mt-1 text-sm leading-relaxed break-words text-emerald-800/80">{{ vet.bio }}</p>
+        </div>
       </div>
 
-      <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-lg py-2.5 text-sm font-medium">
-        Confirm booking
-      </button>
-    </form>
-  </div>
+      <!-- Right: Booking card -->
+      <div class="rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Scheduling</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-emerald-950">Book an appointment</h2>
+        <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
 
+        <form method="POST" action="{% url 'make-appointment' slug=vet.slug %}" class="mt-6">
+          {% csrf_token %}
+
+          <div class="mb-4">
+            <label for="pet-select" class="mb-1.5 block text-sm font-semibold text-emerald-900">Select pet</label>
+            <select id="pet-select" name="pet" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20">
+              {% for pet in pets %}
+                <option value="{{ pet.pk }}">{{ pet.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label for="date-input" class="mb-1.5 block text-sm font-semibold text-emerald-900">Select date &amp; time</label>
+            <!-- render your available slots here -->
+            <div id="dateLabel">
+              <input class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20" type="text" name="date" id="date-input" placeholder="Pick a date">
+            </div>
+          </div>
+
+          <div id="appointment-hours" class="mb-5 flex flex-wrap items-center gap-2">
+          </div>
+
+          <button type="submit" class="w-full rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">
+            Confirm booking
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
   <script>
-    const AppointmentSlots = {{ available_slots_json|safe }};
-    console.log(AppointmentSlots)
-
-    const formatted_slots = AppointmentSlots.reduce((acc, slot) => {
-        if (!acc[slot.date]) {
-            acc[slot.date] = [];
-
-        }
-        acc[slot.date].push({pk: slot.id, time: slot.time});
-        return acc;
-    }, {});
-    console.log(formatted_slots)
-
-    const appointmentHours = document.getElementById('appointment-hours')
-    const dateLabel = document.getElementById('dateLabel')
-
-      const fp = flatpickr("#date-input", {
-        minDate: 'today',
-        maxDate: new Date().fp_incr(61),
-        altInput: true,
-        altFormat: "F j, Y",
-        dateFormat: "Y-m-d",
-        onChange: function(selectedDates, dateStr) {
-            console.log(selectedDates)
-            console.log(dateStr)
-
-            if (Object.keys(formatted_slots).includes(dateStr)) {
-                const AvailableHoursLabel = document.createElement('p')
-                AvailableHoursLabel.textContent = 'Available hours'
-                dateLabel.insertAdjacentElement('afterend', AvailableHoursLabel);
-                formatted_slots[dateStr].forEach(slot => {
-                    console.log(formatted_slots)
-                    const div = document.createElement('div')
-                    const label = document.createElement('label')
-                    label.innerHTML = `<input type="radio" name="slot" value="${slot.pk}" class=""> ${slot["time"].slice(0, 5)}`;
-                    div.appendChild(label)
-                    appointmentHours.appendChild(div);
-                });
-            } else {
-                console.log("doesnt work")
-            }
-        }});
+    flatpickr("#date-input", {
+      dateFormat: "Y-m-d",
+      altInput: true,
+    })
+    date = document.getElementById("date-input");
+    date.addEventListener("change", async () => {
+      const qs = await fetch(`/appointments/api/appointments?date=${date.value}`)
+      const data = await qs.json()
+      console.log(data)
+      if(!data.length == 0) {
+        data.forEach(obj => {
+          console.log(obj.time)
+        })
+      } else { console.log(`Not available on ${date.value}`)}
+    })
   </script>
 <script>
     const btn = document.getElementById('star-btn');

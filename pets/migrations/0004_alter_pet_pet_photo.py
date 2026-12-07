@@ -5,15 +5,16 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('pets', '0003_alter_pet_date_of_birth'),
+        ("pets", "0003_alter_pet_date_of_birth"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='pet',
-            name='pet_photo',
-            field=cloudinary.models.CloudinaryField(blank=True, max_length=255, null=True, verbose_name='pet_photos'),
+            model_name="pet",
+            name="pet_photo",
+            field=cloudinary.models.CloudinaryField(
+                blank=True, max_length=255, null=True, verbose_name="pet_photos"
+            ),
         ),
     ]

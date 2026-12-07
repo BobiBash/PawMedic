@@ -4,15 +4,14 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0006_emailconfirmation'),
+        ("accounts", "0006_emailconfirmation"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='emailconfirmation',
-            old_name='email',
-            new_name='user',
+            model_name="emailconfirmation",
+            old_name="email",
+            new_name="user",
         ),
     ]

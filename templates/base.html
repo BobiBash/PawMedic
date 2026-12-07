@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="{% static 'styles.css' %}">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </head>
-<body class="flex flex-col bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen font-nunito">
+<body class="flex flex-col bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen font-['Nunito']">
     <div class="sticky top-0 z-50">
         <nav class="flex flex-col md:flex-row items-center justify-between bg-gradient-to-r from-emerald-900 via-emerald-800 to-green-900 px-4 py-3 md:px-8 shadow-xl">
             <div class="flex items-center space-x-2 mb-4 md:mb-0">
@@ -51,11 +51,11 @@
                         <div class="absolute right-0 w-42 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 group-hover:delay-300">
                             <div class="">
                                 {% if user.role == 'OWNER' %}
-                                    <a href="{% url 'user-profile' %}" class="block px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors duration-150">
+                                    <a href="{% url 'user-profile' %}" class="block px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors duration-150">
                                         <i class="fas fa-user mr-2"></i>Profile
                                     </a>
                                 {% else %}
-                                    <a href="{% url 'vet-profile' %}" class="block px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors duration-150">
+                                    <a href="{% url 'vet-profile' %}" class="block px-4 py-3 text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors duration-150">
                                         <i class="fas fa-user-md mr-2"></i>Profile
                                     </a>
                                 {% endif %}

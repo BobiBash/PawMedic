@@ -1,14 +1,14 @@
 import os
-import django
 import random
-from datetime import date
+
+import django
 
 # Setup Django
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "PawMedic.settings")
 django.setup()
 
-from accounts.models import PawMedicUser, VetProfile
 from accounts.choices import PawMedicUserType
+from accounts.models import PawMedicUser, VetProfile
 
 
 def create_vet_users():

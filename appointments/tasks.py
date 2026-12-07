@@ -1,5 +1,7 @@
 from datetime import date
+
 from celery import shared_task
+
 from appointments.models import AppointmentSlot
 
 

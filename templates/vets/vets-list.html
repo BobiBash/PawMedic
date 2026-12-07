@@ -2,25 +2,41 @@
 {% load vet_card %}
 
 {% block content %}
-    <form method="get" action="{% url 'vet-search' %}" class="relative mt-10">
-        <input class="border bg-white p-2 w-md focus:outline-none" type="text" id="search-input" name="search" placeholder="Search">
-        <div class="bg-white flex flex-col border border-t-0 w-md rounded-b-sm hidden absolute" id="results"></div>
-    </form>
-<div class="p-2 gap-4 flex flex-col m-10">
-    {% for vet in vets %}
-        {% vet_card vet %}
-    {% endfor %}
-  <div class="inline mx-auto gap-2">
-    {% if page_obj.has_previous %}
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=1">First</a>
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.prev_page_number }}">Previous</a>
-      {% endif %}
-      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-      {% if page_obj.has_next %}
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.next_page_number }}">Next</a>
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=last">Last</a>
-    {% endif %}
-  </div>
+<div class="relative isolate w-full">
+    <div class="mx-auto w-full max-w-300 px-4 py-8">
+
+        <header class="flex w-full flex-col items-start">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Our team</p>
+            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Veterinarians</h1>
+            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-emerald-800/80">Browse the veterinarians available on PawMedic, or search for a name to jump straight to their profile.</p>
+        </header>
+
+        <form method="get" action="{% url 'vet-search' %}" class="relative mt-8 w-full max-w-2xl">
+            <label for="search-input" class="sr-only">Search veterinarians by name</label>
+            <input class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20" type="text" id="search-input" name="search" placeholder="Search veterinarians by name">
+            <div class="hidden absolute left-0 right-0 top-full z-50 flex flex-col overflow-hidden rounded-b-lg border border-gray-200 bg-white shadow-lg" id="results"></div>
+        </form>
+
+        <div class="mt-10 flex w-full flex-col gap-4">
+            {% for vet in vets %}
+                {% vet_card vet %}
+            {% endfor %}
+        </div>
+
+        <nav aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+            {% if page_obj.has_previous %}
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=1">First</a>
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.prev_page_number }}">Previous</a>
+            {% endif %}
+            <span class="px-3 py-1 text-sm font-semibold text-emerald-900">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.next_page_number }}">Next</a>
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=last">Last</a>
+            {% endif %}
+        </nav>
+
+    </div>
 </div>
 {% endblock %}
 
@@ -57,7 +73,7 @@
                 results.classList.add('border')
             }
 
-            results.innerHTML = data.results.map(vet => `<a href="${vet.slug}/${vet.vet_id}" class='w-md flex justify-center p-1   border-b last:border-b-0'>${vet.first_name} ${vet.last_name}</a>`).join('');
+            results.innerHTML = data.results.map(vet => `<a href="${vet.slug}/${vet.vet_id}" class='w-full flex justify-center px-3.5 py-2.5 text-sm text-emerald-950 transition border-b border-gray-100 last:border-b-0 hover:bg-emerald-50'>${vet.first_name} ${vet.last_name}</a>`).join('');
         });
 
         input.addEventListener('blur', () => {

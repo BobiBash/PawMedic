@@ -2,10 +2,10 @@
 
 {% block profile_pic %}
     {% if vet.photo %}
-        <img id="ImagePreview" class="h-30 w-30 rounded-full object-cover" src="{{ vet.photo.url }}">
+        <img id="ImagePreview" class="h-24 w-24 rounded-full object-cover ring-2 ring-emerald-100" src="{{ vet.photo.url }}">
     {% else %}
-        <div id="imagePreviewDiv" class="h-30 w-30 mx-auto rounded-full border bg-gray-100 flex items-center justify-center text-gray-400">No photo</div>
-        <img id="ImagePreview" class="h-30 w-30 rounded-full hidden" src="">
+        <div id="imagePreviewDiv" class="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-50 text-sm text-emerald-700/60 ring-2 ring-emerald-100">No photo</div>
+        <img id="ImagePreview" class="hidden h-24 w-24 rounded-full" src="">
     {% endif %}
 {% endblock %}
 
@@ -13,35 +13,35 @@
 {% block change_pic_button %}
 <input type="file" name="photo" accept="image/*" id="photo-input" class="hidden"
        onchange="this.form.submit()">
-<label class="flex justify-center items-center p-1 rounded-sm bg-gray-300 text-sm border" for="photo-input">Change Photo</label>
+<label class="flex cursor-pointer items-center justify-center rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1.5 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" for="photo-input">Change photo</label>
 {% endblock %}
 
 
 
 {% block vet_bottom_section %}
-        <h1 class="text-gray-400 text-lg ml-8 mt-5">Vet Profile</h1>
-        <div class="px-8 py-4">
+        <h1 class="ml-2 mt-5 text-lg font-bold text-emerald-950">Vet profile</h1>
+        <div class="px-2 py-4">
             <div class="grid grid-cols-2 gap-2 py-2">
               {% block fields %}
                 <div class="flex flex-row gap-2">
-                    <label class="font-light">Specialization: </label>
-                    <p>{{ vet.specialization }}</p>
+                    <label class="text-sm font-semibold text-emerald-900">Specialization:</label>
+                    <p class="text-emerald-800/80">{{ vet.specialization }}</p>
                 </div>
                 <div class="flex flex-row gap-2">
-                    <label class="font-light">Years of experience: </label>
-                    <p>{{ vet.years_of_experience }}</p>
+                    <label class="text-sm font-semibold text-emerald-900">Years of experience:</label>
+                    <p class="text-emerald-800/80">{{ vet.years_of_experience }}</p>
                 </div>
-                <div class="flex flex-row gap-2 col-span-2">
+                <div class="col-span-2 flex flex-row gap-2">
                 </div>
               {% endblock %}
             </div>
-            <div class="py-2 border-gray-300 border-b">
+            <div class="border-b border-gray-200 py-2">
                 {% block biography %}
                     <form method="POST" action="{% url 'update-vet-bio' %}">
                         {% csrf_token %}
-                        <div class="grid grid-cols-1 w-125">
-                            <label class="font-light">Biography: </label>
-                            <textarea onchange="this.form.submit()" class="border border-gray-600 mb-6 rounded-sm p-2" name="bio" rows="3" style="resize:none">{{ vet.bio }}</textarea>
+                        <div class="grid w-full grid-cols-1">
+                            <label class="mb-1.5 block text-sm font-semibold text-emerald-900">Biography:</label>
+                            <textarea onchange="this.form.submit()" class="mb-6 w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20" name="bio" rows="3" style="resize:none">{{ vet.bio }}</textarea>
                         </div>
                     </form>
                 {% endblock %}
@@ -50,13 +50,12 @@
 {% endblock %}
 
 {% block publish_button %}
-    <form method="post" action="{% url 'publish-vet' %}"
-    class=" bg-slate-400 flex border py-1 px-2 rounded-sm w-fit">
+    <form method="post" action="{% url 'publish-vet' %}">
     {% csrf_token %}
     {% if vet.is_published and vet.photo %}
-        <button type="submit" class="hover:cursor-pointer">Unpublish</button>
+        <button type="submit" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100">Unpublish</button>
     {% else %}
-        <button type="submit" class="hover:cursor-pointer">Publish</button>
+        <button type="submit" class="rounded-lg bg-emerald-900 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950">Publish</button>
     {% endif %}
     </form>
 {% endblock %}

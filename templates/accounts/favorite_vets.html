@@ -1,38 +1,42 @@
 {% extends 'accounts/profile_card.html' %}
 
 {% block content %}
-    <h1 class="mb-10 h-10 justify-center text-3xl font-bold">Favorite Veterinarians</h1>
-    <div>
+<div class="mx-auto my-10 w-full max-w-4xl">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Saved</p>
+    <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Favorite veterinarians</h1>
+    <div aria-hidden="true" class="mt-3 mb-8 h-1 w-16 rounded-full bg-lime-400"></div>
+    <div class="flex flex-col gap-4">
         {% for object in object_list %}
-            <div class="border flex rounded-sm bg-white">
+            <div class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
                 <a href="{{ object.vet.photo.url }}" target="_blank">
-                    <img class="object-cover rounded-full h-25 w-25 p-2" src="{{ object.vet.photo.url }}">
+                    <img class="h-24 w-24 rounded-full object-cover ring-2 ring-emerald-100" src="{{ object.vet.photo.url }}">
                 </a>
-                <div class="flex flex-col p-2">
-                    <a href="{% url 'vets-detail' slug=object.vet.slug pk=object.vet.id %}" class="flex text-xl font-semibold gap-2 capitalize">
-                        <p>{{ object.vet.user.get_full_name }}</p>
+                <div class="flex flex-col gap-1">
+                    <a href="{% url 'vets-detail' slug=object.vet.slug pk=object.vet.id %}" class="text-xl font-semibold capitalize text-emerald-950 hover:text-emerald-700">
+                        {{ object.vet.user.get_full_name }}
                     </a>
-                    <div class="flex gap-2 items-center">
-                        <label class="font-semibold text-lg">Specialization:</label>
-                        <p>{{ object.vet.specialization }}</p>
+                    <div class="flex items-center gap-2 text-sm">
+                        <label class="font-semibold text-emerald-900">Specialization:</label>
+                        <p class="text-emerald-800/80">{{ object.vet.specialization }}</p>
                     </div>
-                    <div class="flex gap-2 items-center">
-                        <label class="font-semibold text-lg">Years of experience:</label>
-                        <p>{{ object.vet.years_of_experience }}</p>
+                    <div class="flex items-center gap-2 text-sm">
+                        <label class="font-semibold text-emerald-900">Years of experience:</label>
+                        <p class="text-emerald-800/80">{{ object.vet.years_of_experience }}</p>
                     </div>
                 </div>
             </div>
-          <div class="flex justify-center mx-auto gap-2 mt-5">
-            {% if page_obj.has_previous %}
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=1">First</a>
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.prev_page_number }}">Previous</a>
-              {% endif %}
-              Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-              {% if page_obj.has_next %}
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.next_page_number }}">Next</a>
-              <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=last">Last</a>
-            {% endif %}
-          </div>
         {% endfor %}
     </div>
+    <div class="mx-auto mt-5 flex justify-center gap-2 text-sm">
+        {% if page_obj.has_previous %}
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=1">First</a>
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.prev_page_number }}">Previous</a>
+        {% endif %}
+        <span class="px-2 py-1 text-emerald-800/80">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.next_page_number }}">Next</a>
+          <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=last">Last</a>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

@@ -2,25 +2,40 @@
 {% load vet_card %}
 
 {% block content %}
-    {% if page_obj %}
-        <h1 class="text-3xl font-semibold m-5">Results for "{{ query }}"</h1>
-    {% else %}
-        <h1 class="text-3xl font-semibond m-5">No results found</h1>
-    {% endif %}
-<div class="p-2 gap-4 flex flex-col m-10">
-  {% for vet in page_obj %}
-    {% vet_card vet %}
-  {% endfor %}
-  <div class="inline mx-auto gap-2">
-    {% if page_obj.has_previous %}
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=1">First</a>
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.prev_page_number }}">Previous</a>
-      {% endif %}
-      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-      {% if page_obj.has_next %}
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page={{ page_obj.next_page_number }}">Next</a>
-      <a class="border py-1 px-2 rounded-sm bg-gray-200" href="?page=last">Last</a>
-    {% endif %}
-  </div>
+<div class="relative isolate w-full">
+    <div class="mx-auto w-full max-w-300 px-4 py-8">
+
+        <header class="flex w-full flex-col items-start">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Search results</p>
+            {% if page_obj %}
+                <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Results for "{{ query }}"</h1>
+            {% else %}
+                <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">No results found</h1>
+            {% endif %}
+            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
+            {% if not page_obj %}
+                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-emerald-800/80">We couldn't find a veterinarian matching that name. <a href="{% url 'vets-list' %}" class="font-semibold text-emerald-700 hover:underline">Browse all veterinarians</a>.</p>
+            {% endif %}
+        </header>
+
+        <div class="mt-10 flex w-full flex-col gap-4">
+            {% for vet in page_obj %}
+                {% vet_card vet %}
+            {% endfor %}
+        </div>
+
+        <nav aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+            {% if page_obj.has_previous %}
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=1">First</a>
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.prev_page_number }}">Previous</a>
+            {% endif %}
+            <span class="px-3 py-1 text-sm font-semibold text-emerald-900">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.next_page_number }}">Next</a>
+                <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=last">Last</a>
+            {% endif %}
+        </nav>
+
+    </div>
 </div>
 {% endblock %}

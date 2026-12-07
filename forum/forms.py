@@ -1,6 +1,12 @@
 from django import forms
 
-from forum.models import ForumPost, Comment, Tag
+from forum.models import Comment, ForumPost, Tag
+
+INPUT_CLASS = (
+    "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
+    "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
+    "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
+)
 
 
 class ForumPostsForm(forms.ModelForm):
@@ -17,7 +23,7 @@ class TagForm(forms.ModelForm):
         widgets = {
             "name": forms.TextInput(
                 attrs={
-                    "class": "p-2 border rounded-sm w-md focus:outline-none",
+                    "class": INPUT_CLASS,
                 }
             ),
         }
@@ -37,7 +43,7 @@ class ForumCreatePostForm(forms.ModelForm):
         if is_editing:
             self.fields["title"].widget.attrs.update(
                 {
-                    "class": "p-2 border rounded-sm w-md focus:outline-none bg-gray-200 cursor-not-allowed",
+                    "class": f"{INPUT_CLASS} cursor-not-allowed",
                     "readonly": "readonly",
                     "disabled": "disabled",
                 }
@@ -52,16 +58,13 @@ class ForumCreatePostForm(forms.ModelForm):
 
     class Meta:
         model = ForumPost
-        fields = ('title', 'content', 'tags')
+        fields = ("title", "content", "tags")
 
         widgets = {
-            'title': forms.TextInput(attrs={
-                'class': 'p-2 border rounded-sm w-md focus:outline-none'
-            }),
-            'content': forms.Textarea(attrs={
-                'class': 'p-1 border rounded-sm w-md focus:outline-none',
-                'style': 'resize:none'
-            }),
+            "title": forms.TextInput(attrs={"class": INPUT_CLASS}),
+            "content": forms.Textarea(
+                attrs={"class": INPUT_CLASS, "style": "resize:none"}
+            ),
             "tags": forms.CheckboxSelectMultiple,
         }
 
@@ -69,21 +72,22 @@ class ForumCreatePostForm(forms.ModelForm):
 class ForumCommentForm(forms.ModelForm):
     class Meta:
         model = Comment
-        fields = ('content',)
-
+        fields = ("content",)
 
         widgets = {
-            'content': forms.Textarea(attrs={
-                'rows': 3,
-                'cols': 40,
-                'style': 'resize:none',
-                'class': 'border p-2 m-2 rounded-sm focus:outline-none',
-                'placeholder': 'Add a comment...'
-            })
+            "content": forms.Textarea(
+                attrs={
+                    "rows": 3,
+                    "cols": 40,
+                    "style": "resize:none",
+                    "class": INPUT_CLASS,
+                    "placeholder": "Add a comment...",
+                }
+            )
         }
 
         error_messages = {
-            'content': {
-                'required': 'This field is required',
+            "content": {
+                "required": "This field is required",
             }
         }
