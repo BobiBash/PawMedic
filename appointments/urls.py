@@ -1,3 +1,4 @@
+from django.views.generic.base import TemplateView
 from appointments.api_views import AppointmentSlotApiView
 from django.urls import path
 

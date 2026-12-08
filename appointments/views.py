@@ -71,6 +71,9 @@ class UserMakeAppointMentView(PermissionRequiredMixin, LoginRequiredMixin, View)
         if not pet.owner == request.user:
             return redirect("home")
 
+        slot = AppointmentSlot.objects.filter(id=slot_id)
+        slot.is_booked = True
+        slot.save()
         Appointment.objects.create(vet_id=owner_id, slot_id=slot_id, pet_id=pet_id)
 
         return redirect("vets-list")

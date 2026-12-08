@@ -4,5 +4,4 @@ from .models import AppointmentSlot
 class AppointmentSlotSerializer(serializers.ModelSerializer):
     class Meta:
         model = AppointmentSlot
-        fields = ["date", "time"]
-    
+        fields = ["id","date", "time"]

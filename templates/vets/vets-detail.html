@@ -78,7 +78,7 @@
             </div>
           </div>
 
-          <div id="appointment-hours" class="mb-5 flex flex-wrap items-center gap-2">
+          <div id="appointment-hours" class="mb-5 flex w-full min-w-0 max-w-full flex-wrap items-center gap-2">
           </div>
 
           <button type="submit" class="w-full rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">
@@ -98,16 +98,29 @@
       dateFormat: "Y-m-d",
       altInput: true,
     })
+
     date = document.getElementById("date-input");
+    hoursSlot = document.getElementById("appointment-hours")
+
     date.addEventListener("change", async () => {
       const qs = await fetch(`/appointments/api/appointments?date=${date.value}`)
       const data = await qs.json()
-      console.log(data)
+      const tempDiv = document.createElement("div");
+      const url = "{% url 'confirm-appointment' slug=vet.slug slot_pk='0' pet_pk='0' %}"
+      const selected_value = document.getElementById("pet-select").value
+
       if(!data.length == 0) {
+        tempDiv.innerHTML = `<p class="w-full text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Available hours</p>`
         data.forEach(obj => {
-          console.log(obj.time)
+          const time = obj.time.substring(0, 5);
+          let href = url.replace('0', obj.id)
+          href = href.replace('0', selected_value)
+          tempDiv.innerHTML += `<a href="${href}" class="inline-flex max-w-full items-center justify-center rounded-lg bg-lime-300 px-3 py-1.5 text-sm font-bold text-emerald-950 shadow-sm transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">${time}</a>`
         })
       } else { console.log(`Not available on ${date.value}`)}
+
+      hoursSlot.innerHTML = tempDiv.innerHTML
+
     })
   </script>
 <script>

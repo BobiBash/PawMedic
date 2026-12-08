@@ -4,7 +4,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
-from django.views.generic import ListView
+from django.views.generic import DetailView, ListView
 
 from accounts.choices import PawMedicUserType
 from accounts.models import VetProfile
@@ -80,3 +80,18 @@ class VetSearchView(LoginRequiredMixin, View):
         }
 
         return render(request, "vets/vet-search.html", context)
+
+
+class ConfirmAppointmentView(LoginRequiredMixin, View):
+    def get(self, request, slug, pet_pk, slot_pk):
+        pet = get_object_or_404(Pet, pk=pet_pk)
+        vet = get_object_or_404(VetProfile, slug=slug)
+        slot = get_object_or_404(AppointmentSlot, pk=slot_pk)
+
+        context = {
+            "pet": pet,
+            "vet": vet,
+            "slot": slot
+        }
+
+        return render(request, "vets/vet-confirm_appointment.html", context)
