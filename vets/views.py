@@ -1,3 +1,4 @@
+from vets.forms import VetAppointmentForm
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core import serializers
 from django.core.paginator import Paginator
@@ -83,7 +84,7 @@ class VetSearchView(LoginRequiredMixin, View):
         return render(request, "vets/vet-search.html", context)
 
 
-class ConfirmAppointmentView(LoginRequiredMixin, View):
+class AppointmentView(LoginRequiredMixin, View):
 
     def get(self, request, slug, slot_pk):
         user = request.user
@@ -98,3 +99,15 @@ class ConfirmAppointmentView(LoginRequiredMixin, View):
         }
 
         return render(request, "vets/vet-confirm_appointment.html", context)
+
+
+    def post(self, request, slug, slot_pk):
+        form = VetAppointmentForm(request.POST, request.FILES)
+        if form.is_valid():
+            pet = form.cleaned_data["pet"]
+            vet = get_object_or_404(VetProfile, slug=slug)
+            print(pet, vet, slot_pk)
+            Appointment.objects.create(vet_id=vet.user.pk, slot_id=slot_pk, pet_id=pet)
+            takenSlot = get_object_or_404(AppointmentSlot, id=slot_pk)
+            takenSlot.is_booked = True
+            takenSlot.save()

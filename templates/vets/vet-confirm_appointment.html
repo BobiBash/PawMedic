@@ -84,33 +84,31 @@
     <section class="card card-pad mt-6">
         <h2 id="confirm-question" class="section-title">Are you sure you want to confirm your appointment?</h2>
 
-        <div class="mt-4">
-            <label for="pet-select" class="field-label">Which pet is this appointment for?</label>
-            <select id="pet-select" class="field">
-                {% for pet in pets %}
-                    <option value="{{ pet.pk }}">{{ pet.name }}</option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <p class="prose-muted mt-4">Confirm to reserve this time with Dr. {{ vet.get_fullname }}.</p>
-
-        <form method="post" action="{% url 'make-appointment' slug=slot.vet.slug %}" aria-labelledby="confirm-question" class="mt-6">
+        <form method="post" action="{% url 'confirm-appointment' slug=vet.slug slot_pk=slot.pk %}" aria-labelledby="confirm-question" class="mt-4">
             {% csrf_token %}
-            <input type="hidden" name="slot" value="{{ slot.pk }}">
-            <input type="hidden" name="pet" value="{{ pet.pk }}">
 
-            {% if slot.is_booked %}
-                <div role="alert" class="alert alert-error">
-                    <i class="fas fa-triangle-exclamation mt-0.5 shrink-0 text-red-600" aria-hidden="true"></i>
-                    <p class="leading-6"><span class="font-semibold">This time is no longer available.</span> Someone else booked this slot while you were reviewing it. Go back to the veterinarian's page and choose a different time.</p>
+            {% if pets %}
+                <label for="pet-select" class="field-label">Which pet is this appointment for?</label>
+                <select id="pet-select" name="pet" class="field" required>
+                    {% for pet in pets %}
+                        <option value="{{ pet.pk }}">{{ pet.name }} ({{ pet.breed }})</option>
+                    {% endfor %}
+                </select>
+                <p class="field-help">Only pets saved on your account can be booked.</p>
+                {% if form.pet.errors %}
+                    <p class="field-error">{{ form.pet.errors.0 }}</p>
+                {% endif %}
+
+                <p class="prose-muted mt-4">Confirm to reserve this time with Dr. {{ vet.get_fullname }}.</p>
+
+                <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                    <a href="{% url 'vets-detail' slug=vet.slug pk=vet.pk %}" class="btn-secondary">Cancel</a>
+                    <button type="submit" class="btn-primary">Confirm appointment</button>
                 </div>
-                <button type="submit" disabled aria-disabled="true" class="btn-primary mt-6 w-full select-none">Confirm appointment</button>
             {% else %}
-                <button type="submit" class="btn-primary mt-6 w-full">Confirm appointment</button>
+                <p class="prose-muted">You need a pet saved on your account before you can book this time.</p>
+                <a href="{% url 'add-pet' %}" class="btn-primary mt-4">Add a pet</a>
             {% endif %}
-
-            <a href="{% url 'vets-detail' slug=slot.vet.slug pk=slot.vet.pk %}" class="btn-secondary mt-3 w-full">Cancel</a>
         </form>
     </section>
 

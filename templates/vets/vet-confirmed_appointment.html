@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointment confirmed{% endblock %}
+
+{% block content %}
+<div class="container-narrow page-body">
+
+    <header class="flex flex-col items-start">
+        <span class="icon-chip-accent" aria-hidden="true">
+            <i class="fas fa-check" aria-hidden="true"></i>
+        </span>
+        <p class="eyebrow mt-4">Booking complete</p>
+        <h1 class="page-title mt-1.5">Appointment confirmed</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="prose-muted mt-4 max-w-2xl">
+            {{ pet.name }} is booked with Dr. {{ vet.get_fullname }}. This time is now reserved and no longer shows as available to anyone else.
+        </p>
+    </header>
+
+    <div class="card mt-8 overflow-hidden">
+        <div class="flex items-center gap-4 border-b border-gray-200 p-5">
+            {% if vet.photo %}
+                <img src="{{ vet.photo.url }}" alt="" class="h-16 w-16 shrink-0 rounded-xl bg-emerald-50 object-cover ring-1 ring-gray-200" onerror="this.style.display='none'">
+            {% else %}
+                <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-emerald-50 ring-1 ring-emerald-100">
+                    <i class="fas fa-user-md text-xl text-emerald-700" aria-hidden="true"></i>
+                </span>
+            {% endif %}
+            <div class="min-w-0 flex-1">
+                <p class="break-words text-sm font-semibold text-gray-900">Dr. {{ vet.get_fullname }}</p>
+                <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <span class="badge">{{ vet.specialization }}</span>
+                    <span class="badge">
+                        <span class="tabular">{{ vet.years_of_experience }} year{{ vet.years_of_experience|pluralize }}</span>
+                    </span>
+                </div>
+            </div>
+            <span class="badge-accent shrink-0">Confirmed</span>
+        </div>
+
+        <dl class="divide-y divide-gray-100">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-5 py-4">
+                <dt class="eyebrow flex items-center gap-2">
+                    <i class="fas fa-calendar-days text-gray-400" aria-hidden="true"></i>
+                    Date
+                </dt>
+                <dd class="text-sm font-semibold text-gray-900">
+                    <time datetime="{{ slot.date_and_time|date:'c' }}">{{ slot.date|date:"l, j F Y" }}</time>
+                </dd>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-5 py-4">
+                <dt class="eyebrow flex items-center gap-2">
+                    <i class="fas fa-clock text-gray-400" aria-hidden="true"></i>
+                    Time
+                </dt>
+                <dd class="tabular text-sm font-semibold text-gray-900">{{ slot.time|time:"H:i" }}</dd>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-5 py-4">
+                <dt class="eyebrow flex items-center gap-2">
+                    <i class="fas fa-paw text-gray-400" aria-hidden="true"></i>
+                    Pet
+                </dt>
+                <dd class="text-sm font-semibold text-gray-900">{{ pet.name }} <span class="ml-1 font-normal text-gray-500">{{ pet.breed }}</span></dd>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-5 py-4">
+                <dt class="eyebrow flex items-center gap-2">
+                    <i class="fas fa-hashtag text-gray-400" aria-hidden="true"></i>
+                    Reference
+                </dt>
+                <dd class="tabular text-sm font-semibold text-gray-900">#{{ appointment.pk }}</dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row">
+        <a href="{% url 'vets-list' %}" class="btn-secondary">Browse veterinarians</a>
+        <a href="{% url 'pets' %}" class="btn-primary">Back to my pets</a>
+    </div>
+
+</div>
+{% endblock %}
