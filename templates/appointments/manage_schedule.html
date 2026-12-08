@@ -1,42 +1,48 @@
 {% extends 'base.html' %}
 
+{% block title %}Manage your schedule{% endblock %}
+
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <form id="date-form" method="post" class="mx-auto w-full max-w-4xl rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
-            {% csrf_token %}
-            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Availability</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Manage your schedule</h1>
-            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-emerald-800/80">Pick a date, then tick every time slot you can take appointments for. Saving replaces your availability for that date.</p>
+<div class="container-page page-body">
 
-            <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-[300px_1fr]">
-                <input id="selected-date" class="hidden" name="selected_date">
+    <header class="flex flex-col">
+        <p class="eyebrow">Availability</p>
+        <h1 class="page-title mt-1.5">Manage your schedule</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="prose-muted mt-4 max-w-2xl">Pick a date, then tick every time slot you can take appointments for. Saving replaces your availability for that date.</p>
+    </header>
 
-                <div class="flex min-w-0 flex-col gap-2">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Date</p>
-                    <div id="tab-holder" class="flex max-h-150 flex-col gap-2 overflow-y-auto rounded-2xl border border-emerald-200 bg-emerald-50 p-2">
-                    </div>
+    <form id="date-form" method="post" class="mt-8 w-full">
+        {% csrf_token %}
+        <input id="selected-date" class="hidden" name="selected_date">
+
+        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[280px_1fr]">
+
+            <!-- Date list -->
+            <section class="card overflow-hidden" aria-labelledby="date-list-heading">
+                <div class="border-b border-gray-200 px-5 py-4">
+                    <h2 id="date-list-heading" class="section-title">Date</h2>
+                    <p class="mt-1 text-xs text-gray-500">Next 60 days</p>
                 </div>
+                <div id="tab-holder" class="flex max-h-96 flex-col gap-1 overflow-y-auto p-2"></div>
+            </section>
 
-                <div id="tabs" class="min-w-0 rounded-2xl border border-emerald-200 bg-white p-4 sm:p-6">
-                    <h2 id="timeslots-header" aria-live="polite" class="text-xl font-bold tracking-tight text-emerald-950"></h2>
-                    <p class="mt-1 text-sm leading-relaxed text-emerald-800/80">Tick the slots you want to offer on this date.</p>
-                    <div class="mt-4">
-                        {{ form.available_slots }}
-                    </div>
+            <!-- Time slots -->
+            <section id="tabs" class="card card-pad min-w-0" aria-labelledby="timeslots-header">
+                <h2 id="timeslots-header" aria-live="polite" class="section-title tabular"></h2>
+                <p class="prose-muted mt-1">Tick the slots you want to offer on this date.</p>
+                <div class="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-2 [&_label]:rounded-lg [&_label]:border [&_label]:border-gray-200 [&_label]:bg-white [&_label]:transition-colors [&_input]:block [&_input]:size-4 [&_input]:shrink-0 sm:p-3">
+                    {{ form.available_slots }}
                 </div>
-            </div>
+            </section>
 
-            {% if messages %}
-                {% for message in messages %}
-                <div class="w-fit" id="error-messages">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
+        </div>
 
-            <button id="saveBtn" class="mt-8 w-full rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900" type="submit">Save schedule</button>
-        </form>
-    </div>
+        <div class="mt-6 flex border-t border-gray-200 pt-6 sm:justify-end">
+            <button id="saveBtn" class="btn-primary w-full sm:w-auto" type="submit">Save schedule</button>
+        </div>
+    </form>
+
 </div>
 {% endblock %}
 
@@ -58,7 +64,6 @@
     const header = document.getElementById('timeslots-header')
     const dateForSubmit = document.getElementById('selected-date')
     dateForSubmit.value = next60Days[0];
-    console.log(dateForSubmit.value)
 
         const takenSlots = {{ slots|safe }};
 
@@ -84,7 +89,7 @@
     checkTimesForDate()
 
     next60Days.forEach((date, i) => {
-        tabHolder.innerHTML += `<div class="cursor-pointer whitespace-nowrap rounded-lg border border-emerald-200 bg-white px-3 py-2 text-left text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" data-index="${i}"><span id='date-span'>${date}</span></div>`
+        tabHolder.innerHTML += `<div class="flex min-h-11 cursor-pointer items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-700 tabular-nums transition-colors duration-150 hover:bg-emerald-50 hover:text-emerald-900" data-index="${i}"><span>${date}</span></div>`
     })
 
     header.textContent = `Schedule for ${next60Days[0]}`;

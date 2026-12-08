@@ -1,26 +1,45 @@
 {% extends 'common/profile_navbar.html' %}
 
+{% block title %}Delete pet{% endblock %}
+
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <form method="post" class="flex w-full max-w-130 flex-col items-center rounded-2xl bg-white p-6 text-center shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
-            {% csrf_token %}
+<div class="container-narrow page-body">
 
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-800/80 ring-1 ring-emerald-700/80">
-                <i class="fas fa-trash-can text-xl text-lime-300"></i>
-            </span>
+    <header class="flex flex-col">
+        <p class="eyebrow">Confirm deletion</p>
+        <h1 class="page-title mt-1.5">Delete {{ object.name }}?</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="prose-muted mt-3 max-w-2xl">This removes {{ object.name }}'s profile from your account and can't be undone.</p>
+    </header>
 
-            <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Confirm deletion</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Delete pet?</h1>
-            <span aria-hidden="true" class="mt-5 block h-1 w-16 rounded-full bg-lime-400"></span>
+    <form method="post" class="mt-8 w-full">
+        {% csrf_token %}
 
-            <p class="mt-6 max-w-md text-sm leading-relaxed text-emerald-800/80">Are you sure you want to delete your pet "{{ object.name }}"? This removes the profile from your account and can't be undone.</p>
+        <div class="card card-pad">
+            <div class="flex items-center gap-4">
+                {% if object.pet_photo %}
+                    <img class="h-16 w-16 shrink-0 rounded-lg border border-gray-200 bg-emerald-50 object-cover" src="{{ object.pet_photo.url }}" alt="" onerror="this.style.display='none'">
+                {% else %}
+                    <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100" aria-hidden="true">
+                        <i class="fas fa-paw text-lg"></i>
+                    </span>
+                {% endif %}
 
-            <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <button type="submit" class="rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Delete pet</button>
-                <a href="{% url 'pets' %}" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Cancel</a>
+                <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-gray-900">{{ object.name }}</p>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <span class="badge">{{ object.species }}</span>
+                        <span class="badge">{{ object.breed }}</span>
+                    </div>
+                </div>
             </div>
-        </form>
-    </div>
+
+            <div class="mt-6 flex flex-col gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:items-center sm:justify-end">
+                <a href="{% url 'pets' %}" class="btn-secondary">Keep pet</a>
+                <button type="submit" class="btn-danger">Delete pet</button>
+            </div>
+        </div>
+    </form>
+
 </div>
 {% endblock %}

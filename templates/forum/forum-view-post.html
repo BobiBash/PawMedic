@@ -1,110 +1,177 @@
 {% extends 'base.html' %}
+{% load time_ago %}
+
+{% block title %}{{ post.title }}{% endblock %}
 
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <div class="flex w-full max-w-130 flex-col items-start gap-6">
+<div class="container-narrow page-body">
 
-            <article class="w-full rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
-                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Forum post</p>
-                <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">{{ post.title }}</h1>
-                <p class="mt-2 text-xs font-semibold text-gray-500">By {{ post.author.get_fullname }}</p>
-                <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-                <p class="mt-4 wrap-break-word text-sm leading-relaxed text-emerald-800/80">{{ post.content }}</p>
-                {% if post.tags.all %}
-                    <div class="mt-4 flex flex-wrap gap-1">
-                        {% for tag in post.tags.all %}
-                            <a href="{% url 'tag-detail' pk=tag.pk %}" class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-semibold hover:underline">#{{ tag.name }}</a>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-            </article>
+    <header class="flex flex-col">
+        <a href="{% url 'forum-posts-list' %}" class="-ml-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg px-2 text-sm font-medium text-gray-600 transition-colors duration-150 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+            <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+            Back to forum
+        </a>
 
-            <section class="flex w-full flex-col gap-4">
-                <h2 class="text-xl font-bold tracking-tight text-emerald-950">Comments</h2>
+        <p class="eyebrow mt-6">Forum post</p>
+        <h1 class="page-title mt-1.5 wrap-break-word">{{ post.title }}</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
 
-                <form class="flex w-full flex-col gap-3 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5" novalidate method="post" action="{% url 'forum-create-comment' pk=post.pk %}">
-                    {% csrf_token %}
-                    <label for="{{ form.content.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">Add a comment</label>
-                    {{ form.content }}
-                    {{ form.content.errors }}
-                    <button type="submit" class="self-start rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">Submit</button>
-                </form>
+        <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
+            <span class="font-semibold text-gray-700">{{ post.author.get_fullname }}</span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="tabular">{{ post.created_on|posted_time_ago }}</span>
+        </div>
 
-                <div class="flex w-full flex-col gap-4">
-                    {% if comments %}
-                        {% for comment in comments %}
-                            <div class="flex flex-col gap-2 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5" id="comment-{{ comment.pk }}">
-                                <p class="text-xs font-semibold text-gray-500">By {{ comment.author }}</p>
-                                <p class="comment-text wrap-break-word text-sm leading-relaxed text-emerald-800/80">{{ comment.content }}</p>
-                                <form method="post" action="{% url 'forum-update-comment' pk=comment.pk %}" class="comment-form w-full" style="display:none;">
-                                    {% csrf_token %}
-                                    <textarea name="content" aria-label="Edit comment" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20" rows="3" style="resize:none;">{{ comment.content }}</textarea>
-                                    <div class="mt-2 flex flex-wrap gap-2">
-                                        <button type="submit" class="rounded-lg bg-emerald-900 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">Save</button>
-                                        <button type="button" onclick="cancelEdit({{ comment.pk }})" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Cancel</button>
-                                    </div>
-                                </form>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    {% if comment.author == user %}
-                                        <button id="edit-btn" class="edit-btn rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" onclick="enableEdit({{ comment.pk }})">Edit</button>
-                                        <form method="post" action="{% url 'forum-delete-comment' pk=comment.pk %}" class="flex flex-wrap items-center gap-2">
-                                            {% csrf_token %}
-                                            <button type="button" id="delete-btn" class="edit-btn rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50" onclick="DeleteConfirmation()">Delete</button>
-                                            <p id="delete-p" class="hidden text-sm font-medium text-gray-600">Are you sure you want to permanently delete your comment?</p>
-                                            <button id="confirm-btn" type="submit" class="hidden rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white transition">Confirm</button>
-                                            <button id="cancel-btn" type="button" class="hidden rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" onclick="CancelDeleteConfirmation()">Cancel</button>
-                                        </form>
-                                    {% endif %}
+        {% if post.tags.all %}
+            <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                {% for tag in post.tags.all %}
+                    <a href="{% url 'tag-detail' pk=tag.pk %}" class="badge max-w-full wrap-break-word transition-colors duration-150 hover:border-gray-300 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700">
+                        <span aria-hidden="true">#</span>{{ tag.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </header>
+
+    <article class="card card-pad mt-8">
+        <p class="max-w-prose wrap-break-word whitespace-pre-line text-base leading-7 text-gray-600">{{ post.content }}</p>
+    </article>
+
+    <section class="mt-10" aria-labelledby="comments-heading">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="comments-heading" class="section-title">Comments</h2>
+            <span class="badge tabular">{{ comments|length }}</span>
+        </div>
+
+        {% if comments %}
+            <div class="mt-2 divide-y divide-gray-200">
+                {% for comment in comments %}
+                    <article id="comment-{{ comment.pk }}" class="py-5" data-comment>
+                        <p class="text-xs font-semibold text-gray-700">{{ comment.author }}</p>
+                        <p class="prose-muted mt-1.5 wrap-break-word whitespace-pre-line" data-comment-body>{{ comment.content }}</p>
+
+                        <form method="post" action="{% url 'forum-update-comment' pk=comment.pk %}" class="mt-3 hidden w-full" data-comment-edit-form>
+                            {% csrf_token %}
+                            <textarea name="content" aria-label="Edit comment" rows="3" class="field">{{ comment.content }}</textarea>
+                            <div class="mt-2 flex flex-wrap items-center gap-2">
+                                <button type="submit" class="btn-primary btn-sm">Save</button>
+                                <button type="button" class="btn-secondary btn-sm" data-comment-edit-cancel>Cancel</button>
+                            </div>
+                        </form>
+
+                        {% if comment.author == user %}
+                            <div class="mt-3" data-comment-actions>
+                                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                    <button type="button" class="btn-ghost btn-sm -ml-2" data-comment-edit>
+                                        <i class="fas fa-pen text-xs" aria-hidden="true"></i>
+                                        Edit
+                                    </button>
+                                    <form method="post" action="{% url 'forum-delete-comment' pk=comment.pk %}" class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                        {% csrf_token %}
+                                        <button type="button" class="btn-ghost btn-sm text-red-600 hover:bg-red-50 hover:text-red-700" data-comment-delete>
+                                            <i class="fas fa-trash text-xs" aria-hidden="true"></i>
+                                            Delete
+                                        </button>
+                                        <p class="hidden text-sm text-gray-600" data-comment-delete-prompt>Delete this comment permanently?</p>
+                                        <button type="submit" class="btn-danger btn-sm hidden" data-comment-delete-confirm>Confirm delete</button>
+                                        <button type="button" class="btn-secondary btn-sm hidden" data-comment-delete-cancel>Cancel</button>
+                                    </form>
                                 </div>
                             </div>
-                        {% endfor %}
-                    {% else %}
-                        <div class="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
-                            <p class="text-sm leading-relaxed text-emerald-800/80">No comments yet. Be the first to comment!</p>
-                        </div>
-                    {% endif %}
-                </div>
-            </section>
-        </div>
-    </div>
-    <script>
-        const deleteBtn = document.getElementById('delete-btn')
-        const editBtn = document.getElementById('edit-btn')
-        const confirmBtn = document.getElementById('confirm-btn')
-        const cancelBtn = document.getElementById('cancel-btn')
-        const deleteP = document.getElementById('delete-p')
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state mt-4 p-6">
+                <p class="prose-muted">No comments yet. Start the conversation below.</p>
+            </div>
+        {% endif %}
+    </section>
 
+    <section class="mt-8" aria-labelledby="composer-heading">
+        <form method="post" action="{% url 'forum-create-comment' pk=post.pk %}" class="card card-pad" novalidate>
+            {% csrf_token %}
+            <h2 id="composer-heading" class="section-title">Add a comment</h2>
+            <p class="prose-muted mt-1">Share what worked for you, or ask a follow-up question.</p>
 
-        function enableEdit(pk) {
-            const block = document.getElementById('comment-' + pk);
-            block.querySelector('.comment-text').style.display = 'none';
-            block.querySelector('.comment-form').style.display = 'block';
-            block.querySelector('.edit-btn').style.display = 'none';
-            deleteBtn.classList.add('hidden')
-        }
-        function cancelEdit(pk) {
-            const block = document.getElementById('comment-' + pk);
-            block.querySelector('.comment-text').style.display = 'block';
-            block.querySelector('.comment-form').style.display = 'none';
-            block.querySelector('.edit-btn').style.display = 'inline';
-        }
+            <div class="mt-4 w-full">
+                <label for="{{ form.content.id_for_label }}" class="sr-only">{{ form.content.label }}</label>
+                {{ form.content }}
+                {{ form.content.errors }}
+            </div>
 
-        function DeleteConfirmation() {
-            editBtn.classList.add('hidden')
-            deleteBtn.classList.add('hidden')
-            confirmBtn.classList.remove('hidden')
-            cancelBtn.classList.remove('hidden')
-            deleteP.classList.remove('hidden')
-        }
+            <div class="mt-4 flex justify-end">
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-comment-dots text-xs" aria-hidden="true"></i>
+                    Post comment
+                </button>
+            </div>
+        </form>
+    </section>
 
-        function CancelDeleteConfirmation() {
-            editBtn.classList.remove('hidden')
-            deleteBtn.classList.remove('hidden')
-            confirmBtn.classList.add('hidden')
-            cancelBtn.classList.add('hidden')
-            deleteP.classList.add('hidden')
-        }
-    </script>
 </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        document.querySelectorAll('[data-comment]').forEach(function (root) {
+            var body = root.querySelector('[data-comment-body]');
+            var editForm = root.querySelector('[data-comment-edit-form]');
+            var actions = root.querySelector('[data-comment-actions]');
+            var editBtn = root.querySelector('[data-comment-edit]');
+            var cancelEditBtn = root.querySelector('[data-comment-edit-cancel]');
+            var deleteBtn = root.querySelector('[data-comment-delete]');
+            var confirmBtn = root.querySelector('[data-comment-delete-confirm]');
+            var cancelDeleteBtn = root.querySelector('[data-comment-delete-cancel]');
+            var prompt = root.querySelector('[data-comment-delete-prompt]');
+
+            function show(el) {
+                if (el) { el.classList.remove('hidden'); }
+            }
+
+            function hide(el) {
+                if (el) { el.classList.add('hidden'); }
+            }
+
+            if (editBtn && editForm && body) {
+                editBtn.addEventListener('click', function () {
+                    hide(body);
+                    hide(actions);
+                    show(editForm);
+                    var field = editForm.querySelector('textarea');
+                    if (field) { field.focus(); }
+                });
+            }
+
+            if (cancelEditBtn && editForm && body) {
+                cancelEditBtn.addEventListener('click', function () {
+                    hide(editForm);
+                    show(body);
+                    show(actions);
+                    if (editBtn) { editBtn.focus(); }
+                });
+            }
+
+            if (deleteBtn && prompt && confirmBtn && cancelDeleteBtn) {
+                deleteBtn.addEventListener('click', function () {
+                    hide(editBtn);
+                    hide(deleteBtn);
+                    show(prompt);
+                    show(confirmBtn);
+                    show(cancelDeleteBtn);
+                    confirmBtn.focus();
+                });
+
+                cancelDeleteBtn.addEventListener('click', function () {
+                    hide(prompt);
+                    hide(confirmBtn);
+                    hide(cancelDeleteBtn);
+                    show(editBtn);
+                    show(deleteBtn);
+                    deleteBtn.focus();
+                });
+            }
+        });
+    </script>
 {% endblock %}

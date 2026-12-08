@@ -17,7 +17,8 @@ from pets.models import Pet
 class VetListView(LoginRequiredMixin, ListView):
     model = VetProfile
     template_name = "vets/vets-list.html"
-    paginate_by = 10
+    # 9 fills the three-column card grid exactly; 10 left a single orphan card.
+    paginate_by = 9
     context_object_name = "vets"
 
     def get_queryset(self):
@@ -70,7 +71,7 @@ class VetSearchView(LoginRequiredMixin, View):
             Q(user__first_name__icontains=query) | Q(user__last_name__icontains=query)
         ).exclude(is_published=False)
 
-        paginator = Paginator(vets_found, 10)
+        paginator = Paginator(vets_found, 9)
         page_number = request.GET.get("page")
         page_obj = paginator.get_page(page_number)
         context = {
@@ -83,15 +84,17 @@ class VetSearchView(LoginRequiredMixin, View):
 
 
 class ConfirmAppointmentView(LoginRequiredMixin, View):
-    def get(self, request, slug, pet_pk, slot_pk):
-        pet = get_object_or_404(Pet, pk=pet_pk)
+
+    def get(self, request, slug, slot_pk):
+        user = request.user
         vet = get_object_or_404(VetProfile, slug=slug)
         slot = get_object_or_404(AppointmentSlot, pk=slot_pk)
+        pets = Pet.objects.filter(owner_id=user.id)
 
         context = {
-            "pet": pet,
             "vet": vet,
-            "slot": slot
+            "slot": slot,
+            "pets": pets,
         }
 
         return render(request, "vets/vet-confirm_appointment.html", context)

@@ -1,61 +1,85 @@
 {% extends 'accounts/profile_card.html' %}
 
+{% block title %}Your vet profile{% endblock %}
+
 {% block profile_pic %}
     {% if vet.photo %}
-        <img id="ImagePreview" class="h-24 w-24 rounded-full object-cover ring-2 ring-emerald-100" src="{{ vet.photo.url }}">
+        <img id="ImagePreview" src="{{ vet.photo.url }}" alt="Your profile photo" class="h-24 w-24 rounded-full object-cover ring-1 ring-gray-200 sm:h-28 sm:w-28">
+        <div id="imagePreviewDiv" class="hidden h-24 w-24 flex-col items-center justify-center gap-1 rounded-full bg-emerald-50 text-emerald-800 ring-1 ring-emerald-100 sm:h-28 sm:w-28">
+            <i class="fas fa-user-md text-xl" aria-hidden="true"></i>
+            <span class="text-xs font-semibold uppercase tracking-wide">No photo</span>
+        </div>
     {% else %}
-        <div id="imagePreviewDiv" class="flex h-24 w-24 items-center justify-center rounded-full bg-emerald-50 text-sm text-emerald-700/60 ring-2 ring-emerald-100">No photo</div>
-        <img id="ImagePreview" class="hidden h-24 w-24 rounded-full" src="">
+        <div id="imagePreviewDiv" class="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-full bg-emerald-50 text-emerald-800 ring-1 ring-emerald-100 sm:h-28 sm:w-28">
+            <i class="fas fa-user-md text-xl" aria-hidden="true"></i>
+            <span class="text-xs font-semibold uppercase tracking-wide">No photo</span>
+        </div>
+        <img id="ImagePreview" src="" alt="" class="hidden h-24 w-24 rounded-full object-cover ring-1 ring-gray-200 sm:h-28 sm:w-28">
     {% endif %}
 {% endblock %}
 
 
 {% block change_pic_button %}
-<input type="file" name="photo" accept="image/*" id="photo-input" class="hidden"
+<input type="file" name="photo" accept="image/*" id="photo-input" class="peer sr-only"
        onchange="this.form.submit()">
-<label class="flex cursor-pointer items-center justify-center rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1.5 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" for="photo-input">Change photo</label>
+<label for="photo-input" class="btn-secondary cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-emerald-700">
+    <i class="fas fa-camera" aria-hidden="true"></i>
+    Change photo
+</label>
 {% endblock %}
 
 
 
 {% block vet_bottom_section %}
-        <h1 class="ml-2 mt-5 text-lg font-bold text-emerald-950">Vet profile</h1>
-        <div class="px-2 py-4">
-            <div class="grid grid-cols-2 gap-2 py-2">
-              {% block fields %}
-                <div class="flex flex-row gap-2">
-                    <label class="text-sm font-semibold text-emerald-900">Specialization:</label>
-                    <p class="text-emerald-800/80">{{ vet.specialization }}</p>
-                </div>
-                <div class="flex flex-row gap-2">
-                    <label class="text-sm font-semibold text-emerald-900">Years of experience:</label>
-                    <p class="text-emerald-800/80">{{ vet.years_of_experience }}</p>
-                </div>
-                <div class="col-span-2 flex flex-row gap-2">
-                </div>
-              {% endblock %}
-            </div>
-            <div class="border-b border-gray-200 py-2">
-                {% block biography %}
-                    <form method="POST" action="{% url 'update-vet-bio' %}">
-                        {% csrf_token %}
-                        <div class="grid w-full grid-cols-1">
-                            <label class="mb-1.5 block text-sm font-semibold text-emerald-900">Biography:</label>
-                            <textarea onchange="this.form.submit()" class="mb-6 w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20" name="bio" rows="3" style="resize:none">{{ vet.bio }}</textarea>
-                        </div>
-                    </form>
-                {% endblock %}
-            </div>
+<section aria-labelledby="professional-details-heading" class="card-pad border-t border-gray-200">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="professional-details-heading" class="section-title">Professional details</h2>
+        {% if vet.is_published %}
+            <span class="badge-accent">Published</span>
+        {% else %}
+            <span class="badge">Not published</span>
+        {% endif %}
+    </div>
+
+    <dl class="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+        {% block fields %}
+        <div class="min-w-0">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">Specialization</dt>
+            <dd class="mt-1 break-words text-sm font-medium text-gray-900">{{ vet.specialization }}</dd>
         </div>
+        <div class="min-w-0">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">Years of experience</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-900 tabular">{{ vet.years_of_experience }} years</dd>
+        </div>
+        {% endblock %}
+    </dl>
+
+    <div class="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-4 sm:p-5">
+        {% block biography %}
+            <form method="POST" action="{% url 'update-vet-bio' %}">
+                {% csrf_token %}
+                <label for="bio-input" class="field-label">Biography</label>
+                <textarea id="bio-input" name="bio" rows="3" class="field resize-none" onchange="this.form.submit()">{{ vet.bio }}</textarea>
+                <p class="field-help">Your changes save automatically when you leave this field.</p>
+            </form>
+        {% endblock %}
+    </div>
+</section>
 {% endblock %}
 
 {% block publish_button %}
     <form method="post" action="{% url 'publish-vet' %}">
     {% csrf_token %}
     {% if vet.is_published and vet.photo %}
-        <button type="submit" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100">Unpublish</button>
+        <button type="submit" class="btn-secondary">
+            <i class="fas fa-eye-slash" aria-hidden="true"></i>
+            Unpublish
+        </button>
     {% else %}
-        <button type="submit" class="rounded-lg bg-emerald-900 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950">Publish</button>
+        <button type="submit" class="btn-primary">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+            Publish
+        </button>
     {% endif %}
     </form>
 {% endblock %}

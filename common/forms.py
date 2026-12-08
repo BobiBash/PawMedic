@@ -11,12 +11,12 @@ class ReportIssueForm(forms.ModelForm):
         widgets = {
             "title": forms.TextInput(
                 attrs={
-                    "class": "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
+                    "class": "field"
                 }
             ),
             "issue": forms.Textarea(
                 attrs={
-                    "class": "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20",
+                    "class": "field",
                     "cols": 40,
                     "rows": 8,
                     "style": "resize:none",

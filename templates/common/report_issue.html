@@ -1,41 +1,48 @@
 {% extends 'base.html' %}
 
+{% block title %}Report an issue{% endblock %}
+
 {% block content %}
-    <form method="post" novalidate class="flex w-full max-w-2xl flex-col gap-5 rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
+<div class="container-narrow page-body">
+    <header class="flex flex-col">
+        <p class="eyebrow">Support</p>
+        <h1 class="page-title mt-1.5">Report an issue</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="prose-muted mt-4">
+            Tell us what went wrong. Your report goes to the PawMedic moderators, who review it from the queue.
+        </p>
+    </header>
+
+    <form method="post" novalidate class="card card-pad mt-8 flex flex-col gap-6">
         {% csrf_token %}
+
         <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Support</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Report an issue</h1>
-            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-            <p class="mt-5 text-sm leading-relaxed text-emerald-800/80">
-                Tell us what went wrong and our team will follow up on your report.
-            </p>
+            <label for="{{ form.title.id_for_label }}" class="field-label">{{ form.title.label }}</label>
+            {{ form.title }}
+            {% for error in form.title.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
+            <p class="mt-1.5 text-end text-xs tabular text-gray-500" id="title_char_count" aria-live="polite"></p>
         </div>
 
         <div>
-            <label for="{{ form.title.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.title.label }}</label>
-            <div>{{ form.title }}</div>
-            <div>{{ form.title.errors }}</div>
-            <p class="text-end text-xs text-emerald-800/80" id="title_char_count"></p>
+            <label for="{{ form.issue.id_for_label }}" class="field-label">{{ form.issue.label }}</label>
+            {{ form.issue }}
+            {% for error in form.issue.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
+            <p class="mt-1.5 text-end text-xs tabular text-gray-500" id="content_char_count" aria-live="polite"></p>
         </div>
 
-        <div>
-            <label for="{{ form.issue.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.issue.label }}</label>
-            <div>{{ form.issue }}</div>
-            <div>{{ form.issue.errors }}</div>
-            <p class="text-end text-xs text-emerald-800/80" id="content_char_count"></p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">
+        <div class="flex flex-wrap items-center gap-3 border-t border-gray-200 pt-5">
+            <button type="submit" class="btn-primary">
                 <i class="fas fa-paper-plane" aria-hidden="true"></i>
                 Submit report
             </button>
-            <a href="{% url 'home' %}" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-                Cancel
-            </a>
+            <a href="{% url 'home' %}" class="btn-ghost">Cancel</a>
         </div>
     </form>
+</div>
 {% endblock %}
 
 {% block scripts %}

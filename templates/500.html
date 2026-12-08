@@ -1,27 +1,29 @@
 {% extends 'base.html' %}
 
+{% block title %}Something went wrong{% endblock %}
+
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <div class="flex w-full max-w-130 flex-col items-center text-center rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8 lg:p-12">
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-800/80 ring-1 ring-emerald-700/80">
-                <i class="fas fa-paw text-xl text-lime-300"></i>
-            </span>
+<div class="container-page page-body">
+    <div class="card mx-auto max-w-lg px-6 py-12 text-center sm:px-10 sm:py-16">
+        <p aria-hidden="true" class="text-7xl font-bold leading-none tracking-tight tabular text-gray-200 sm:text-8xl">500</p>
 
-            <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.22em] text-red-600">Error 500</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Something went wrong</h1>
-            <span aria-hidden="true" class="mt-5 block h-1 w-16 rounded-full bg-lime-400"></span>
+        <p class="eyebrow mt-8">Error 500</p>
+        <h1 class="page-title mt-1.5">Something went wrong</h1>
+        <span class="accent-bar mx-auto mt-3" aria-hidden="true"></span>
 
-            <p class="mt-6 max-w-md text-base leading-relaxed text-emerald-800/80">Something went wrong on our end. Please try again in a moment.</p>
+        <p class="prose-muted mx-auto mt-5 max-w-sm">
+            This page could not be loaded because of a problem on our side. Try again in a moment.
+        </p>
 
-            <div class="mt-7 flex w-full flex-col gap-3">
-                <button type="button" onclick="location.reload()" class="flex w-full items-center justify-center rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">
-                    <i class="fas fa-sync-alt mr-2"></i>Try again
-                </button>
-                <a href="{% url 'home' %}" class="flex w-full items-center justify-center rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-                    <i class="fas fa-home mr-2"></i>Go home
-                </a>
-            </div>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="{% url 'home' %}" class="btn-primary">
+                <i class="fas fa-house" aria-hidden="true"></i>
+                Back to home
+            </a>
+            <button type="button" onclick="location.reload()" class="btn-secondary">
+                <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                Try again
+            </button>
         </div>
     </div>
 </div>

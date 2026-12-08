@@ -1,64 +1,84 @@
 {% extends 'base.html' %}
 
-{% block content %}
-    <div class="w-full max-w-5xl">
-        <header class="mb-6">
-            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Moderator queue</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Reported issues</h1>
-            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-            <p class="mt-5 text-sm leading-relaxed text-emerald-800/80">
-                Open a report to review the details, then resolve it once the reporter has been answered.
-            </p>
-        </header>
+{% block title %}Reported issues{% endblock %}
 
-        <div class="flex flex-col gap-4">
-            {% for issue in issues_list %}
-                <a href="{% url 'reported-issue-detail' pk=issue.id %}"
-                   class="group flex w-full flex-col gap-3 rounded-2xl border-l-4 border-red-500 bg-white p-4 text-left shadow-lg ring-1 ring-gray-900/5 transition hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div class="flex min-w-0 flex-col gap-1">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">Open report</span>
-                            <h2 class="break-words text-base font-bold text-emerald-950">{{ issue.title }}</h2>
-                        </div>
-                        <span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-semibold">#{{ issue.id }}</span>
+{% block content %}
+<div class="container-page page-body">
+    <header class="flex flex-col">
+        <p class="eyebrow">Moderator queue</p>
+        <h1 class="page-title mt-1.5">Reported issues</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="prose-muted mt-4 max-w-2xl">
+            Open a report to read it in full, then resolve it once the reporter has been answered.
+        </p>
+    </header>
+
+    <div class="mt-8{% if issues_list %} list-card{% endif %}">
+        {% for issue in issues_list %}
+            <a href="{% url 'reported-issue-detail' pk=issue.id %}"
+               class="list-row group flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        {% if issue.is_resolved %}
+                            <span class="badge-accent">Resolved</span>
+                        {% else %}
+                            <span class="badge">Open</span>
+                        {% endif %}
+                        <span class="text-xs font-medium tabular text-gray-500">#{{ issue.id }}</span>
                     </div>
 
-                    <p class="line-clamp-2 text-sm leading-relaxed break-all text-emerald-800/80">{{ issue.issue }}</p>
+                    <h2 class="mt-2 text-base font-semibold break-words text-gray-900 group-hover:text-emerald-800">
+                        {{ issue.title }}
+                    </h2>
+                    <p class="prose-muted mt-1 line-clamp-2 max-w-3xl break-words">{{ issue.issue }}</p>
 
-                    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-gray-200 pt-3">
-                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600">
-                            <span class="inline-flex items-center gap-1.5">
-                                <i class="fas fa-user text-xs text-emerald-700" aria-hidden="true"></i>
-                                {{ issue.user.get_fullname }}
-                            </span>
-                            <span class="inline-flex items-center gap-1.5">
-                                <i class="fas fa-calendar-day text-xs text-emerald-700" aria-hidden="true"></i>
-                                {{ issue.created_at }}
-                            </span>
-                        </div>
-                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:underline">
-                            Review
-                            <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1" aria-hidden="true"></i>
+                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fas fa-user text-gray-400" aria-hidden="true"></i>
+                            {{ issue.user.get_fullname }}
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 tabular">
+                            <i class="fas fa-calendar-day text-gray-400" aria-hidden="true"></i>
+                            {{ issue.created_at }}
                         </span>
                     </div>
-                </a>
-            {% empty %}
-                <div class="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
-                    <p class="text-sm leading-relaxed text-emerald-800/80">No issues have been reported yet.</p>
                 </div>
-            {% endfor %}
 
-            <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+                <span class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-emerald-700 group-hover:underline">
+                    Review
+                    <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                </span>
+            </a>
+        {% empty %}
+            <div class="empty-state">
+                <span class="icon-chip-accent mx-auto">
+                    <i class="fas fa-circle-check text-lg" aria-hidden="true"></i>
+                </span>
+                <h2 class="mt-4 text-base font-semibold text-gray-900">The queue is empty</h2>
+                <p class="prose-muted mx-auto mt-1 max-w-sm">
+                    Reports from pet owners will appear here as soon as one arrives.
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav aria-label="Pagination" class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-6">
+            <p class="text-sm text-gray-600">
+                Page <span class="font-semibold tabular text-gray-900">{{ page_obj.number }}</span>
+                of <span class="font-semibold tabular text-gray-900">{{ page_obj.paginator.num_pages }}</span>
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
                 {% if page_obj.has_previous %}
-                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=1">First</a>
-                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.prev_page_number }}">Previous</a>
+                    <a href="?page=1" class="btn-secondary btn-sm">First</a>
+                    <a href="?page={{ page_obj.prev_page_number }}" class="btn-secondary btn-sm">Previous</a>
                 {% endif %}
-                <span class="text-sm font-semibold text-emerald-900">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
                 {% if page_obj.has_next %}
-                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page={{ page_obj.next_page_number }}">Next</a>
-                    <a class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-3 py-1 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100" href="?page=last">Last</a>
+                    <a href="?page={{ page_obj.next_page_number }}" class="btn-secondary btn-sm">Next</a>
+                    <a href="?page=last" class="btn-secondary btn-sm">Last</a>
                 {% endif %}
             </div>
-        </div>
-    </div>
+        </nav>
+    {% endif %}
+</div>
 {% endblock %}

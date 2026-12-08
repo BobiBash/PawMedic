@@ -1,23 +1,29 @@
 {% extends 'base.html' %}
 
+{% block title %}Confirm your email{% endblock %}
+
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <div class="flex w-full max-w-130 flex-col items-start rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8 lg:p-12">
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-800/80 ring-1 ring-emerald-700/80">
-                <i class="fas fa-paw text-xl text-lime-300"></i>
+<div class="container-auth page-body">
+
+    <div class="card card-pad sm:p-8">
+        <header class="flex flex-col">
+            <span class="icon-chip" aria-hidden="true">
+                <i class="fas fa-envelope text-base" aria-hidden="true"></i>
             </span>
+            <p class="eyebrow mt-5">Almost there</p>
+            <h1 class="page-title mt-1.5">Confirm your email</h1>
+            <span class="accent-bar mt-3" aria-hidden="true"></span>
+        </header>
 
-            <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Almost there</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Confirm your email</h1>
-            <span aria-hidden="true" class="mt-5 block h-1 w-16 rounded-full bg-lime-400"></span>
+        <p class="prose-muted mt-4">We've sent a confirmation link to your email address. Open it to activate your account.</p>
+        <p class="prose-muted mt-2">Didn't get the email? Check your spam folder, then try signing in again.</p>
 
-            <p class="mt-6 text-base leading-relaxed text-emerald-800/80">We've sent a confirmation link to your email address. Click the link in that email to activate your PawMedic account.</p>
-            <p class="mt-3 text-sm leading-relaxed text-emerald-700">Didn't get the email? Check your spam folder, then try signing in again.</p>
+        <a href="{% url 'login' %}" class="btn-primary mt-6 w-full">Back to sign in</a>
 
-            <a href="{% url 'login' %}" class="mt-7 flex w-full items-center justify-center rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">Go to login</a>
-            <a href="{% url 'home' %}" class="mt-4 flex w-full items-center justify-center rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Back to home</a>
-        </div>
+        <p class="mt-5 text-center text-sm text-gray-600">
+            <a href="{% url 'home' %}" class="link">Back to home</a>
+        </p>
     </div>
+
 </div>
 {% endblock %}

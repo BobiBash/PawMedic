@@ -1,95 +1,156 @@
 {% extends 'base.html' %}
 
-{% block hero %}
-<div class="relative isolate mb-12 w-full overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-900 shadow-2xl animate-fade-in">
-    <div aria-hidden="true" class="pointer-events-none absolute -top-32 -right-24 h-80 w-80 rounded-full bg-lime-300/20 blur-3xl"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-emerald-400/20 blur-3xl"></div>
-    <i aria-hidden="true" class="fas fa-paw pointer-events-none absolute -right-6 -bottom-12 rotate-12 text-[14rem] text-white/5"></i>
-
-    <div class="relative px-6 py-14 text-center text-white md:px-16 md:py-20">
-        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-lime-300">Our story</p>
-        <h1 class="mt-1.5 text-4xl font-extrabold tracking-tight md:text-6xl">About PawMedic</h1>
-        <p class="mx-auto mt-4 max-w-2xl text-lg text-emerald-100 md:text-xl">
-            One calm, organised place where pet owners meet verified veterinarians.
-        </p>
-        <span aria-hidden="true" class="mx-auto mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-    </div>
-</div>
-{% endblock %}
+{% block title %}About{% endblock %}
 
 {% block content %}
-<section aria-labelledby="about-mission-heading" class="mx-auto w-full max-w-5xl rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
-    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Why PawMedic exists</p>
-    <h2 id="about-mission-heading" class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Care that stays organised</h2>
-    <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
+<div class="container-page page-body">
+    <header class="flex flex-col">
+        <p class="eyebrow">About PawMedic</p>
+        <h1 class="page-title mt-1.5">One calm place for the whole visit</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="prose-muted mt-4 max-w-2xl">
+            PawMedic is a veterinary care platform for pet owners and the clinics that treat them. It brings
+            appointments, pet profiles and a community of owners into one account.
+        </p>
+    </header>
 
-    <p class="mt-6 max-w-3xl text-sm leading-relaxed text-emerald-800/80">
-        Booking a vet visit usually means phone calls, paper records and notes scattered across three different apps.
-        PawMedic keeps the whole journey together: find a verified veterinarian, book an available time slot, keep every
-        pet&rsquo;s medical history in one place and talk to other owners in the community forum.
-    </p>
-
-    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div class="flex items-start gap-4">
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-800/80 ring-1 ring-emerald-700/80 flex-shrink-0">
-                <i class="fas fa-shield-halved text-xl text-lime-300"></i>
-            </span>
-            <div>
-                <h3 class="text-xl font-bold tracking-tight text-emerald-950">Verified veterinarians</h3>
-                <p class="mt-2 text-sm leading-relaxed text-emerald-800/80">
-                    Every clinic profile is reviewed and licensed before it appears in search, so you always know who is
-                    looking after your pet.
+    <section aria-labelledby="origin-heading" class="mt-12 grid gap-8 border-t border-gray-200 pt-10 sm:mt-14 sm:pt-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">Why it exists</p>
+            <h2 id="origin-heading" class="section-title mt-1.5">Pet care was never the hard part</h2>
+        </div>
+        <div class="lg:col-span-8">
+            <div class="flex max-w-2xl flex-col gap-5 text-base leading-7 text-gray-600">
+                <p>
+                    Finding a good veterinarian, booking a visit and knowing what happened last time should not
+                    need three phone calls and a search through old messages. In practice it often does: the
+                    vaccination date is on a card in a drawer, the appointment is in an email, and the notes from
+                    the last visit are somewhere else entirely.
+                </p>
+                <p>
+                    PawMedic keeps that journey in one place. You search for a veterinarian, read a profile they
+                    maintain themselves, and book a time slot they have published as available. Your pet's details
+                    stay in one account instead of scattered across notes. When a question does not need an
+                    appointment, the forum is there for the owners who have already asked it.
+                </p>
+                <p>
+                    Veterinarians get the same system from their side: a profile, a schedule they control and the
+                    appointments booked against it.
                 </p>
             </div>
         </div>
+    </section>
 
-        <div class="flex items-start gap-4">
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-800/80 ring-1 ring-emerald-700/80 flex-shrink-0">
-                <i class="fas fa-calendar-check text-xl text-lime-300"></i>
-            </span>
-            <div>
-                <h3 class="text-xl font-bold tracking-tight text-emerald-950">Booking without the phone tag</h3>
-                <p class="mt-2 text-sm leading-relaxed text-emerald-800/80">
-                    Vet schedules are published as time slots you can book online &mdash; no waiting on hold, no double
-                    bookings.
-                </p>
-            </div>
+    <section aria-labelledby="capabilities-heading" class="mt-12 grid gap-8 border-t border-gray-200 pt-10 sm:mt-14 sm:pt-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">What it does</p>
+            <h2 id="capabilities-heading" class="section-title mt-1.5">Four things, in one account</h2>
+            <p class="prose-muted mt-4 max-w-sm">
+                Nothing here is a separate app to install or a password to remember twice.
+            </p>
         </div>
 
-        <div class="flex items-start gap-4">
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-800/80 ring-1 ring-emerald-700/80 flex-shrink-0">
-                <i class="fas fa-file-medical text-xl text-lime-300"></i>
-            </span>
-            <div>
-                <h3 class="text-xl font-bold tracking-tight text-emerald-950">Records that travel with you</h3>
-                <p class="mt-2 text-sm leading-relaxed text-emerald-800/80">
-                    Each pet keeps a profile with its health details and appointment history, ready for any vet you
-                    visit.
-                </p>
+        <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+            <div class="flex items-start gap-4">
+                <span class="icon-chip">
+                    <i class="fas fa-shield-halved text-lg" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-gray-900">Know who you are booking</h3>
+                    <p class="prose-muted mt-1">
+                        Each veterinarian maintains their own profile with their specialisation and experience, so
+                        you know who is looking after your pet.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+                <span class="icon-chip">
+                    <i class="fas fa-calendar-check text-lg" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-gray-900">Booking without the phone tag</h3>
+                    <p class="prose-muted mt-1">
+                        Published schedules show the slots that are genuinely free, so a booking takes a minute and
+                        cannot be doubled.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+                <span class="icon-chip">
+                    <i class="fas fa-file-medical text-lg" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-gray-900">Records that travel with you</h3>
+                    <p class="prose-muted mt-1">
+                        Each pet keeps a profile with its species, breed, date of birth and photo, ready for any
+                        veterinarian you visit.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+                <span class="icon-chip">
+                    <i class="fas fa-comments text-lg" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-gray-900">A community that answers</h3>
+                    <p class="prose-muted mt-1">
+                        Ask questions and read what other owners have already been through, without waiting for an
+                        appointment.
+                    </p>
+                </div>
             </div>
         </div>
+    </section>
 
-        <div class="flex items-start gap-4">
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-800/80 ring-1 ring-emerald-700/80 flex-shrink-0">
-                <i class="fas fa-comments text-xl text-lime-300"></i>
-            </span>
-            <div>
-                <h3 class="text-xl font-bold tracking-tight text-emerald-950">A community that answers</h3>
-                <p class="mt-2 text-sm leading-relaxed text-emerald-800/80">
-                    Ask questions, share experiences and pick up practical advice from owners who have been there
-                    already.
-                </p>
+    <section aria-labelledby="steps-heading" class="mt-12 grid gap-8 border-t border-gray-200 pt-10 sm:mt-14 sm:pt-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+            <p class="eyebrow">How it works</p>
+            <h2 id="steps-heading" class="section-title mt-1.5">From finding a vet to keeping the record</h2>
+        </div>
+
+        <ol class="grid gap-8 lg:col-span-8 sm:grid-cols-3">
+            <li>
+                <span class="icon-chip text-sm font-semibold tabular">1</span>
+                <h3 class="mt-4 text-sm font-semibold text-gray-900">Add your pet</h3>
+                <p class="prose-muted mt-1">Create a profile with the details your veterinarian will ask for.</p>
+            </li>
+            <li>
+                <span class="icon-chip text-sm font-semibold tabular">2</span>
+                <h3 class="mt-4 text-sm font-semibold text-gray-900">Book a slot</h3>
+                <p class="prose-muted mt-1">Pick a veterinarian and a time they have published as available.</p>
+            </li>
+            <li>
+                <span class="icon-chip text-sm font-semibold tabular">3</span>
+                <h3 class="mt-4 text-sm font-semibold text-gray-900">Keep the profile</h3>
+                <p class="prose-muted mt-1">Keep your pet's details up to date so the next visit starts from the full picture.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="mt-12 sm:mt-14">
+        <div class="rounded-2xl bg-emerald-950 p-6 sm:p-10">
+            <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-xl">
+                    <h2 class="text-xl font-semibold tracking-tight text-white sm:text-2xl">Start with a veterinarian</h2>
+                    <p class="mt-2 text-sm leading-6 text-emerald-100/70">
+                        Browse veterinarians, or read the forum first to see how other owners use PawMedic.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="{% url 'vets-list' %}" class="btn-primary">
+                        <i class="fas fa-user-md" aria-hidden="true"></i>
+                        Find a veterinarian
+                    </a>
+                    <a href="{% url 'forum-posts-list' %}" class="btn-secondary">
+                        <i class="fas fa-comments" aria-hidden="true"></i>
+                        Visit the forum
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-
-    <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-gray-200 pt-6">
-        <a href="{% url 'vets-list' %}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">
-            <i class="fas fa-user-md" aria-hidden="true"></i>Find a veterinarian
-        </a>
-        <a href="{% url 'forum-posts-list' %}" class="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-            <i class="fas fa-comments" aria-hidden="true"></i>Visit the forum
-        </a>
-    </div>
-</section>
+    </section>
+</div>
 {% endblock %}

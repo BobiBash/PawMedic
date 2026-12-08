@@ -12,11 +12,7 @@ from .mixins import AnonymousRequiredMixin, PasswordValidationMixin
 from .models import PawMedicUser, VetProfile
 from .validators import validate_password_strength, validate_username_taken
 
-INPUT_CLASSES = (
-    "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
-    "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
-    "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
-)
+INPUT_CLASSES = "field"
 
 
 class RegistrationForm(UserCreationForm):
@@ -36,11 +32,7 @@ class RegistrationForm(UserCreationForm):
         super().__init__(*args, **kwargs)
         self.role = role
 
-        input_classes = (
-            "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
-            "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
-            "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
-        )
+        input_classes = INPUT_CLASSES
         for field in self.fields:
             css = (
                 f"{input_classes} pr-11"
@@ -70,11 +62,7 @@ class VetProfileForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        input_classes = (
-            "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
-            "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
-            "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
-        )
+        input_classes = INPUT_CLASSES
         for field in self.fields:
             self.fields[field].widget.attrs["class"] = input_classes
             self.fields[field].help_text = None
@@ -106,11 +94,7 @@ class LoginForm(AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        input_classes = (
-            "w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 "
-            "text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none "
-            "focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
-        )
+        input_classes = INPUT_CLASSES
         self.fields["username"].widget.attrs.update(
             {"class": input_classes, "autocomplete": "username"}
         )

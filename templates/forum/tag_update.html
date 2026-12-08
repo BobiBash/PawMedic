@@ -1,24 +1,32 @@
 {% extends 'base.html' %}
 
+{% block title %}Edit tag{% endblock %}
+
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <form method="post" class="flex w-full max-w-130 flex-col items-start rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8 lg:p-12">
-            {% csrf_token %}
-            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Tags</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Edit Tag: {{ object.name }}</h1>
-            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-            <p class="mt-4 text-sm leading-relaxed text-emerald-800/80">Rename the tag. Posts already using it keep the updated name.</p>
+<div class="container-narrow page-body">
+    <form method="post" class="card card-pad">
+        {% csrf_token %}
 
-            <div class="mt-6 w-full">
-                <label for="{{ form.name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ form.name.label }}</label>
-                {{ form.name }}
-                {{ form.name.errors }}
-            </div>
+        <header class="flex flex-col">
+            <p class="eyebrow">Community</p>
+            <h1 class="page-title mt-1.5">Edit tag</h1>
+            <span class="accent-bar mt-3" aria-hidden="true"></span>
+            <p class="prose-muted mt-3">Renaming <span class="font-semibold text-gray-900 wrap-break-word">#{{ object.name }}</span> applies the new name to every post that uses it.</p>
+        </header>
 
-            <button type="submit" class="mt-6 w-full rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">Update Tag</button>
-            <a href="{% url 'tag-list' %}" class="mt-3 flex w-full items-center justify-center rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Back to Tags</a>
-        </form>
-    </div>
+        <div class="mt-8 w-full border-t border-gray-200 pt-8">
+            <label for="{{ form.name.id_for_label }}" class="field-label">{{ form.name.label }}</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="mt-8 flex flex-col-reverse gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-end">
+            <a href="{% url 'tag-list' %}" class="btn-secondary">Cancel</a>
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-check text-xs" aria-hidden="true"></i>
+                Save changes
+            </button>
+        </div>
+    </form>
 </div>
 {% endblock %}

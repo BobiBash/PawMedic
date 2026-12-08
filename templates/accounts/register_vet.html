@@ -1,19 +1,36 @@
 {% extends 'accounts/register_base.html' %}
 
+{% block title %}Veterinarian registration{% endblock %}
+
+{% block reg_eyebrow %}For veterinarians{% endblock %}
+
+{% block reg_heading %}Register as a veterinarian{% endblock %}
+
+{% block reg_intro %}Manage your schedule, publish your profile and reach more pet owners.{% endblock %}
+
+{% block reg_submit %}Create veterinarian account{% endblock %}
+
 {% block extra_fields %}
-        <div class="w-full">
-            <label for="{{ vet_form.specialization.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ vet_form.specialization.label }}</label>
-            {{ vet_form.specialization }}
-            {{ vet_form.specialization.errors }}
-        </div>
-        <div class="w-full">
-            <label for="{{ vet_form.years_of_experience.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ vet_form.years_of_experience.label }}</label>
-            {{ vet_form.years_of_experience }}
-            {{ vet_form.years_of_experience.errors }}
-        </div>
-        <div class="w-full">
-            <label for="{{ vet_form.bio.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-emerald-900">{{ vet_form.bio.label }}</label>
-            {{ vet_form.bio }}
-            {{ vet_form.bio.errors }}
-        </div>
+            <div class="border-t border-gray-200 pt-5 sm:col-span-2">
+                <h2 class="section-title">Professional details</h2>
+                <p class="prose-muted mt-1">Shown on your veterinarian profile.</p>
+            </div>
+
+            <div>
+                <label for="{{ vet_form.specialization.id_for_label }}" class="field-label">{{ vet_form.specialization.label }}</label>
+                {{ vet_form.specialization }}
+                {{ vet_form.specialization.errors }}
+            </div>
+
+            <div>
+                <label for="{{ vet_form.years_of_experience.id_for_label }}" class="field-label">{{ vet_form.years_of_experience.label }}</label>
+                {{ vet_form.years_of_experience }}
+                {{ vet_form.years_of_experience.errors }}
+            </div>
+
+            <div class="sm:col-span-2">
+                <label for="{{ vet_form.bio.id_for_label }}" class="field-label">{{ vet_form.bio.label }}</label>
+                {{ vet_form.bio }}
+                {{ vet_form.bio.errors }}
+            </div>
 {% endblock %}

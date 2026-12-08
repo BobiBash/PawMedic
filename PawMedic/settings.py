@@ -215,3 +215,8 @@ TAILWIND_CLI_PATH = os.getenv(
     "TAILWIND_CLI_PATH",
     str(Path(os.getenv("LOCALAPPDATA", BASE_DIR)) / "PawMedic" / "tailwindcss.exe"),
 )
+
+# Keep the Tailwind source under version control. The django-tailwind-cli
+# default lives in the git-ignored .django_tailwind_cli/ directory, where the
+# design tokens could not be reviewed or restored on another machine.
+TAILWIND_CLI_SRC_CSS = "assets/css/source.css"

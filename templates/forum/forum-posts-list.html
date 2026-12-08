@@ -1,58 +1,109 @@
 {% extends 'base.html' %}
+
 {% load time_ago %}
 
+{% block title %}Forum{% endblock %}
+
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <div class="flex w-full max-w-130 flex-col items-start">
+<div class="container-page page-body">
 
-            <div class="flex w-full flex-wrap items-center justify-between gap-4">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Community</p>
-                    <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Forum</h1>
-                    <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <a href="{% url 'forum-post-create' %}" class="rounded-lg bg-lime-300 px-6 py-3 font-bold text-emerald-950 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700">Create Post +</a>
-                    <a href="{% url 'tag-list' %}" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Tags</a>
-                </div>
-            </div>
+    <header class="flex flex-wrap items-end justify-between gap-4 border-b border-gray-200 pb-5">
+        <div class="flex flex-col">
+            <p class="eyebrow">Community</p>
+            <h1 class="page-title mt-1.5">Forum</h1>
+            <span class="accent-bar mt-3" aria-hidden="true"></span>
+            <p class="prose-muted mt-3 max-w-2xl">Ask a question, share what worked, or help another owner in the community.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{% url 'tag-list' %}" class="btn-secondary">
+                <i class="fas fa-tags text-xs text-emerald-700" aria-hidden="true"></i>
+                Tags
+            </a>
+            <a href="{% url 'forum-post-create' %}" class="btn-primary">
+                <i class="fas fa-plus text-xs" aria-hidden="true"></i>
+                New post
+            </a>
+        </div>
+    </header>
 
-            <div class="mt-8 flex w-full flex-col gap-4">
-            {% if object_list %}
-                {% for object in object_list %}
-                    <article class="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
-                        <div class="flex flex-wrap items-start justify-between gap-3">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-baseline gap-2">
-                                    <a href="{% url 'forum-post-details' pk=object.pk %}" class="text-xl font-bold tracking-tight text-emerald-950 hover:underline">{{ object.title }}</a>
-                                    <p class="text-xs text-gray-500">{{ object.created_on|posted_time_ago }}</p>
-                                </div>
-                                <p class="mt-2 line-clamp-2 wrap-break-word text-sm leading-relaxed text-emerald-800/80">{{ object.content }}</p>
-                                {% if object.tags.all %}
-                                    <div class="mt-3 flex flex-wrap gap-1">
-                                        {% for tag in object.tags.all %}
-                                            <a href="{% url 'tag-detail' pk=tag.pk %}" class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-semibold hover:underline">#{{ tag.name }}</a>
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-                            </div>
-                            {% if object.author == user %}
-                                <div class="flex shrink-0 flex-wrap gap-2">
-                                    <a href="{% url 'forum-edit-post' pk=object.pk %}" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Edit</a>
-                                    <a href="{% url 'forum-delete-post' pk=object.pk %}" class="rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50">Delete</a>
+    {% if object_list %}
+        <div class="list-card mt-8">
+            {% for object in object_list %}
+                <article class="list-row group relative">
+                    <div class="flex items-start gap-4">
+                        <div class="min-w-0 flex-1">
+                            <h2 class="text-base font-semibold wrap-break-word">
+                                <a href="{% url 'forum-post-details' pk=object.pk %}" class="text-gray-900 transition-colors duration-150 after:absolute after:inset-0 after:content-[''] hover:text-emerald-800 hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">{{ object.title }}</a>
+                            </h2>
+                            <p class="mt-1 text-xs text-gray-500">
+                                <span class="tabular">{{ object.created_on|posted_time_ago }}</span>
+                            </p>
+                            <p class="mt-2 line-clamp-2 wrap-break-word text-sm leading-6 text-gray-600">{{ object.content }}</p>
+
+                            {% if object.tags.all or object.author == user %}
+                                <div class="relative z-10 mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                                    {% if object.tags.all %}
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            {% for tag in object.tags.all %}
+                                                <a href="{% url 'tag-detail' pk=tag.pk %}" class="badge max-w-full wrap-break-word transition-colors duration-150 hover:border-gray-300 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700">
+                                                    <span aria-hidden="true">#</span>{{ tag.name }}
+                                                </a>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+
+                                    {% if object.author == user %}
+                                        <div class="ml-auto flex shrink-0 items-center gap-2">
+                                            <a href="{% url 'forum-edit-post' pk=object.pk %}" class="btn-secondary btn-sm">
+                                                <i class="fas fa-pen text-xs" aria-hidden="true"></i>
+                                                Edit<span class="sr-only"> {{ object.title }}</span>
+                                            </a>
+                                            <a href="{% url 'forum-delete-post' pk=object.pk %}" class="btn-danger-ghost btn-sm">
+                                                <i class="fas fa-trash text-xs" aria-hidden="true"></i>
+                                                Delete<span class="sr-only"> {{ object.title }}</span>
+                                            </a>
+                                        </div>
+                                    {% endif %}
                                 </div>
                             {% endif %}
                         </div>
-                    </article>
-                {% endfor %}
-            {% else %}
-                <div class="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
-                    <p class="text-sm leading-relaxed text-emerald-800/80">No posts yet. Start the first conversation.</p>
-                </div>
-            {% endif %}
-            </div>
+
+                        <i class="fas fa-chevron-right mt-1.5 shrink-0 text-xs text-gray-300 transition-colors duration-150 group-hover:text-gray-500" aria-hidden="true"></i>
+                    </div>
+                </article>
+            {% endfor %}
         </div>
-    </div>
+
+        {% if is_paginated %}
+            <nav aria-label="Pagination" class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm text-gray-500">
+                    Page <span class="tabular">{{ page_obj.number }}</span> of <span class="tabular">{{ page_obj.paginator.num_pages }}</span>
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" class="btn-secondary btn-sm">
+                            <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+                            Previous
+                        </a>
+                    {% endif %}
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" class="btn-secondary btn-sm">
+                            Next
+                            <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="empty-state mt-8">
+            <span class="icon-chip mx-auto">
+                <i class="fas fa-comments" aria-hidden="true"></i>
+            </span>
+            <h2 class="mt-4 text-base font-semibold text-gray-900">No posts yet</h2>
+            <p class="prose-muted mx-auto mt-1 max-w-sm">Start the first conversation about caring for your pet.</p>
+        </div>
+    {% endif %}
+
 </div>
 {% endblock %}

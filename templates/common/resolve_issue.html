@@ -1,37 +1,53 @@
 {% extends 'base.html' %}
 
+{% block title %}Resolve issue{% endblock %}
+
 {% block content %}
-    <form method="post" class="flex w-full max-w-2xl flex-col gap-5 rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8">
+<div class="container-narrow page-body">
+    <a href="{% url 'reported-issue-detail' pk=pk %}" class="btn-ghost btn-sm -ml-2">
+        <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+        Back to the report
+    </a>
+
+    <header class="mt-4 flex flex-col">
+        <p class="eyebrow">Moderator action</p>
+        <h1 class="page-title mt-1.5">Resolve issue</h1>
+        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="prose-muted mt-4">
+            Send the reporter a closing message. The report leaves the queue as soon as it is sent.
+        </p>
+    </header>
+
+    {% if title %}
+        <div class="card card-pad mt-8">
+            <p class="eyebrow">Report being closed</p>
+            <p class="mt-2 text-sm font-semibold break-words text-gray-900">{{ title }}</p>
+            <p class="mt-1 text-xs tabular text-gray-500">#{{ pk }}</p>
+        </div>
+    {% endif %}
+
+    <form method="post" class="card card-pad mt-4 flex flex-col gap-6">
         {% csrf_token %}
+
         <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Moderator action</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Resolve issue</h1>
-            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-            <p class="mt-5 text-sm leading-relaxed text-emerald-800/80">
-                Send the reporter a closing message. The report leaves the queue as soon as it is sent.
-            </p>
+            <label for="subject" class="field-label">Subject</label>
+            <input id="subject" type="text" name="subject" required class="field">
         </div>
 
-        <div class="flex flex-col">
-            <label for="subject" class="mb-1.5 block text-sm font-semibold text-emerald-900">Subject:</label>
-            <input id="subject" type="text" name="subject" required class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20">
+        <div>
+            <label for="message" class="field-label">Message</label>
+            <textarea id="message" name="message" cols="30" rows="10" class="field" required></textarea>
         </div>
 
-        <div class="flex flex-col">
-            <label for="message" class="mb-1.5 block text-sm font-semibold text-emerald-900">Message:</label>
-            <textarea id="message" name="message" cols="30" rows="15" style="resize:none" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3.5 py-2.5 text-base text-emerald-950 placeholder:text-emerald-900/40 outline-none focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20" required></textarea>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-900 px-4 py-3 text-base font-bold text-white shadow-lg shadow-emerald-900/25 transition hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-900">
+        <div class="flex flex-wrap items-center gap-3 border-t border-gray-200 pt-5">
+            <button type="submit" class="btn-primary">
                 <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                Send &amp; Resolve
+                Send and resolve
             </button>
-            <a href="{% url 'reported-issue-detail' pk=pk %}" class="rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-3 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-                Cancel
-            </a>
+            <a href="{% url 'reported-issue-detail' pk=pk %}" class="btn-ghost">Cancel</a>
         </div>
     </form>
+</div>
 {% endblock %}
 
 {% block scripts %}

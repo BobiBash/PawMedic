@@ -1,31 +1,46 @@
 {% extends 'base.html' %}
 
+{% block title %}Delete post{% endblock %}
+
 {% block content %}
-<div class="relative isolate w-full">
-    <div class="mx-auto w-full max-w-300 px-4 py-8">
-        <form method="post" class="flex w-full max-w-130 flex-col items-start rounded-2xl bg-white p-6 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-900/10 sm:p-8 lg:p-12">
-            {% csrf_token %}
-            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-700">Confirm deletion</p>
-            <h1 class="mt-1.5 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Delete post</h1>
-            <span aria-hidden="true" class="mt-3 block h-1 w-16 rounded-full bg-lime-400"></span>
-            <p class="mt-4 text-sm leading-relaxed text-emerald-800/80">This permanently removes the post and its comments. This action cannot be undone.</p>
+<div class="container-narrow page-body">
+    <form method="post" class="card card-pad flex w-full flex-col">
+        {% csrf_token %}
 
-            <div class="mt-6 flex w-full flex-col gap-4">
-                <div class="w-full">
-                    <p class="mb-1.5 block text-sm font-semibold text-emerald-900">Title</p>
-                    <p class="w-full rounded-lg border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-base text-emerald-950">{{ object.title }}</p>
-                </div>
-                <div class="w-full">
-                    <p class="mb-1.5 block text-sm font-semibold text-emerald-900">Content</p>
-                    <p class="h-48 w-full overflow-y-auto rounded-lg border border-gray-200 bg-gray-100 px-3.5 py-2.5 wrap-break-word text-sm leading-relaxed text-emerald-800/80">{{ object.content }}</p>
-                </div>
-            </div>
+        <div class="flex items-start gap-4">
+            <span class="icon-chip bg-red-50 text-red-600 ring-red-100" aria-hidden="true">
+                <i class="fas fa-trash text-base" aria-hidden="true"></i>
+            </span>
+            <header class="flex min-w-0 flex-col">
+                <p class="eyebrow text-red-600">Confirm deletion</p>
+                <h1 class="page-title mt-1.5">Delete post</h1>
+                <span class="accent-bar mt-3" aria-hidden="true"></span>
+            </header>
+        </div>
 
-            <div class="mt-8 flex w-full flex-wrap gap-2">
-                <a href="{% url 'forum-posts-list' %}" class="flex-1 rounded-lg border border-emerald-300 bg-emerald-50/60 px-4 py-2 text-center text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">Cancel</a>
-                <button type="submit" class="flex-1 rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white transition">Delete</button>
+        <div class="alert alert-error mt-6">
+            <i class="fas fa-triangle-exclamation mt-0.5 shrink-0 text-red-600" aria-hidden="true"></i>
+            <span>This permanently removes the post and its comments. This action cannot be undone.</span>
+        </div>
+
+        <dl class="mt-6 flex w-full flex-col gap-4">
+            <div class="w-full">
+                <dt class="field-label">Title</dt>
+                <dd class="wrap-break-word text-sm font-medium text-gray-900">{{ object.title }}</dd>
             </div>
-        </form>
-    </div>
+            <div class="w-full">
+                <dt class="field-label">Content</dt>
+                <dd class="max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-3 wrap-break-word whitespace-pre-line text-sm leading-6 text-gray-600">{{ object.content }}</dd>
+            </div>
+        </dl>
+
+        <div class="mt-8 flex w-full flex-col-reverse gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-end">
+            <a href="{% url 'forum-posts-list' %}" class="btn-secondary">Cancel</a>
+            <button type="submit" class="btn-danger">
+                <i class="fas fa-trash text-xs" aria-hidden="true"></i>
+                Delete post
+            </button>
+        </div>
+    </form>
 </div>
 {% endblock %}

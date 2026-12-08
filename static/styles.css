@@ -1,56 +1,20 @@
-/* WebKit browsers (Chrome, Safari) */
+/* Unlayered project CSS. Only rules that Tailwind utilities cannot express
+   belong here — everything else lives in assets/css/source.css.
+
+   Removed on purpose:
+   - the global `* { transition: ... }` rule (animated every colour change,
+     including on first paint, and overrode component-level timing)
+   - the custom `input[type=checkbox]` skin (it blocked `accent-emerald-700`)
+   - the scrollbar skin and `.animate-fade-in` (both now in source.css) */
+
+/* Hide the native number-input spinners; the stepper is not part of the design. */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-/* Firefox */
-input[type=number] {
+input[type="number"] {
     -moz-appearance: textfield;
-}
-
-input[type='checkbox'] {
-    -webkit-appearance:none;
-    width:25px;
-    height:25px;
-    background:white;
-    border-radius:5px;
-    border:2px solid #555;
-}
-input[type='checkbox']:checked {
-    background: #555555;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #10b981, #059669);
-    border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(to bottom, #059669, #047857);
-}
-
-/* Smooth transitions */
-* {
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-/* Custom animations */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in {
-    animation: fadeIn 0.5s ease-out;
+    appearance: textfield;
 }

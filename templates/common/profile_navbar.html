@@ -1,22 +1,44 @@
 {% extends 'base.html' %}
 
 {% block navbar %}
-<nav class="sticky container [&>a]:px-2 [&>a]:rounded-lg mx-auto text-center text-lg bg-white w-xl flex gap-6 justify-center">
-    {% if user.role == 'OWNER' %}
-        <a href="{% url 'user-profile' %}" class="hover:bg-emerald-100">Your Profile</a>
-    {% else %}
-        <a href="{% url 'vet-profile' %}" class="hover:bg-emerald-100">Your Profile</a>
-    {% endif %}
-    <a href="{% url 'pets' %}" class="hover:bg-emerald-100">Pets</a>
-    {% if user.role == 'OWNER' %}
-        <a href="{% url 'appointments' %}" class="hover:bg-emerald-100">Appointments</a>
-    {% elif user.role == 'VET' and user.vet_profile %}
-        <a href="{% url 'vet-schedule' slug=user.vet_profile.slug %}" class="hover:bg-emerald-100">Schedule</a>
-    {% endif %}
-    {% if user.role == 'VET' and user.vet_profile %}
-        <a href="{% url 'vet-favorited_by' %}" class="hover:bg-emerald-100">Favorited By</a>
-    {% else %}
-        <a href="{% url 'user-favorites' %}" class="hover:bg-emerald-100">Favorites</a>
-    {% endif %}
+{% url 'user-profile' as user_profile_url %}
+{% url 'vet-profile' as vet_profile_url %}
+{% url 'pets' as pets_url %}
+{% url 'appointments' as appointments_url %}
+{% url 'user-favorites' as favorites_url %}
+{% url 'vet-favorited_by' as favorited_by_url %}
+
+<nav aria-label="Account" class="mx-auto max-w-4xl py-2">
+    <ul class="flex flex-wrap items-center gap-1">
+        <li class="shrink-0">
+            {% if user.role == 'OWNER' %}
+                <a href="{% url 'user-profile' %}" class="nav-pill whitespace-nowrap{% if request.path == user_profile_url %} nav-pill-active{% endif %}"{% if request.path == user_profile_url %} aria-current="page"{% endif %}>Profile</a>
+            {% else %}
+                <a href="{% url 'vet-profile' %}" class="nav-pill whitespace-nowrap{% if request.path == vet_profile_url %} nav-pill-active{% endif %}"{% if request.path == vet_profile_url %} aria-current="page"{% endif %}>Profile</a>
+            {% endif %}
+        </li>
+        <li class="shrink-0">
+            <a href="{% url 'pets' %}" class="nav-pill whitespace-nowrap{% if pets_url in request.path %} nav-pill-active{% endif %}"{% if pets_url in request.path %} aria-current="page"{% endif %}>Pets</a>
+        </li>
+        {% if user.role == 'OWNER' %}
+            <li class="shrink-0">
+                <a href="{% url 'appointments' %}" class="nav-pill whitespace-nowrap{% if request.path == appointments_url %} nav-pill-active{% endif %}"{% if request.path == appointments_url %} aria-current="page"{% endif %}>Appointments</a>
+            </li>
+        {% elif user.role == 'VET' and user.vet_profile %}
+            {% url 'vet-schedule' slug=user.vet_profile.slug as schedule_url %}
+            <li class="shrink-0">
+                <a href="{% url 'vet-schedule' slug=user.vet_profile.slug %}" class="nav-pill whitespace-nowrap{% if request.path == schedule_url %} nav-pill-active{% endif %}"{% if request.path == schedule_url %} aria-current="page"{% endif %}>Schedule</a>
+            </li>
+        {% endif %}
+        {% if user.role == 'VET' and user.vet_profile %}
+            <li class="shrink-0">
+                <a href="{% url 'vet-favorited_by' %}" class="nav-pill whitespace-nowrap{% if request.path == favorited_by_url %} nav-pill-active{% endif %}"{% if request.path == favorited_by_url %} aria-current="page"{% endif %}>Favorited by</a>
+            </li>
+        {% else %}
+            <li class="shrink-0">
+                <a href="{% url 'user-favorites' %}" class="nav-pill whitespace-nowrap{% if request.path == favorites_url %} nav-pill-active{% endif %}"{% if request.path == favorites_url %} aria-current="page"{% endif %}>Favorites</a>
+            </li>
+        {% endif %}
+    </ul>
 </nav>
 {% endblock %}
