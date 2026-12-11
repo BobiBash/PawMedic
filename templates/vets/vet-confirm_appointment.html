@@ -90,14 +90,11 @@
             {% if pets %}
                 <label for="pet-select" class="field-label">Which pet is this appointment for?</label>
                 <select id="pet-select" name="pet" class="field" required>
-                    {% for pet in pets %}
-                        <option value="{{ pet.pk }}">{{ pet.name }} ({{ pet.breed }})</option>
+                    {% for pet in form.pet.field.queryset %}
+                        <option value="{{ pet.pk }}">{{ pet.name }}</option>
                     {% endfor %}
                 </select>
-                <p class="field-help">Only pets saved on your account can be booked.</p>
-                {% if form.pet.errors %}
-                    <p class="field-error">{{ form.pet.errors.0 }}</p>
-                {% endif %}
+                {{ form.pet.errors }}
 
                 <p class="prose-muted mt-4">Confirm to reserve this time with Dr. {{ vet.get_fullname }}.</p>
 
@@ -109,6 +106,7 @@
                 <p class="prose-muted">You need a pet saved on your account before you can book this time.</p>
                 <a href="{% url 'add-pet' %}" class="btn-primary mt-4">Add a pet</a>
             {% endif %}
+
         </form>
     </section>
 

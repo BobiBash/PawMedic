@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointment booked{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* The stamp is the one loud element on this page: the disc is pressed in
+       on arrival like an impression stamped onto a card. */
+    .stamp-disc {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 4.25rem;
+        width: 4.25rem;
+        border-radius: 9999px;
+        background: var(--color-emerald-950, #022c22);
+        color: var(--color-lime-300, #bef264);
+        font-size: 1.4rem;
+        animation: stamp-press 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    }
+
+    @keyframes stamp-press {
+        from { opacity: 0; transform: scale(1.16); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .stamp-disc { animation: none; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-narrow page-body">
+
+    <span class="stamp-disc" aria-hidden="true">
+        <i class="fas fa-check" aria-hidden="true"></i>
+    </span>
+
+    <h1 class="mt-6 text-[clamp(2rem,4.5vw,2.75rem)] font-bold leading-[1.06] tracking-[-0.02em] text-balance text-emerald-950">
+        Your appointment is booked.
+    </h1>
+
+    <span class="accent-bar mt-5" aria-hidden="true"></span>
+
+    {% if slot %}
+        <p class="prose-muted mt-5 max-w-[46ch]">
+            {% if pet %}{{ pet.name }} is booked{% else %}Your appointment is booked{% endif %}{% if vet %} with Dr. {{ vet.get_fullname }}{% endif %} for
+            <time datetime="{{ slot.date_and_time|date:'c' }}">{{ slot.date|date:"l j F" }}</time>
+            at <span class="tabular font-semibold text-emerald-900">{{ slot.time|time:"H:i" }}</span>.
+        </p>
+    {% endif %}
+
+    {% if emailed %}
+        <p class="prose-muted mt-4 max-w-[46ch]">
+            A confirmation is on its way to {{ user.email }}. If it hasn't arrived in a few minutes, check your spam folder.
+        </p>
+    {% endif %}
+
+    <div class="mt-9 flex justify-center">
+        <a href="{% url 'home' %}" class="btn-primary w-full sm:w-72">Return home</a>
+    </div>
+
+</div>
+{% endblock %}

@@ -13,5 +13,5 @@ class AppointmentSlotApiView(generics.ListCreateAPIView):
         date = self.request.query_params.get("date")
         print(date)
         if date:
-            qs = qs.filter(date=date)
+            qs = qs.filter(date=date).exclude(is_booked=True)
         return qs

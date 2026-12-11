@@ -47,16 +47,9 @@ class VetDetailView(LoginRequiredMixin, View):
         user = request.user
         vet = get_object_or_404(VetProfile, pk=pk)
         pets = Pet.objects.filter(owner_id=user.id)
-        taken_slots = Appointment.objects.values_list("slot_id", flat=True)
-        available_slots = AppointmentSlot.objects.filter(vet_id=pk).exclude(
-            id__in=taken_slots
-        )
 
         context = {
             "user": user,
-            "available_slots": serializers.serialize(
-                "json", available_slots, fields=["date", "time"]
-            ),
             "pets": pets,
             "vet": vet,
         }
@@ -91,23 +84,39 @@ class AppointmentView(LoginRequiredMixin, View):
         vet = get_object_or_404(VetProfile, slug=slug)
         slot = get_object_or_404(AppointmentSlot, pk=slot_pk)
         pets = Pet.objects.filter(owner_id=user.id)
+        form = VetAppointmentForm(user=user)
 
         context = {
             "vet": vet,
             "slot": slot,
             "pets": pets,
+            "form": form
         }
+        print(form)
 
         return render(request, "vets/vet-confirm_appointment.html", context)
 
 
     def post(self, request, slug, slot_pk):
-        form = VetAppointmentForm(request.POST, request.FILES)
+        form = VetAppointmentForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
             pet = form.cleaned_data["pet"]
             vet = get_object_or_404(VetProfile, slug=slug)
-            print(pet, vet, slot_pk)
-            Appointment.objects.create(vet_id=vet.user.pk, slot_id=slot_pk, pet_id=pet)
+            Appointment.objects.create(vet_id=vet.user.pk, slot_id=slot_pk, pet_id=pet.pk)
             takenSlot = get_object_or_404(AppointmentSlot, id=slot_pk)
             takenSlot.is_booked = True
             takenSlot.save()
+            return redirect("appointment-final")
+        print(form.errors)
+        vet = get_object_or_404(VetProfile, slug=slug)
+        slot = get_object_or_404(AppointmentSlot, pk=slot_pk)
+        pets = Pet.objects.filter(owner_id=request.user.id)
+
+        context = {
+            "vet": vet,
+            "slot": slot,
+            "pets": pets,
+            "form": form
+        }
+        print(form)
+        return render(request, "vets/vet-confirm_appointment.html", context)

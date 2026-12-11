@@ -132,10 +132,19 @@
     date.addEventListener("change", async () => {
       const qs = await fetch(`/appointments/api/appointments?date=${date.value}`)
       const data = await qs.json()
+      console.log(data)
       const tempDiv = document.createElement("div");
       const url = "{% url 'confirm-appointment' slug=vet.slug slot_pk='0' %}"
 
       if(!data.length == 0) {
+        data.sort((a, b) => {
+          if (a.time > b.time) {
+            return 1
+          }
+          if (b.time < a.time) {
+            return -1
+          }
+         })
         data.forEach(obj => {
           const time = obj.time.substring(0, 5);
           let href = url.replace('0', obj.id)
