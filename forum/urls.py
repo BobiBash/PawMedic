@@ -9,11 +9,6 @@ from forum.views import (
     ForumPostsListView,
     ForumUpdateCommentView,
     ForumUpdatePostView,
-    TagCreateView,
-    TagDeleteView,
-    TagDetailView,
-    TagListView,
-    TagUpdateView,
 )
 
 urlpatterns = [
@@ -43,9 +38,4 @@ urlpatterns = [
         ForumDeleteCommentView.as_view(),
         name="forum-delete-comment",
     ),
-    path("tags/", TagListView.as_view(), name="tag-list"),
-    path("tags/create/", TagCreateView.as_view(), name="tag-create"),
-    path("tags/<int:pk>/", TagDetailView.as_view(), name="tag-detail"),
-    path("tags/<int:pk>/edit/", TagUpdateView.as_view(), name="tag-update"),
-    path("tags/<int:pk>/delete/", TagDeleteView.as_view(), name="tag-delete"),
 ]

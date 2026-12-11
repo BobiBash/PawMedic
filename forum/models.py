@@ -6,13 +6,6 @@ from accounts.models import PawMedicUser
 # Create your models here.
 
 
-class Tag(models.Model):
-    name = models.CharField(max_length=50, unique=True)
-
-    def __str__(self):
-        return self.name
-
-
 class ForumPost(models.Model):
     author = models.ForeignKey(
         PawMedicUser, on_delete=models.CASCADE, related_name="posts"
@@ -25,7 +18,6 @@ class ForumPost(models.Model):
             )
         ]
     )
-    tags = models.ManyToManyField(Tag, related_name="posts", blank=True)
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateField(auto_now=True)
 

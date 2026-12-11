@@ -14,14 +14,6 @@
                 {{ form.title.errors }}
             </div>
 
-            <fieldset class="w-full">
-                <legend class="field-label">{{ form.tags.label }}</legend>
-                <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700 [&_input]:size-4 [&_input]:shrink-0 [&_input]:accent-emerald-700 [&_label]:inline-flex [&_label]:w-full [&_label]:cursor-pointer [&_label]:items-center [&_label]:gap-2 [&_label]:py-1 [&_label]:pr-4 [&_label]:wrap-break-word">
-                    {{ form.tags }}
-                </div>
-                {{ form.tags.errors }}
-            </fieldset>
-
             <div class="w-full">
                 <label for="{{ form.content.id_for_label }}" class="field-label">{{ form.content.label }}</label>
                 {{ form.content }}

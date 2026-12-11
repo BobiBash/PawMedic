@@ -5,13 +5,12 @@ from django.views import View
 from django.views.generic import (
     CreateView,
     DeleteView,
-    DetailView,
     ListView,
     UpdateView,
 )
 
-from forum.forms import ForumCommentForm, ForumCreatePostForm, TagForm
-from forum.models import Comment, ForumPost, Tag
+from forum.forms import ForumCommentForm, ForumCreatePostForm
+from forum.models import Comment, ForumPost
 
 
 # Create your views here.
@@ -114,43 +113,3 @@ class ForumDeleteCommentView(PermissionRequiredMixin, LoginRequiredMixin, View):
         comment = get_object_or_404(Comment, pk=pk, author_id=request.user.id)
         comment.delete()
         return redirect("forum-post-details", pk=comment.post_id)
-
-
-class TagListView(LoginRequiredMixin, ListView):
-    model = Tag
-    template_name = "forum/tag_list.html"
-    context_object_name = "tags"
-
-
-class TagCreateView(PermissionRequiredMixin, LoginRequiredMixin, CreateView):
-    model = Tag
-    form_class = TagForm
-    template_name = "forum/tag_create.html"
-    permission_required = "forum.add_tag"
-    success_url = reverse_lazy("tag-list")
-
-
-class TagUpdateView(PermissionRequiredMixin, LoginRequiredMixin, UpdateView):
-    model = Tag
-    form_class = TagForm
-    template_name = "forum/tag_update.html"
-    permission_required = "forum.change_tag"
-    success_url = reverse_lazy("tag-list")
-
-
-class TagDeleteView(PermissionRequiredMixin, LoginRequiredMixin, DeleteView):
-    model = Tag
-    template_name = "forum/tag_delete.html"
-    permission_required = "forum.delete_tag"
-    success_url = reverse_lazy("tag-list")
-
-
-class TagDetailView(LoginRequiredMixin, DetailView):
-    model = Tag
-    template_name = "forum/tag_detail.html"
-    context_object_name = "tag"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["posts"] = self.object.posts.all()
-        return context

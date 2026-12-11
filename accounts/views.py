@@ -101,6 +101,7 @@ class LoginUserView(LoginView):
     template_name = "accounts/login.html"
     form_class = LoginForm
     next_page = "home"
+    redirect_authenticated_user = True
 
 
 class ConfirmEmailView(View):

@@ -14,16 +14,10 @@
             <span class="accent-bar mt-3" aria-hidden="true"></span>
             <p class="prose-muted mt-3 max-w-2xl">Ask a question, share what worked, or help another owner in the community.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-            <a href="{% url 'tag-list' %}" class="btn-secondary">
-                <i class="fas fa-tags text-xs text-emerald-700" aria-hidden="true"></i>
-                Tags
-            </a>
-            <a href="{% url 'forum-post-create' %}" class="btn-primary">
-                <i class="fas fa-plus text-xs" aria-hidden="true"></i>
-                New post
-            </a>
-        </div>
+        <a href="{% url 'forum-post-create' %}" class="btn-primary shrink-0">
+            <i class="fas fa-plus text-xs" aria-hidden="true"></i>
+            New post
+        </a>
     </header>
 
     {% if object_list %}
@@ -40,30 +34,16 @@
                             </p>
                             <p class="mt-2 line-clamp-2 wrap-break-word text-sm leading-6 text-gray-600">{{ object.content }}</p>
 
-                            {% if object.tags.all or object.author == user %}
-                                <div class="relative z-10 mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                                    {% if object.tags.all %}
-                                        <div class="flex flex-wrap items-center gap-1.5">
-                                            {% for tag in object.tags.all %}
-                                                <a href="{% url 'tag-detail' pk=tag.pk %}" class="badge max-w-full wrap-break-word transition-colors duration-150 hover:border-gray-300 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700">
-                                                    <span aria-hidden="true">#</span>{{ tag.name }}
-                                                </a>
-                                            {% endfor %}
-                                        </div>
-                                    {% endif %}
-
-                                    {% if object.author == user %}
-                                        <div class="ml-auto flex shrink-0 items-center gap-2">
-                                            <a href="{% url 'forum-edit-post' pk=object.pk %}" class="btn-secondary btn-sm">
-                                                <i class="fas fa-pen text-xs" aria-hidden="true"></i>
-                                                Edit<span class="sr-only"> {{ object.title }}</span>
-                                            </a>
-                                            <a href="{% url 'forum-delete-post' pk=object.pk %}" class="btn-danger-ghost btn-sm">
-                                                <i class="fas fa-trash text-xs" aria-hidden="true"></i>
-                                                Delete<span class="sr-only"> {{ object.title }}</span>
-                                            </a>
-                                        </div>
-                                    {% endif %}
+                            {% if object.author == user %}
+                                <div class="relative z-10 mt-3 flex flex-wrap items-center gap-2">
+                                    <a href="{% url 'forum-edit-post' pk=object.pk %}" class="btn-secondary btn-sm">
+                                        <i class="fas fa-pen text-xs" aria-hidden="true"></i>
+                                        Edit<span class="sr-only"> {{ object.title }}</span>
+                                    </a>
+                                    <a href="{% url 'forum-delete-post' pk=object.pk %}" class="btn-danger-ghost btn-sm">
+                                        <i class="fas fa-trash text-xs" aria-hidden="true"></i>
+                                        Delete<span class="sr-only"> {{ object.title }}</span>
+                                    </a>
                                 </div>
                             {% endif %}
                         </div>

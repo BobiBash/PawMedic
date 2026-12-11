@@ -1,6 +1,6 @@
 from django import forms
 
-from forum.models import Comment, ForumPost, Tag
+from forum.models import Comment, ForumPost
 
 INPUT_CLASS = "field"
 
@@ -11,25 +11,6 @@ class ForumPostsForm(forms.ModelForm):
         fields = "__all__"
 
 
-class TagForm(forms.ModelForm):
-    class Meta:
-        model = Tag
-        fields = ("name",)
-
-        widgets = {
-            "name": forms.TextInput(
-                attrs={
-                    "class": INPUT_CLASS,
-                }
-            ),
-        }
-
-        error_messages = {
-            "name": {
-                "required": "Tag name is required.",
-                "unique": "This tag already exists.",
-            },
-        }
 
 
 class ForumCreatePostForm(forms.ModelForm):
@@ -54,14 +35,13 @@ class ForumCreatePostForm(forms.ModelForm):
 
     class Meta:
         model = ForumPost
-        fields = ("title", "content", "tags")
+        fields = ("title", "content")
 
         widgets = {
             "title": forms.TextInput(attrs={"class": INPUT_CLASS}),
             "content": forms.Textarea(
                 attrs={"class": INPUT_CLASS, "style": "resize:none"}
             ),
-            "tags": forms.CheckboxSelectMultiple,
         }
 
 
