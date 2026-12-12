@@ -27,7 +27,7 @@
                 {{ vet_form.years_of_experience }}
                 {{ vet_form.years_of_experience.errors }}
             </div>
-            <div>
+            <div class="sm:col-span-2">
                 <label for="{{ vet_form.address.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ vet_form.address.label }}</label>
                 {{ vet_form.address }}
                 {{ vet_form.address.errors }}
@@ -38,4 +38,14 @@
                 {{ vet_form.bio }}
                 {{ vet_form.bio.errors }}
             </div>
+
+<script>
+  const ACCESS_TOKEN = ('{{ mapbox_token|escapejs }}')
+  window.addEventListener('load', () => {
+
+    const collection = mapboxsearch.autofill({
+      accessToken: ACCESS_TOKEN
+    })
+  })
+</script>
 {% endblock %}

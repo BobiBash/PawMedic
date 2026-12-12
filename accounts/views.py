@@ -1,3 +1,4 @@
+from dotenv.main import load_dotenv
 import cloudinary.uploader
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -12,6 +13,7 @@ from django.views.generic import (
     ListView,
     TemplateView,
 )
+import os
 
 from .choices import PawMedicUserType
 from .forms import LoginForm, RegistrationForm, VetProfileForm
@@ -67,7 +69,9 @@ class RegisterVetView(View):
     def get(self, request):
         user_form = RegistrationForm(role=PawMedicUserType.VET)
         vet_form = VetProfileForm()
-        context = {"form": user_form, "vet_form": vet_form}
+        load_dotenv()
+        mapbox_token = os.getenv("MAPBOX_USAGE_TOKEN")
+        context = {"form": user_form, "vet_form": vet_form, "mapbox_token": mapbox_token}
         return render(request, self.template_name, context)
 
     def post(self, request):
