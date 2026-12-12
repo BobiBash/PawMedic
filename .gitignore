@@ -5,3 +5,8 @@ project_requirements.txt
 PawMedic Architecture.md
 staticfiles
 static/css/tailwind.css
+node_modules/
+__pycache__/
+*.pyc
+media/
+vet_photos/
