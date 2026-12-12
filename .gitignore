@@ -1,4 +1,5 @@
 .env
+node_modules/
 .django_tailwind_cli
 .idea
 project_requirements.txt
