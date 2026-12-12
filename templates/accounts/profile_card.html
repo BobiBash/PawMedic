@@ -2,19 +2,19 @@
 
 
 {% block content %}
-<div class="container-page page-body">
+<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <div class="mx-auto w-full max-w-4xl">
 
         <header class="flex flex-col">
-            <p class="eyebrow">Account</p>
-            <h1 class="page-title mt-1.5">{% if user.role == 'VET' %}Your vet profile{% else %}Your profile{% endif %}</h1>
-            <span class="accent-bar mt-3" aria-hidden="true"></span>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Account</p>
+            <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">{% if user.role == 'VET' %}Your vet profile{% else %}Your profile{% endif %}</h1>
+            <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
         </header>
 
-        <div class="card mt-8 overflow-hidden">
+        <div class="rounded-lg border border-gray-200 bg-white shadow-xs mt-8 overflow-hidden">
 
             <!-- Identity -->
-            <div class="card-pad flex flex-col items-center gap-5 text-center sm:flex-row sm:gap-6 sm:text-left">
+            <div class="p-5 sm:p-6 flex flex-col items-center gap-5 text-center sm:flex-row sm:gap-6 sm:text-left">
                 <form method="POST" action="{% url 'update-vet-photo' %}" enctype="multipart/form-data" class="flex shrink-0 flex-col items-center gap-3">
                     {% csrf_token %}
                     {% block profile_pic %}{% endblock %}
@@ -23,16 +23,16 @@
 
                 <div class="min-w-0">
                     <h2 class="break-words text-xl font-semibold tracking-tight text-gray-900">{{ user.username }}</h2>
-                    <p class="mt-1 text-sm text-gray-600">Joined <span class="tabular">{{ user.date_joined|date:"d/m/Y" }}</span></p>
+                    <p class="mt-1 text-sm text-gray-600">Joined <span class="tabular-nums">{{ user.date_joined|date:"d/m/Y" }}</span></p>
                     <p class="mt-3">
-                        <span class="badge">{% if user.role == 'VET' %}Veterinarian{% else %}Pet owner{% endif %}</span>
+                        <span class="inline-flex items-center gap-1 rounded-3xl border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700">{% if user.role == 'VET' %}Veterinarian{% else %}Pet owner{% endif %}</span>
                     </p>
                 </div>
             </div>
 
             <!-- Account details -->
-            <section aria-labelledby="account-details-heading" class="card-pad border-t border-gray-200">
-                <h2 id="account-details-heading" class="section-title">Account details</h2>
+            <section aria-labelledby="account-details-heading" class="p-5 sm:p-6 border-t border-gray-200">
+                <h2 id="account-details-heading" class="text-lg font-semibold tracking-tight text-gray-900">Account details</h2>
                 <dl class="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                     <div class="min-w-0">
                         <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">First name</dt>
@@ -49,7 +49,7 @@
                     <div class="min-w-0">
                         <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">Phone number</dt>
                         {% if user.phone %}
-                            <dd class="mt-1 text-sm font-medium text-gray-900 tabular">{{ user.phone }}</dd>
+                            <dd class="mt-1 text-sm font-medium text-gray-900 tabular-nums">{{ user.phone }}</dd>
                         {% else %}
                             <dd class="mt-1 text-sm text-gray-500">Not provided</dd>
                         {% endif %}
@@ -65,7 +65,7 @@
                 {% endblock %}
                 <form method="post" action="{% url 'logout' %}" class="ml-auto">
                     {% csrf_token %}
-                    <button type="submit" class="btn-danger-ghost">
+                    <button type="submit" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-red-600 hover:border-red-300 hover:bg-red-50 focus-visible:outline-red-600">
                         <i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>
                         Log out
                     </button>

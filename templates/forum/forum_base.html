@@ -1,21 +1,21 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="container-narrow page-body">
-    <div class="card card-pad">
+<div class="mx-auto w-full max-w-2xl px-4 sm:px-6 py-8 sm:py-12">
+    <div class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6">
         {% block header %}{% endblock %}
 
         <form method="post" novalidate class="mt-8 flex w-full flex-col gap-6 border-t border-gray-200 pt-8">
             {% csrf_token %}
 
             <div class="w-full [&_input:disabled]:bg-gray-50 [&_input:disabled]:text-gray-500">
-                <label for="{{ form.title.id_for_label }}" class="field-label">{{ form.title.label }}</label>
+                <label for="{{ form.title.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.title.label }}</label>
                 {{ form.title }}
                 {{ form.title.errors }}
             </div>
 
             <div class="w-full">
-                <label for="{{ form.content.id_for_label }}" class="field-label">{{ form.content.label }}</label>
+                <label for="{{ form.content.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.content.label }}</label>
                 {{ form.content }}
                 {{ form.content.errors }}
             </div>

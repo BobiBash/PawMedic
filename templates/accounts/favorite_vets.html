@@ -3,42 +3,42 @@
 {% block title %}Favorite veterinarians{% endblock %}
 
 {% block content %}
-<div class="container-page page-body">
+<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <div class="mx-auto w-full max-w-4xl">
 
         <header class="flex flex-col">
-            <p class="eyebrow">Favorites</p>
-            <h1 class="page-title mt-1.5">Veterinarians you saved</h1>
-            <span class="accent-bar mt-3" aria-hidden="true"></span>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Favorites</p>
+            <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Veterinarians you saved</h1>
+            <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
         </header>
 
         {% if object_list %}
-            <ul class="list-card mt-8">
+            <ul class="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs mt-8">
                 {% for object in object_list %}
-                    <li class="list-row">
+                    <li class="px-5 py-4 transition-colors duration-150 hover:bg-gray-50 sm:px-6">
                         <div class="flex items-start gap-4">
                             {% if object.vet.photo %}
-                                <a href="{{ object.vet.photo.url }}" target="_blank" rel="noopener noreferrer" aria-label="Open photo of {{ object.vet.user.get_full_name|default:'this veterinarian' }}" class="shrink-0 rounded-full">
-                                    <img src="{{ object.vet.photo.url }}" alt="" class="h-12 w-12 rounded-full bg-emerald-50 object-cover ring-1 ring-gray-200" onerror="this.style.display='none'">
+                                <a href="{{ object.vet.photo.url }}" target="_blank" rel="noopener noreferrer" aria-label="Open photo of {{ object.vet.user.get_full_name|default:'this veterinarian' }}" class="shrink-0 rounded-3xl">
+                                    <img src="{{ object.vet.photo.url }}" alt="" class="h-12 w-12 rounded-3xl bg-emerald-50 object-cover ring-1 ring-gray-200" onerror="this.style.display='none'">
                                 </a>
                             {% else %}
-                                <span aria-hidden="true" class="icon-chip h-12 w-12">
+                                <span aria-hidden="true" class="flex! shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 h-12 w-12">
                                     <i class="fas fa-user-md" aria-hidden="true"></i>
                                 </span>
                             {% endif %}
 
                             <div class="min-w-0 flex-1">
-                                <a href="{% url 'vets-detail' slug=object.vet.slug pk=object.vet.id %}" class="block truncate rounded text-sm font-semibold text-gray-900 transition-colors duration-150 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                                <a href="{% url 'vets-detail' slug=object.vet.slug pk=object.vet.id %}" class="block truncate rounded-sm text-sm font-semibold text-gray-900 transition-colors duration-150 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
                                     {{ object.vet.user.get_full_name }}
                                 </a>
                                 <p class="mt-1 text-sm text-gray-600">
                                     <span class="break-words">{{ object.vet.specialization }}</span>
                                     <span class="text-gray-400" aria-hidden="true">·</span>
-                                    <span class="tabular">{{ object.vet.years_of_experience }}</span> years of experience
+                                    <span class="tabular-nums">{{ object.vet.years_of_experience }}</span> years of experience
                                 </p>
                             </div>
 
-                            <a href="{% url 'vets-detail' slug=object.vet.slug pk=object.vet.id %}" aria-label="View profile for {{ object.vet.user.get_full_name|default:'this veterinarian' }}" class="btn-ghost btn-sm hidden shrink-0 self-center sm:inline-flex">
+                            <a href="{% url 'vets-detail' slug=object.vet.slug pk=object.vet.id %}" aria-label="View profile for {{ object.vet.user.get_full_name|default:'this veterinarian' }}" class="cursor-pointer items-center justify-center gap-2 rounded text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-emerald-700 min-h-10 px-3 py-1.5 hidden shrink-0 self-center sm:inline-flex">
                                 View profile
                                 <i class="fas fa-chevron-right text-xs" aria-hidden="true"></i>
                             </a>
@@ -47,26 +47,26 @@
                 {% endfor %}
             </ul>
         {% else %}
-            <div class="empty-state mt-8">
-                <span class="icon-chip-accent mx-auto" aria-hidden="true">
+            <div class="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center mt-8">
+                <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-lime-100 text-emerald-800 ring-1 ring-lime-300 mx-auto" aria-hidden="true">
                     <i class="fas fa-star" aria-hidden="true"></i>
                 </span>
                 <h2 class="mt-4 text-base font-semibold text-gray-900">No saved veterinarians yet</h2>
-                <p class="prose-muted mx-auto mt-2 max-w-md">Open a veterinarian's profile and select "Add to favorites" to keep them here.</p>
-                <a href="{% url 'vets-list' %}" class="btn-primary mt-6">Browse veterinarians</a>
+                <p class="text-sm leading-6 text-gray-600 mx-auto mt-2 max-w-md">Open a veterinarian's profile and select "Add to favorites" to keep them here.</p>
+                <a href="{% url 'vets-list' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700 mt-6">Browse veterinarians</a>
             </div>
         {% endif %}
 
         {% if page_obj.paginator.num_pages > 1 %}
             <nav aria-label="Pagination" class="mt-6 flex flex-wrap items-center justify-center gap-2">
                 {% if page_obj.has_previous %}
-                    <a class="btn-secondary btn-sm" href="?page=1">First</a>
-                    <a class="btn-secondary btn-sm" href="?page={{ page_obj.prev_page_number }}">Previous</a>
+                    <a class="inline-flex cursor-pointer items-center justify-center gap-2 rounded text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700 min-h-10 px-3 py-1.5" href="?page=1">First</a>
+                    <a class="inline-flex cursor-pointer items-center justify-center gap-2 rounded text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700 min-h-10 px-3 py-1.5" href="?page={{ page_obj.prev_page_number }}">Previous</a>
                 {% endif %}
-                <span class="px-2 text-sm text-gray-600 tabular">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                <span class="px-2 text-sm text-gray-600 tabular-nums">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
                 {% if page_obj.has_next %}
-                    <a class="btn-secondary btn-sm" href="?page={{ page_obj.next_page_number }}">Next</a>
-                    <a class="btn-secondary btn-sm" href="?page=last">Last</a>
+                    <a class="inline-flex cursor-pointer items-center justify-center gap-2 rounded text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700 min-h-10 px-3 py-1.5" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    <a class="inline-flex cursor-pointer items-center justify-center gap-2 rounded text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700 min-h-10 px-3 py-1.5" href="?page=last">Last</a>
                 {% endif %}
             </nav>
         {% endif %}

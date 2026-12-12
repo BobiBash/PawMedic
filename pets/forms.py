@@ -3,7 +3,7 @@ from django.core.exceptions import ValidationError
 
 from .models import Pet
 
-INPUT_CLASSES = "field"
+INPUT_CLASSES = "w-full rounded-sm border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 outline-none transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-50 disabled:text-gray-500"
 
 
 class PetForm(forms.ModelForm):

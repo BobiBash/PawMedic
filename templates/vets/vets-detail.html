@@ -3,17 +3,17 @@
 {% block title %}Dr. {{ vet.get_fullname }}{% endblock %}
 
 {% block content %}
-<div class="container-page page-body">
+<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-    <a href="{% url 'vets-list' %}" class="btn-ghost btn-sm -ml-2 mb-5">
+    <a href="{% url 'vets-list' %}" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-emerald-700 min-h-10 px-3 py-1.5 -ml-2 mb-5">
         <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
         All veterinarians
     </a>
 
     <header class="flex flex-col">
-        <p class="eyebrow">Veterinarian</p>
-        <h1 class="page-title mt-1.5">Dr. {{ vet.get_fullname }}</h1>
-        <span class="accent-bar mt-3" aria-hidden="true"></span>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Veterinarian</p>
+        <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Dr. {{ vet.get_fullname }}</h1>
+        <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
     </header>
 
     <div class="mt-8 grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-3">
@@ -21,11 +21,11 @@
         <!-- Left: profile and supporting information -->
         <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
 
-            <section class="card card-pad" aria-labelledby="profile-heading">
+            <section class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6" aria-labelledby="profile-heading">
                 <h2 id="profile-heading" class="sr-only">Profile</h2>
 
                 <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-                    <div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-emerald-50 ring-1 ring-emerald-100">
+                    <div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-emerald-50 ring-1 ring-emerald-100">
                         <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center">
                             <i class="fas fa-user-md text-2xl text-emerald-700" aria-hidden="true"></i>
                         </span>
@@ -36,16 +36,16 @@
 
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="badge">{{ vet.specialization }}</span>
-                            <span class="badge">
+                            <span class="inline-flex items-center gap-1 rounded-3xl border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700">{{ vet.specialization }}</span>
+                            <span class="inline-flex items-center gap-1 rounded-3xl border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700">
                                 <i class="fas fa-briefcase text-[0.65rem] text-gray-500" aria-hidden="true"></i>
-                                <span class="tabular">{{ vet.years_of_experience }} year{{ vet.years_of_experience|pluralize }} of experience</span>
+                                <span class="tabular-nums">{{ vet.years_of_experience }} year{{ vet.years_of_experience|pluralize }} of experience</span>
                             </span>
                         </div>
 
                         <form method="post" action="{% url 'add-favoriteVet' pk=vet.pk %}" class="mt-4">
                             {% csrf_token %}
-                            <button id="star-btn" type="submit" aria-pressed="{% if user in vet.favorite_vets.all %}true{% else %}false{% endif %}" class="btn-secondary w-full sm:w-auto">
+                            <button id="star-btn" type="submit" aria-pressed="{% if user in vet.favorite_vets.all %}true{% else %}false{% endif %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700 w-full sm:w-auto">
                                 {% if user in vet.favorite_vets.all %}
                                     <span id="star-icon" class="text-amber-500" aria-hidden="true"><i class="fas fa-star"></i></span>
                                     <span id="star-label">Favorited</span>
@@ -59,33 +59,33 @@
                 </div>
 
                 <div class="mt-6 border-t border-gray-200 pt-6">
-                    <h2 class="section-title">Biography</h2>
-                    <p class="prose-muted mt-2 break-words">{{ vet.bio }}</p>
+                    <h2 class="text-lg font-semibold tracking-tight text-gray-900">Biography</h2>
+                    <p class="text-sm leading-6 text-gray-600 mt-2 break-words">{{ vet.bio }}</p>
                 </div>
             </section>
 
-            <section class="card card-pad" aria-labelledby="booking-steps-heading">
-                <h2 id="booking-steps-heading" class="section-title">How booking works</h2>
+            <section class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6" aria-labelledby="booking-steps-heading">
+                <h2 id="booking-steps-heading" class="text-lg font-semibold tracking-tight text-gray-900">How booking works</h2>
                 <ol class="mt-4 flex flex-col gap-4">
                     <li class="flex gap-3">
-                        <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-100 tabular">1</span>
+                        <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-100 tabular-nums">1</span>
                         <div class="min-w-0">
                             <p class="text-sm font-semibold text-gray-900">Pick a date</p>
-                            <p class="prose-muted">Choose a day in the booking panel to see the times this veterinarian has open.</p>
+                            <p class="text-sm leading-6 text-gray-600">Choose a day in the booking panel to see the times this veterinarian has open.</p>
                         </div>
                     </li>
                     <li class="flex gap-3">
-                        <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-100 tabular">2</span>
+                        <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-100 tabular-nums">2</span>
                         <div class="min-w-0">
                             <p class="text-sm font-semibold text-gray-900">Choose a time</p>
-                            <p class="prose-muted">Select the time that suits you, then review the details on the next page.</p>
+                            <p class="text-sm leading-6 text-gray-600">Select the time that suits you, then review the details on the next page.</p>
                         </div>
                     </li>
                     <li class="flex gap-3">
-                        <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-100 tabular">3</span>
+                        <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-100 tabular-nums">3</span>
                         <div class="min-w-0">
                             <p class="text-sm font-semibold text-gray-900">Confirm</p>
-                            <p class="prose-muted">Nothing is reserved until you confirm the appointment.</p>
+                            <p class="text-sm leading-6 text-gray-600">Nothing is reserved until you confirm the appointment.</p>
                         </div>
                     </li>
                 </ol>
@@ -94,20 +94,20 @@
         </div>
 
         <!-- Right: the booking panel -->
-        <aside class="card card-pad lg:sticky lg:top-24" aria-labelledby="booking-heading">
-            <p class="eyebrow">Scheduling</p>
-            <h2 id="booking-heading" class="section-title mt-1.5">Book an appointment</h2>
+        <aside class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6 lg:sticky lg:top-24" aria-labelledby="booking-heading">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Scheduling</p>
+            <h2 id="booking-heading" class="text-lg font-semibold tracking-tight text-gray-900 mt-1.5">Book an appointment</h2>
 
             <div class="mt-5">
-                <label for="date-input" class="field-label">Select a date</label>
+                <label for="date-input" class="mb-1.5 block text-sm font-semibold text-gray-700">Select a date</label>
                 <div id="dateLabel">
-                    <input class="field" type="text" name="date" id="date-input" placeholder="Pick a date">
+                    <input class="w-full rounded border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 outline-none transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" type="text" name="date" id="date-input" placeholder="Pick a date">
                 </div>
-                <p class="field-help">Choose a day to see the times this veterinarian has open.</p>
+                <p class="mt-1.5 text-xs leading-5 text-gray-500">Choose a day to see the times this veterinarian has open.</p>
             </div>
 
             <div class="mt-5 border-t border-gray-200 pt-5">
-                <p class="eyebrow">Available times</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Available times</p>
                 <div id="appointment-hours" class="mt-3 flex w-full min-w-0 max-w-full flex-wrap items-center gap-2" aria-live="polite"></div>
                 <p class="mt-2 text-xs leading-5 text-gray-500">Select a time to continue to the confirmation page.</p>
             </div>
@@ -148,11 +148,11 @@
         data.forEach(obj => {
           const time = obj.time.substring(0, 5);
           let href = url.replace('0', obj.id)
-          tempDiv.innerHTML += `<a href="${href}" class="btn-secondary btn-sm tabular" aria-label="Book the ${time} appointment">${time}</a>`
+          tempDiv.innerHTML += `<a href="${href}" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700 min-h-10 px-3 py-1.5 tabular-nums" aria-label="Book the ${time} appointment">${time}</a>`
         })
         hoursSlot.innerHTML = tempDiv.innerHTML
       } else {
-        hoursSlot.innerHTML = '<p class="prose-muted">No open times on this date. Try another day.</p>'
+        hoursSlot.innerHTML = '<p class="text-sm leading-6 text-gray-600">No open times on this date. Try another day.</p>'
       }
 
     })

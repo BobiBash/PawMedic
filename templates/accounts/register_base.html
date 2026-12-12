@@ -8,20 +8,20 @@
 {% endblock %}
 
 {% block content %}
-<div class="container-narrow page-body">
+<div class="mx-auto w-full max-w-2xl px-4 sm:px-6 py-8 sm:py-12">
 
-    <form method="post" novalidate class="card card-pad sm:p-8">
+    <form method="post" novalidate class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-8">
         {% csrf_token %}
 
         <header class="flex flex-col">
-            <p class="eyebrow">{% block reg_eyebrow %}New to PawMedic{% endblock %}</p>
-            <h1 class="page-title mt-1.5">{% block reg_heading %}Create your account{% endblock %}</h1>
-            <span class="accent-bar mt-3" aria-hidden="true"></span>
-            <p class="prose-muted mt-4">{% block reg_intro %}Book appointments and keep your pets' records in one place.{% endblock %}</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">{% block reg_eyebrow %}New to PawMedic{% endblock %}</p>
+            <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">{% block reg_heading %}Create your account{% endblock %}</h1>
+            <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
+            <p class="text-sm leading-6 text-gray-600 mt-4">{% block reg_intro %}Book appointments and keep your pets' records in one place.{% endblock %}</p>
         </header>
 
         {% if form.non_field_errors %}
-            <div role="alert" class="alert alert-error mt-5">
+            <div role="alert" class="flex items-start gap-3 rounded border px-4 py-3 text-sm border-red-200 bg-red-50 text-red-800 mt-5">
                 <i class="fas fa-circle-exclamation mt-0.5 shrink-0 text-red-600" aria-hidden="true"></i>
                 <div class="flex flex-col gap-1">
                     {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
@@ -31,34 +31,34 @@
 
         <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div class="sm:col-span-2">
-                <label for="{{ form.username.id_for_label }}" class="field-label">{{ form.username.label }}</label>
+                <label for="{{ form.username.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.username.label }}</label>
                 {{ form.username }}
                 {{ form.username.errors }}
             </div>
 
             <div>
-                <label for="{{ form.first_name.id_for_label }}" class="field-label">{{ form.first_name.label }}</label>
+                <label for="{{ form.first_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.first_name.label }}</label>
                 {{ form.first_name }}
                 {{ form.first_name.errors }}
             </div>
 
             <div>
-                <label for="{{ form.last_name.id_for_label }}" class="field-label">{{ form.last_name.label }}</label>
+                <label for="{{ form.last_name.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.last_name.label }}</label>
                 {{ form.last_name }}
                 {{ form.last_name.errors }}
             </div>
 
             <div class="sm:col-span-2">
-                <label for="{{ form.email.id_for_label }}" class="field-label">{{ form.email.label }}</label>
+                <label for="{{ form.email.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.email.label }}</label>
                 {{ form.email }}
                 {{ form.email.errors }}
             </div>
 
             <div>
-                <label for="{{ form.password1.id_for_label }}" class="field-label">{{ form.password1.label }}</label>
+                <label for="{{ form.password1.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.password1.label }}</label>
                 <div class="relative">
                     {{ form.password1 }}
-                    <button id="TogglePassword" type="button" aria-label="Show or hide password" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-sm text-gray-500 transition-colors duration-150 hover:text-emerald-800">
+                    <button id="TogglePassword" type="button" aria-label="Show or hide password" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r text-sm text-gray-500 transition-colors duration-150 hover:text-emerald-800">
                         <i id="pass-icon" class="fa-solid fa-eye" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -66,10 +66,10 @@
             </div>
 
             <div>
-                <label for="{{ form.password2.id_for_label }}" class="field-label">{{ form.password2.label }}</label>
+                <label for="{{ form.password2.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.password2.label }}</label>
                 <div class="relative">
                     {{ form.password2 }}
-                    <button id="TogglePassword2" type="button" aria-label="Show or hide password" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-sm text-gray-500 transition-colors duration-150 hover:text-emerald-800">
+                    <button id="TogglePassword2" type="button" aria-label="Show or hide password" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r text-sm text-gray-500 transition-colors duration-150 hover:text-emerald-800">
                         <i id="pass-icon2" class="fa-solid fa-eye" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -77,7 +77,7 @@
             </div>
 
             <div class="sm:col-span-2 [&_.iti]:w-full">
-                <label for="{{ form.phone.id_for_label }}" class="field-label">{{ form.phone.label }}</label>
+                <label for="{{ form.phone.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ form.phone.label }}</label>
                 {{ form.phone }}
                 {{ form.phone.errors }}
             </div>
@@ -85,10 +85,10 @@
             {% block extra_fields %}{% endblock %}
         </div>
 
-        <button type="submit" class="btn-primary mt-6 w-full">{% block reg_submit %}Create account{% endblock %}</button>
+        <button type="submit" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700 mt-6 w-full">{% block reg_submit %}Create account{% endblock %}</button>
 
         <p class="mt-5 text-center text-sm text-gray-600">
-            Already have an account? <a href="{% url 'login' %}" class="link">Sign in</a>
+            Already have an account? <a href="{% url 'login' %}" class="font-medium text-emerald-700 underline-offset-2 transition-colors duration-150 hover:text-emerald-800 hover:underline">Sign in</a>
         </p>
     </form>
 

@@ -39,6 +39,7 @@ class VetProfile(models.Model):
     photo = CloudinaryField("vet_photos", blank=True, null=True)
     is_published = models.BooleanField(default=False)
     slug = AutoSlugField(populate_from="get_fullname", unique=True)
+    address = models.CharField()
 
     def get_fullname(self):
         return f"{self.user.first_name} {self.user.last_name}"
@@ -50,3 +51,8 @@ class FavoriteVet(models.Model):
     )
     vet = models.ForeignKey(VetProfile, on_delete=models.CASCADE)
     added_at = models.DateTimeField(auto_now_add=True)
+
+class Review(models.Model):
+    vet = models.ForeignKey(VetProfile, on_delete=models.CASCADE, related_name="vet_review")
+    full_name = models.CharField()
+    stars = models.IntegerField()

@@ -4,31 +4,31 @@
 
 {% block header %}
 <header class="flex flex-col">
-    <p class="eyebrow">Update details</p>
-    <h1 class="page-title mt-1.5">Edit pet</h1>
-    <span class="accent-bar mt-3" aria-hidden="true"></span>
-    <p class="prose-muted mt-3 max-w-2xl">Species and birth date are locked after registration. Everything else can be changed.</p>
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Update details</p>
+    <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Edit pet</h1>
+    <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
+    <p class="text-sm leading-6 text-gray-600 mt-3 max-w-2xl">Species and birth date are locked after registration. Everything else can be changed.</p>
 </header>
 {% endblock %}
 
 {% block image_field %}
 <div class="mt-6 flex w-full flex-col border-t border-gray-200 pt-6">
-    <label for="pet_photo_input" class="field-label">Pet photo</label>
+    <label for="pet_photo_input" class="mb-1.5 block text-sm font-semibold text-gray-700">Pet photo</label>
     <div class="flex flex-wrap items-start gap-4">
         <input type="file" name="pet_photo" accept="image/*" id="pet_photo_input" class="hidden">
         <button type="button" onclick="document.getElementById('pet_photo_input').click()"
-                class="btn-secondary">
+                class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700">
             <i class="fas fa-upload text-xs" aria-hidden="true"></i>
             Change image
         </button>
-        <img id="preview" src="" alt="Selected pet photo" class="hidden h-32 w-32 rounded-lg border border-gray-200 object-cover">
+        <img id="preview" src="" alt="Selected pet photo" class="hidden h-32 w-32 rounded border border-gray-200 object-cover">
     </div>
 </div>
 {% endblock %}
 
 {% block button %}
-<a href="{% url 'pets' %}" class="btn-secondary">Cancel</a>
-<button class="btn-primary" type="submit">Save changes</button>
+<a href="{% url 'pets' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700">Cancel</a>
+<button class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700" type="submit">Save changes</button>
 {% endblock %}
 
 {% block scripts %}

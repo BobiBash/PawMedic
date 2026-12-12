@@ -12,7 +12,7 @@
         justify-content: center;
         height: 4.25rem;
         width: 4.25rem;
-        border-radius: 9999px;
+        border-radius: 1.5rem;
         background: var(--color-emerald-950, #022c22);
         color: var(--color-lime-300, #bef264);
         font-size: 1.4rem;
@@ -31,7 +31,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="container-narrow page-body">
+<div class="mx-auto w-full max-w-2xl px-4 sm:px-6 py-8 sm:py-12">
 
     <span class="stamp-disc" aria-hidden="true">
         <i class="fas fa-check" aria-hidden="true"></i>
@@ -41,24 +41,24 @@
         Your appointment is booked.
     </h1>
 
-    <span class="accent-bar mt-5" aria-hidden="true"></span>
+    <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-5" aria-hidden="true"></span>
 
     {% if slot %}
-        <p class="prose-muted mt-5 max-w-[46ch]">
+        <p class="text-sm leading-6 text-gray-600 mt-5 max-w-[46ch]">
             {% if pet %}{{ pet.name }} is booked{% else %}Your appointment is booked{% endif %}{% if vet %} with Dr. {{ vet.get_fullname }}{% endif %} for
             <time datetime="{{ slot.date_and_time|date:'c' }}">{{ slot.date|date:"l j F" }}</time>
-            at <span class="tabular font-semibold text-emerald-900">{{ slot.time|time:"H:i" }}</span>.
+            at <span class="tabular-nums font-semibold text-emerald-900">{{ slot.time|time:"H:i" }}</span>.
         </p>
     {% endif %}
 
     {% if emailed %}
-        <p class="prose-muted mt-4 max-w-[46ch]">
+        <p class="text-sm leading-6 text-gray-600 mt-4 max-w-[46ch]">
             A confirmation is on its way to {{ user.email }}. If it hasn't arrived in a few minutes, check your spam folder.
         </p>
     {% endif %}
 
     <div class="mt-9 flex justify-center">
-        <a href="{% url 'home' %}" class="btn-primary w-full sm:w-72">Return home</a>
+        <a href="{% url 'home' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700 w-full sm:w-72">Return home</a>
     </div>
 
 </div>

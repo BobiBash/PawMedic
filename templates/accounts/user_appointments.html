@@ -4,19 +4,19 @@
 {% block title %}Appointments{% endblock %}
 
 {% block content %}
-<div class="container-page page-body">
+<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <div class="mx-auto w-full max-w-4xl">
 
         <header class="flex flex-col">
-            <p class="eyebrow">Schedule</p>
-            <h1 class="page-title mt-1.5">Your appointments</h1>
-            <span class="accent-bar mt-3" aria-hidden="true"></span>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Schedule</p>
+            <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Your appointments</h1>
+            <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
         </header>
 
         {% if appointments %}
-            <ul class="list-card mt-8">
+            <ul class="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs mt-8">
                 {% for appointment in appointments %}
-                    <li class="list-row">
+                    <li class="px-5 py-4 transition-colors duration-150 hover:bg-gray-50 sm:px-6">
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                             <div class="min-w-0">
                                 <p class="break-words text-sm font-semibold text-gray-900">Appointment with {{ appointment.vet.get_fullname }}</p>
@@ -27,21 +27,21 @@
                             </div>
 
                             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:shrink-0 sm:flex-col sm:items-end sm:gap-1">
-                                <p class="text-sm font-semibold text-gray-900 tabular">{{ appointment.slot.date }} · {{ appointment.slot.time|date:"H:i" }}</p>
-                                <p class="text-xs text-gray-500">Time until appointment: <span class="font-semibold text-gray-700 tabular">{{ appointment.slot.date_and_time|time_until }}</span></p>
+                                <p class="text-sm font-semibold text-gray-900 tabular-nums">{{ appointment.slot.date }} · {{ appointment.slot.time|date:"H:i" }}</p>
+                                <p class="text-xs text-gray-500">Time until appointment: <span class="font-semibold text-gray-700 tabular-nums">{{ appointment.slot.date_and_time|time_until }}</span></p>
                             </div>
                         </div>
                     </li>
                 {% endfor %}
             </ul>
         {% else %}
-            <div class="empty-state mt-8">
-                <span class="icon-chip-accent mx-auto" aria-hidden="true">
+            <div class="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center mt-8">
+                <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-lime-100 text-emerald-800 ring-1 ring-lime-300 mx-auto" aria-hidden="true">
                     <i class="fas fa-calendar-check" aria-hidden="true"></i>
                 </span>
                 <h2 class="mt-4 text-base font-semibold text-gray-900">No appointments yet</h2>
-                <p class="prose-muted mx-auto mt-2 max-w-md">Once you book a time slot with a veterinarian, it will appear here with its date and time.</p>
-                <a href="{% url 'vets-list' %}" class="btn-primary mt-6">Find a veterinarian</a>
+                <p class="text-sm leading-6 text-gray-600 mx-auto mt-2 max-w-md">Once you book a time slot with a veterinarian, it will appear here with its date and time.</p>
+                <a href="{% url 'vets-list' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700 mt-6">Find a veterinarian</a>
             </div>
         {% endif %}
 

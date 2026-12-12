@@ -4,19 +4,19 @@
 
 {% block hero %}
 <section aria-labelledby="hero-title" class="bg-white">
-    <div class="container-page">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl py-14 sm:py-20 lg:py-24">
             <div class="flex items-center gap-3">
-                <span class="brand-mark">
+                <span class="flex! h-9 w-9 items-center justify-center rounded-3xl bg-emerald-900 text-lime-300 ring-1 ring-emerald-800/80">
                     <i class="fas fa-paw text-sm" aria-hidden="true"></i>
                 </span>
-                <p class="eyebrow">Veterinary care platform</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Veterinary care platform</p>
             </div>
 
             <h1 id="hero-title" class="mt-6 text-4xl font-bold tracking-tight text-balance text-gray-900 sm:text-5xl lg:text-6xl">
                 Care for your pet, without the phone calls.
             </h1>
-            <span class="accent-bar mt-5" aria-hidden="true"></span>
+            <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-5" aria-hidden="true"></span>
 
             <p class="mt-6 max-w-2xl text-base leading-7 text-gray-600">
                 Find a veterinarian, book a time slot they have published as available, and keep your pets'
@@ -24,11 +24,11 @@
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3">
-                <a href="{% url 'vets-list' %}" class="btn-primary">
+                <a href="{% url 'vets-list' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded bg-lime-300 px-4 py-2.5 text-sm font-semibold text-emerald-950 shadow-xs transition-colors duration-150 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60">
                     <i class="fas fa-user-md" aria-hidden="true"></i>
                     Find a veterinarian
                 </a>
-                <a href="{% url 'register_vet' %}" class="btn-secondary">
+                <a href="{% url 'register_vet' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-800 shadow-xs transition-colors duration-150 hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60">
                     <i class="fas fa-stethoscope" aria-hidden="true"></i>
                     Register as a veterinarian
                 </a>
@@ -39,53 +39,53 @@
 {% endblock %}
 
 {% block content %}
-<section aria-labelledby="features-heading" class="container-page pt-14 sm:pt-16">
+<section aria-labelledby="features-heading" class="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6 sm:pt-16 lg:px-8">
     <div class="max-w-2xl">
-        <p class="eyebrow">What you can do</p>
-        <h2 id="features-heading" class="page-title mt-1.5">Care, pets and answers in one account</h2>
-        <p class="prose-muted mt-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">What you can do</p>
+        <h2 id="features-heading" class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Care, pets and answers in one account</h2>
+        <p class="text-sm leading-6 text-gray-600 mt-4">
             Start wherever your pet needs you. All three live in the same account.
         </p>
     </div>
 
     <div class="mt-8 grid gap-5 md:grid-cols-3">
-        <article class="card card-pad flex flex-col">
-            <span class="icon-chip">
+        <article class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6 flex flex-col">
+            <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                 <i class="fas fa-user-md text-lg" aria-hidden="true"></i>
             </span>
             <h3 class="mt-4 text-base font-semibold text-gray-900">Find a veterinarian</h3>
-            <p class="prose-muted mt-1.5">
+            <p class="text-sm leading-6 text-gray-600 mt-1.5">
                 Browse clinics, read their profiles and see which appointments they have open.
             </p>
-            <a href="{% url 'vets-list' %}" class="link mt-auto inline-flex items-center gap-1.5 pt-5 text-sm">
+            <a href="{% url 'vets-list' %}" class="font-medium text-emerald-700 underline-offset-2 transition-colors duration-150 hover:text-emerald-800 hover:underline mt-auto inline-flex items-center gap-1.5 pt-5 text-sm">
                 Browse veterinarians
                 <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
             </a>
         </article>
 
-        <article class="card card-pad flex flex-col">
-            <span class="icon-chip">
+        <article class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6 flex flex-col">
+            <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                 <i class="fas fa-paw text-lg" aria-hidden="true"></i>
             </span>
             <h3 class="mt-4 text-base font-semibold text-gray-900">Your pets</h3>
-            <p class="prose-muted mt-1.5">
+            <p class="text-sm leading-6 text-gray-600 mt-1.5">
                 Add a pet in a minute, and add as many as you live with.
             </p>
-            <a href="{% url 'pets' %}" class="link mt-auto inline-flex items-center gap-1.5 pt-5 text-sm">
+            <a href="{% url 'pets' %}" class="font-medium text-emerald-700 underline-offset-2 transition-colors duration-150 hover:text-emerald-800 hover:underline mt-auto inline-flex items-center gap-1.5 pt-5 text-sm">
                 Open your pets
                 <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
             </a>
         </article>
 
-        <article class="card card-pad flex flex-col">
-            <span class="icon-chip">
+        <article class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6 flex flex-col">
+            <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                 <i class="fas fa-comments text-lg" aria-hidden="true"></i>
             </span>
             <h3 class="mt-4 text-base font-semibold text-gray-900">Ask other owners</h3>
-            <p class="prose-muted mt-1.5">
+            <p class="text-sm leading-6 text-gray-600 mt-1.5">
                 Read what other owners have already worked through, or start a thread of your own.
             </p>
-            <a href="{% url 'forum-posts-list' %}" class="link mt-auto inline-flex items-center gap-1.5 pt-5 text-sm">
+            <a href="{% url 'forum-posts-list' %}" class="font-medium text-emerald-700 underline-offset-2 transition-colors duration-150 hover:text-emerald-800 hover:underline mt-auto inline-flex items-center gap-1.5 pt-5 text-sm">
                 Visit the forum
                 <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
             </a>
@@ -93,69 +93,69 @@
     </div>
 </section>
 
-<section aria-labelledby="why-heading" class="container-page pt-16 pb-16 sm:pt-20 sm:pb-20">
+<section aria-labelledby="why-heading" class="mx-auto w-full max-w-6xl px-4 pt-16 pb-16 sm:px-6 sm:pt-20 sm:pb-20 lg:px-8">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-4">
-            <p class="eyebrow">Why PawMedic</p>
-            <h2 id="why-heading" class="page-title mt-1.5">Care that does not rely on remembering every detail</h2>
-            <p class="prose-muted mt-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Why PawMedic</p>
+            <h2 id="why-heading" class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Care that does not rely on remembering every detail</h2>
+            <p class="text-sm leading-6 text-gray-600 mt-4">
                 Health notes on the fridge, a phone number you cannot find, a vaccination date nobody wrote down.
                 PawMedic keeps the facts where you and your veterinarian can both reach them.
             </p>
-            <a href="{% url 'about' %}" class="link mt-5 inline-flex items-center gap-1.5 text-sm">
+            <a href="{% url 'about' %}" class="font-medium text-emerald-700 underline-offset-2 transition-colors duration-150 hover:text-emerald-800 hover:underline mt-5 inline-flex items-center gap-1.5 text-sm">
                 Read the PawMedic story
                 <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
             </a>
         </div>
 
         <div class="lg:col-span-8">
-            <div class="list-card">
-                <div class="list-row flex items-start gap-4">
-                    <span class="icon-chip">
+            <div class="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs">
+                <div class="px-5 py-4 flex items-start gap-4">
+                    <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                         <i class="fas fa-user-check text-lg" aria-hidden="true"></i>
                     </span>
                     <div class="min-w-0">
                         <h3 class="text-sm font-semibold text-gray-900">You know who is treating your pet</h3>
-                        <p class="prose-muted mt-1">
+                        <p class="text-sm leading-6 text-gray-600 mt-1">
                             Every veterinarian keeps their own profile with their specialisation and experience, so
                             you know exactly who you are booking.
                         </p>
                     </div>
                 </div>
 
-                <div class="list-row flex items-start gap-4">
-                    <span class="icon-chip">
+                <div class="px-5 py-4 flex items-start gap-4">
+                    <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                         <i class="fas fa-clock text-lg" aria-hidden="true"></i>
                     </span>
                     <div class="min-w-0">
                         <h3 class="text-sm font-semibold text-gray-900">Booking that fits around your week</h3>
-                        <p class="prose-muted mt-1">
+                        <p class="text-sm leading-6 text-gray-600 mt-1">
                             Published schedules show the slots that are genuinely free, so you can book in a minute
                             instead of waiting on hold.
                         </p>
                     </div>
                 </div>
 
-                <div class="list-row flex items-start gap-4">
-                    <span class="icon-chip">
+                <div class="px-5 py-4 transition-colors duration-150 hover:bg-gray-50 flex items-start gap-4">
+                    <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                         <i class="fas fa-folder-open text-lg" aria-hidden="true"></i>
                     </span>
                     <div class="min-w-0">
                         <h3 class="text-sm font-semibold text-gray-900">Details you control</h3>
-                        <p class="prose-muted mt-1">
+                        <p class="text-sm leading-6 text-gray-600 mt-1">
                             Your pets live in your account, not in one clinic's file. Add one, swap its photo or
                             delete it — nothing is locked to a single practice.
                         </p>
                     </div>
                 </div>
 
-                <div class="list-row flex items-start gap-4">
-                    <span class="icon-chip">
+                <div class="px-5 py-4 transition-colors duration-150 hover:bg-gray-50 flex items-start gap-4">
+                    <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                         <i class="fas fa-users text-lg" aria-hidden="true"></i>
                     </span>
                     <div class="min-w-0">
                         <h3 class="text-sm font-semibold text-gray-900">Advice from owners who have been there</h3>
-                        <p class="prose-muted mt-1">
+                        <p class="text-sm leading-6 text-gray-600 mt-1">
                             The forum is where the small questions go, the ones that do not need a whole appointment.
                         </p>
                     </div>

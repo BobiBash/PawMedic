@@ -12,31 +12,31 @@
     <ul class="flex flex-wrap items-center gap-1">
         <li class="shrink-0">
             {% if user.role == 'OWNER' %}
-                <a href="{% url 'user-profile' %}" class="nav-pill whitespace-nowrap{% if request.path == user_profile_url %} nav-pill-active{% endif %}"{% if request.path == user_profile_url %} aria-current="page"{% endif %}>Profile</a>
+                <a href="{% url 'user-profile' %}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 whitespace-nowrap{% if request.path == user_profile_url %} bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-100{% else %} font-medium text-gray-600{% endif %}"{% if request.path == user_profile_url %} aria-current="page"{% endif %}>Profile</a>
             {% else %}
-                <a href="{% url 'vet-profile' %}" class="nav-pill whitespace-nowrap{% if request.path == vet_profile_url %} nav-pill-active{% endif %}"{% if request.path == vet_profile_url %} aria-current="page"{% endif %}>Profile</a>
+                <a href="{% url 'vet-profile' %}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 whitespace-nowrap{% if request.path == vet_profile_url %} bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-100{% else %} font-medium text-gray-600{% endif %}"{% if request.path == vet_profile_url %} aria-current="page"{% endif %}>Profile</a>
             {% endif %}
         </li>
         <li class="shrink-0">
-            <a href="{% url 'pets' %}" class="nav-pill whitespace-nowrap{% if pets_url in request.path %} nav-pill-active{% endif %}"{% if pets_url in request.path %} aria-current="page"{% endif %}>Pets</a>
+            <a href="{% url 'pets' %}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 whitespace-nowrap{% if pets_url in request.path %} bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-100{% else %} font-medium text-gray-600{% endif %}"{% if pets_url in request.path %} aria-current="page"{% endif %}>Pets</a>
         </li>
         {% if user.role == 'OWNER' %}
             <li class="shrink-0">
-                <a href="{% url 'appointments' %}" class="nav-pill whitespace-nowrap{% if request.path == appointments_url %} nav-pill-active{% endif %}"{% if request.path == appointments_url %} aria-current="page"{% endif %}>Appointments</a>
+                <a href="{% url 'appointments' %}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 whitespace-nowrap{% if request.path == appointments_url %} bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-100{% else %} font-medium text-gray-600{% endif %}"{% if request.path == appointments_url %} aria-current="page"{% endif %}>Appointments</a>
             </li>
         {% elif user.role == 'VET' and user.vet_profile %}
             {% url 'vet-schedule' slug=user.vet_profile.slug as schedule_url %}
             <li class="shrink-0">
-                <a href="{% url 'vet-schedule' slug=user.vet_profile.slug %}" class="nav-pill whitespace-nowrap{% if request.path == schedule_url %} nav-pill-active{% endif %}"{% if request.path == schedule_url %} aria-current="page"{% endif %}>Schedule</a>
+                <a href="{% url 'vet-schedule' slug=user.vet_profile.slug %}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 whitespace-nowrap{% if request.path == schedule_url %} bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-100{% else %} font-medium text-gray-600{% endif %}"{% if request.path == schedule_url %} aria-current="page"{% endif %}>Schedule</a>
             </li>
         {% endif %}
         {% if user.role == 'VET' and user.vet_profile %}
             <li class="shrink-0">
-                <a href="{% url 'vet-favorited_by' %}" class="nav-pill whitespace-nowrap{% if request.path == favorited_by_url %} nav-pill-active{% endif %}"{% if request.path == favorited_by_url %} aria-current="page"{% endif %}>Favorited by</a>
+                <a href="{% url 'vet-favorited_by' %}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 whitespace-nowrap{% if request.path == favorited_by_url %} bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-100{% else %} font-medium text-gray-600{% endif %}"{% if request.path == favorited_by_url %} aria-current="page"{% endif %}>Favorited by</a>
             </li>
         {% else %}
             <li class="shrink-0">
-                <a href="{% url 'user-favorites' %}" class="nav-pill whitespace-nowrap{% if request.path == favorites_url %} nav-pill-active{% endif %}"{% if request.path == favorites_url %} aria-current="page"{% endif %}>Favorites</a>
+                <a href="{% url 'user-favorites' %}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 whitespace-nowrap{% if request.path == favorites_url %} bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-100{% else %} font-medium text-gray-600{% endif %}"{% if request.path == favorites_url %} aria-current="page"{% endif %}>Favorites</a>
             </li>
         {% endif %}
     </ul>

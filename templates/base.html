@@ -20,32 +20,34 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="{% static 'styles.css' %}">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.js"></script>
 
     {% block extra_head %}{% endblock %}
 </head>
 
 <body class="flex min-h-full flex-col">
-    <a href="#main" class="sr-only rounded-lg bg-emerald-950 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100">Skip to content</a>
+    <a href="#main" class="sr-only rounded bg-emerald-950 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100">Skip to content</a>
 
     <div class="sticky top-0 z-50">
         <nav aria-label="Primary" class="border-b border-emerald-900/70 bg-emerald-950">
             <div class="h-0.5 w-full bg-lime-300"></div>
 
             <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-                <a href="{% url 'home' %}" class="flex shrink-0 items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300">
-                    <span class="brand-mark">
+                <a href="{% url 'home' %}" class="flex shrink-0 items-center gap-2.5 rounded py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-300">
+                    <span class="flex! h-9 w-9 items-center justify-center rounded-3xl bg-emerald-900 text-lime-300 ring-1 ring-emerald-800/80">
                         <i class="fas fa-paw text-sm" aria-hidden="true"></i>
                     </span>
                     <span class="text-lg font-bold tracking-tight text-white">PawMedic</span>
                 </a>
 
                 <div class="hidden items-center gap-0.5 lg:flex">
-                    <a href="{% url 'home' %}" class="nav-dark-link{% if request.path == '/' %} nav-dark-link-active{% endif %}"{% if request.path == '/' %} aria-current="page"{% endif %}>Home</a>
-                    <a href="{% url 'about' %}" class="nav-dark-link{% if '/about' in request.path %} nav-dark-link-active{% endif %}"{% if '/about' in request.path %} aria-current="page"{% endif %}>About</a>
-                    <a href="{% url 'vets-list' %}" class="nav-dark-link{% if '/vets' in request.path %} nav-dark-link-active{% endif %}"{% if '/vets' in request.path %} aria-current="page"{% endif %}>Veterinarians</a>
-                    <a href="{% url 'pets' %}" class="nav-dark-link{% if '/pets' in request.path %} nav-dark-link-active{% endif %}"{% if '/pets' in request.path %} aria-current="page"{% endif %}>My Pets</a>
-                    <a href="{% url 'forum-posts-list' %}" class="nav-dark-link{% if '/forum' in request.path %} nav-dark-link-active{% endif %}"{% if '/forum' in request.path %} aria-current="page"{% endif %}>Forum</a>
-                    <a href="https://github.com/BobiBash" target="_blank" rel="noopener noreferrer" class="nav-dark-link">
+                    <a href="{% url 'home' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if request.path == '/' %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}"{% if request.path == '/' %} aria-current="page"{% endif %}>Home</a>
+                    <a href="{% url 'about' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/about' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}"{% if '/about' in request.path %} aria-current="page"{% endif %}>About</a>
+                    <a href="{% url 'vets-list' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/vets' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}"{% if '/vets' in request.path %} aria-current="page"{% endif %}>Veterinarians</a>
+                    <a href="{% url 'pets' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/pets' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}"{% if '/pets' in request.path %} aria-current="page"{% endif %}>My Pets</a>
+                    <a href="{% url 'forum-posts-list' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/forum' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}"{% if '/forum' in request.path %} aria-current="page"{% endif %}>Forum</a>
+                    <a href="https://github.com/BobiBash" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
                         <i class="fab fa-github" aria-hidden="true"></i>
                         <span>GitHub</span>
                     </a>
@@ -53,16 +55,16 @@
 
                 <div class="flex items-center gap-2">
                     {% if not user.is_authenticated %}
-                        <a href="{% url 'login' %}" class="btn-primary btn-sm hidden shrink-0 sm:inline-flex">Sign in</a>
+                        <a href="{% url 'login' %}" class="hidden shrink-0 cursor-pointer items-center justify-center gap-2 rounded bg-lime-300 px-3 py-1.5 text-sm font-semibold text-emerald-950 shadow-xs transition-colors duration-150 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 sm:inline-flex">Sign in</a>
                     {% else %}
                         <div class="relative">
-                            <button type="button" data-user-toggle aria-expanded="false" aria-controls="user-menu" class="nav-dark-link max-w-[13rem]">
+                            <button type="button" data-user-toggle aria-expanded="false" aria-controls="user-menu" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 max-w-[13rem]">
                                 <i class="fas fa-user-circle shrink-0" aria-hidden="true"></i>
                                 <span class="truncate">{{ user.username|truncatechars:16 }}</span>
                                 <i class="fas fa-chevron-down shrink-0 text-[0.6rem]" aria-hidden="true"></i>
                             </button>
 
-                            <div id="user-menu" data-user-menu class="absolute right-0 z-50 mt-2 hidden w-52 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+                            <div id="user-menu" data-user-menu class="absolute right-0 z-50 mt-2 hidden w-52 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
                                 <div class="py-1">
                                     {% if user.role == 'OWNER' %}
                                         <a href="{% url 'user-profile' %}" class="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors duration-150 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700">
@@ -88,7 +90,7 @@
                         </div>
                     {% endif %}
 
-                    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation" class="nav-dark-link lg:hidden">
+                    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 lg:hidden">
                         <i class="fas fa-bars text-lg" data-nav-icon aria-hidden="true"></i>
                     </button>
                 </div>
@@ -96,17 +98,17 @@
 
             <div id="mobile-nav" data-nav-panel class="hidden border-t border-emerald-900/70 lg:hidden">
                 <div class="mx-auto flex w-full max-w-6xl flex-col gap-0.5 px-4 py-3 sm:px-6 lg:px-8">
-                    <a href="{% url 'home' %}" class="nav-dark-link{% if request.path == '/' %} nav-dark-link-active{% endif %}">Home</a>
-                    <a href="{% url 'about' %}" class="nav-dark-link{% if '/about' in request.path %} nav-dark-link-active{% endif %}">About</a>
-                    <a href="{% url 'vets-list' %}" class="nav-dark-link{% if '/vets' in request.path %} nav-dark-link-active{% endif %}">Veterinarians</a>
-                    <a href="{% url 'pets' %}" class="nav-dark-link{% if '/pets' in request.path %} nav-dark-link-active{% endif %}">My Pets</a>
-                    <a href="{% url 'forum-posts-list' %}" class="nav-dark-link{% if '/forum' in request.path %} nav-dark-link-active{% endif %}">Forum</a>
-                    <a href="https://github.com/BobiBash" target="_blank" rel="noopener noreferrer" class="nav-dark-link">
+                    <a href="{% url 'home' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if request.path == '/' %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}">Home</a>
+                    <a href="{% url 'about' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/about' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}">About</a>
+                    <a href="{% url 'vets-list' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/vets' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}">Veterinarians</a>
+                    <a href="{% url 'pets' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/pets' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}">My Pets</a>
+                    <a href="{% url 'forum-posts-list' %}" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300{% if '/forum' in request.path %} bg-white/10 font-semibold text-white ring-1 ring-inset ring-lime-300/30{% endif %}">Forum</a>
+                    <a href="https://github.com/BobiBash" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
                         <i class="fab fa-github" aria-hidden="true"></i>
                         <span>GitHub</span>
                     </a>
                     {% if not user.is_authenticated %}
-                        <a href="{% url 'login' %}" class="btn-primary mt-2 w-full">Sign in</a>
+                        <a href="{% url 'login' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded bg-lime-300 px-4 py-2.5 text-sm font-semibold text-emerald-950 shadow-xs transition-colors duration-150 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 mt-2 w-full">Sign in</a>
                     {% endif %}
                 </div>
             </div>
@@ -123,10 +125,10 @@
 
     <main id="main" class="flex w-full grow flex-col">
         {% if messages %}
-            <div class="container-page pt-6">
+            <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-6">
                 <div class="flex flex-col gap-2">
                     {% for message in messages %}
-                        <div role="status" class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %}">
+                        <div role="status" class="flex items-start gap-3 rounded border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% elif message.tags == 'success' %}border-emerald-200 bg-emerald-50 text-emerald-900{% else %}border-gray-200 bg-gray-50 text-gray-700{% endif %}">
                             {% if message.tags == 'error' %}
                                 <i class="fas fa-circle-exclamation mt-0.5 shrink-0 text-red-600" aria-hidden="true"></i>
                             {% elif message.tags == 'success' %}
@@ -153,39 +155,39 @@
 
             <div class="max-w-xs">
                 <div class="flex items-center gap-2.5">
-                    <span class="brand-mark">
+                    <span class="flex! h-9 w-9 items-center justify-center rounded-3xl bg-emerald-900 text-lime-300 ring-1 ring-emerald-800/80">
                         <i class="fas fa-paw text-sm" aria-hidden="true"></i>
                     </span>
                     <span class="text-lg font-bold tracking-tight text-white">PawMedic</span>
                 </div>
                 <p class="mt-4 text-sm leading-6 text-emerald-100/70">Connecting pet owners with veterinarians for simpler, better pet care.</p>
-                <a href="https://github.com/BobiBash" target="_blank" rel="noopener noreferrer" aria-label="PawMedic on GitHub" class="mt-5 inline-flex h-11 w-11 items-center justify-center rounded-full border border-emerald-800 bg-emerald-900/60 text-emerald-100 transition-colors duration-150 hover:border-lime-300/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
+                <a href="https://github.com/BobiBash" target="_blank" rel="noopener noreferrer" aria-label="PawMedic on GitHub" class="mt-5 inline-flex h-11 w-11 items-center justify-center rounded-3xl border border-emerald-800 bg-emerald-900/60 text-emerald-100 transition-colors duration-150 hover:border-lime-300/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
                     <i class="fab fa-github text-lg" aria-hidden="true"></i>
                 </a>
             </div>
 
             <nav aria-label="Footer" class="min-w-0">
-                <h2 class="footer-heading">Quick links</h2>
+                <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">Quick links</h2>
                 <ul class="mt-4 flex flex-col gap-0.5 text-sm">
-                    <li><a href="{% url 'home' %}" class="footer-link">Home</a></li>
-                    <li><a href="{% url 'about' %}" class="footer-link">About</a></li>
-                    <li><a href="{% url 'vets-list' %}" class="footer-link">Veterinarians</a></li>
-                    <li><a href="{% url 'forum-posts-list' %}" class="footer-link">Forum</a></li>
+                    <li><a href="{% url 'home' %}" class="-ml-2 inline-flex min-h-11 items-center rounded px-2 text-emerald-100/75 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="-ml-2 inline-flex min-h-11 items-center rounded px-2 text-emerald-100/75 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">About</a></li>
+                    <li><a href="{% url 'vets-list' %}" class="-ml-2 inline-flex min-h-11 items-center rounded px-2 text-emerald-100/75 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">Veterinarians</a></li>
+                    <li><a href="{% url 'forum-posts-list' %}" class="-ml-2 inline-flex min-h-11 items-center rounded px-2 text-emerald-100/75 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">Forum</a></li>
                 </ul>
             </nav>
 
             <div>
-                <h2 class="footer-heading">Support</h2>
+                <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">Support</h2>
                 <div class="mt-4 flex flex-col items-start gap-2.5">
-                    <a href="{% url 'report-issue' %}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald-800 bg-emerald-900/60 px-4 py-2.5 text-sm font-semibold text-emerald-100 transition-colors duration-150 hover:border-lime-300/40 hover:bg-emerald-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
+                    <a href="{% url 'report-issue' %}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-emerald-800 bg-emerald-900/60 px-4 py-2.5 text-sm font-semibold text-emerald-100 transition-colors duration-150 hover:border-lime-300/40 hover:bg-emerald-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
                         <i class="fas fa-circle-exclamation text-lime-300" aria-hidden="true"></i>
                         Report an issue
                     </a>
                     {% if perms.common.view_reportedissues %}
-                        <a href="{% url 'reported-issues-list' %}" class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-emerald-800 bg-emerald-900/60 px-3 py-2 text-sm font-medium text-emerald-100 transition-colors duration-150 hover:border-lime-300/40 hover:bg-emerald-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
+                        <a href="{% url 'reported-issues-list' %}" class="inline-flex min-h-11 items-center gap-2 rounded border border-emerald-800 bg-emerald-900/60 px-3 py-2 text-sm font-medium text-emerald-100 transition-colors duration-150 hover:border-lime-300/40 hover:bg-emerald-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300">
                             <i class="fas fa-shield-halved text-emerald-300" aria-hidden="true"></i>
                             <span>View issues</span>
-                            <span class="badge-dark">Moderator</span>
+                            <span class="inline-flex items-center gap-1 rounded-3xl border border-emerald-800 bg-emerald-900 px-2.5 py-1 text-xs font-medium text-emerald-200">Moderator</span>
                         </a>
                     {% endif %}
                 </div>

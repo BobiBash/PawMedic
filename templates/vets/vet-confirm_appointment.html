@@ -3,37 +3,37 @@
 {% block title %}Confirm appointment{% endblock %}
 
 {% block content %}
-<div class="container-narrow page-body">
+<div class="mx-auto w-full max-w-2xl px-4 sm:px-6 py-8 sm:py-12">
 
     <header class="flex flex-col">
-        <p class="eyebrow">Review &amp; confirm</p>
-        <h1 class="page-title mt-1.5">Confirm your appointment</h1>
-        <span class="accent-bar mt-3" aria-hidden="true"></span>
-        <p class="prose-muted mt-4 max-w-2xl">Please check the details of the time you picked. Nothing is reserved until you confirm on this page.</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Review &amp; confirm</p>
+        <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Confirm your appointment</h1>
+        <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
+        <p class="text-sm leading-6 text-gray-600 mt-4 max-w-2xl">Please check the details of the time you picked. Nothing is reserved until you confirm on this page.</p>
     </header>
 
     <!-- Step indicator: vet -> time -> confirm -->
     <ol aria-label="Booking progress" class="mt-8 flex w-full items-start gap-2 sm:gap-3">
         <li class="flex flex-1 flex-col items-center gap-2 text-center">
-            <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white">
+            <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-3xl bg-emerald-700 text-white">
                 <i class="fas fa-check text-[0.65rem]" aria-hidden="true"></i>
             </span>
             <span class="text-xs font-semibold text-gray-700">Vet</span>
             <span class="sr-only">Step 1 of 3, completed</span>
         </li>
-        <li aria-hidden="true" class="mt-4 h-0.5 flex-1 rounded-full bg-emerald-700"></li>
+        <li aria-hidden="true" class="mt-4 h-0.5 flex-1 rounded-3xl bg-emerald-700"></li>
 
         <li class="flex flex-1 flex-col items-center gap-2 text-center">
-            <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white">
+            <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-3xl bg-emerald-700 text-white">
                 <i class="fas fa-check text-[0.65rem]" aria-hidden="true"></i>
             </span>
             <span class="text-xs font-semibold text-gray-700">Time</span>
             <span class="sr-only">Step 2 of 3, completed</span>
         </li>
-        <li aria-hidden="true" class="mt-4 h-0.5 flex-1 rounded-full bg-gray-200"></li>
+        <li aria-hidden="true" class="mt-4 h-0.5 flex-1 rounded-3xl bg-gray-200"></li>
 
         <li class="flex flex-1 flex-col items-center gap-2 text-center" aria-current="step">
-            <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-emerald-700 bg-white text-xs font-semibold text-emerald-800 tabular">3</span>
+            <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-3xl border-2 border-emerald-700 bg-white text-xs font-semibold text-emerald-800 tabular-nums">3</span>
             <span class="text-xs font-semibold text-emerald-900">Confirm</span>
             <span class="sr-only">Step 3 of 3, current step</span>
         </li>
@@ -41,21 +41,21 @@
 
     <!-- Summary of the chosen slot + vet -->
     <h2 class="sr-only">Appointment summary</h2>
-    <div class="card mt-8 overflow-hidden">
+    <div class="rounded-lg border border-gray-200 bg-white shadow-xs mt-8 overflow-hidden">
         <div class="flex items-center gap-4 border-b border-gray-200 p-5">
             {% if vet.photo %}
-                <img src="{{ vet.photo.url }}" alt="" class="h-16 w-16 shrink-0 rounded-xl bg-emerald-50 object-cover ring-1 ring-gray-200" onerror="this.style.display='none'">
+                <img src="{{ vet.photo.url }}" alt="" class="h-16 w-16 shrink-0 rounded-lg bg-emerald-50 object-cover ring-1 ring-gray-200" onerror="this.style.display='none'">
             {% else %}
-                <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-emerald-50 ring-1 ring-emerald-100">
+                <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-emerald-50 ring-1 ring-emerald-100">
                     <i class="fas fa-user-md text-xl text-emerald-700" aria-hidden="true"></i>
                 </span>
             {% endif %}
             <div class="min-w-0">
                 <p class="break-words text-sm font-semibold text-gray-900">Dr. {{ vet.get_fullname }}</p>
                 <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    <span class="badge">{{ vet.specialization }}</span>
-                    <span class="badge">
-                        <span class="tabular">{{ vet.years_of_experience }} year{{ vet.years_of_experience|pluralize }}</span>
+                    <span class="inline-flex items-center gap-1 rounded-3xl border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700">{{ vet.specialization }}</span>
+                    <span class="inline-flex items-center gap-1 rounded-3xl border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700">
+                        <span class="tabular-nums">{{ vet.years_of_experience }} year{{ vet.years_of_experience|pluralize }}</span>
                     </span>
                 </div>
             </div>
@@ -63,7 +63,7 @@
 
         <dl class="divide-y divide-gray-100">
             <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-5 py-4">
-                <dt class="eyebrow flex items-center gap-2">
+                <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500 flex items-center gap-2">
                     <i class="fas fa-calendar-days text-gray-400" aria-hidden="true"></i>
                     Date
                 </dt>
@@ -72,39 +72,39 @@
                 </dd>
             </div>
             <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-5 py-4">
-                <dt class="eyebrow flex items-center gap-2">
+                <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500 flex items-center gap-2">
                     <i class="fas fa-clock text-gray-400" aria-hidden="true"></i>
                     Time
                 </dt>
-                <dd class="tabular text-sm font-semibold text-gray-900">{{ slot.time|time:"H:i" }}</dd>
+                <dd class="tabular-nums text-sm font-semibold text-gray-900">{{ slot.time|time:"H:i" }}</dd>
             </div>
         </dl>
     </div>
 
-    <section class="card card-pad mt-6">
-        <h2 id="confirm-question" class="section-title">Are you sure you want to confirm your appointment?</h2>
+    <section class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6 mt-6">
+        <h2 id="confirm-question" class="text-lg font-semibold tracking-tight text-gray-900">Are you sure you want to confirm your appointment?</h2>
 
         <form method="post" action="{% url 'confirm-appointment' slug=vet.slug slot_pk=slot.pk %}" aria-labelledby="confirm-question" class="mt-4">
             {% csrf_token %}
 
             {% if pets %}
-                <label for="pet-select" class="field-label">Which pet is this appointment for?</label>
-                <select id="pet-select" name="pet" class="field" required>
+                <label for="pet-select" class="mb-1.5 block text-sm font-semibold text-gray-700">Which pet is this appointment for?</label>
+                <select id="pet-select" name="pet" class="w-full rounded border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 outline-none transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" required>
                     {% for pet in form.pet.field.queryset %}
                         <option value="{{ pet.pk }}">{{ pet.name }}</option>
                     {% endfor %}
                 </select>
                 {{ form.pet.errors }}
 
-                <p class="prose-muted mt-4">Confirm to reserve this time with Dr. {{ vet.get_fullname }}.</p>
+                <p class="text-sm leading-6 text-gray-600 mt-4">Confirm to reserve this time with Dr. {{ vet.get_fullname }}.</p>
 
                 <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                    <a href="{% url 'vets-detail' slug=vet.slug pk=vet.pk %}" class="btn-secondary">Cancel</a>
-                    <button type="submit" class="btn-primary">Confirm appointment</button>
+                    <a href="{% url 'vets-detail' slug=vet.slug pk=vet.pk %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700">Cancel</a>
+                    <button type="submit" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700">Confirm appointment</button>
                 </div>
             {% else %}
-                <p class="prose-muted">You need a pet saved on your account before you can book this time.</p>
-                <a href="{% url 'add-pet' %}" class="btn-primary mt-4">Add a pet</a>
+                <p class="text-sm leading-6 text-gray-600">You need a pet saved on your account before you can book this time.</p>
+                <a href="{% url 'add-pet' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700 mt-4">Add a pet</a>
             {% endif %}
 
         </form>

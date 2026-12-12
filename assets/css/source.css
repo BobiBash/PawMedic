@@ -49,7 +49,7 @@
     }
 
     ::-webkit-scrollbar-thumb {
-        @apply rounded-full border-2 border-solid border-gray-100 bg-emerald-700;
+        @apply rounded-3xl border-2 border-solid border-gray-100 bg-emerald-700;
     }
 
     ::-webkit-scrollbar-thumb:hover {
@@ -114,11 +114,11 @@
     }
 
     .accent-bar {
-        @apply block h-1 w-12 rounded-full bg-lime-400;
+        @apply block h-1 w-12 rounded-3xl bg-lime-400;
     }
 
     .accent-bar-light {
-        @apply block h-1 w-12 rounded-full bg-lime-300;
+        @apply block h-1 w-12 rounded-3xl bg-lime-300;
     }
 
     .link {
@@ -137,7 +137,7 @@
     .btn-ghost,
     .btn-danger,
     .btn-danger-ghost {
-        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
     }
 
     .btn-primary {
@@ -166,7 +166,7 @@
 
     /* ---------- Surfaces ---------- */
     .card {
-        @apply rounded-xl border border-gray-200 bg-white shadow-xs;
+        @apply rounded-lg border border-gray-200 bg-white shadow-xs;
     }
 
     .card-pad {
@@ -178,7 +178,7 @@
     }
 
     .list-card {
-        @apply divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs;
+        @apply divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xs;
     }
 
     .list-row {
@@ -186,27 +186,27 @@
     }
 
     .empty-state {
-        @apply rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center;
+        @apply rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center;
     }
 
     /* Font Awesome ships unlayered from a CDN, so its .fas { display: inline-block }
        outranks every Tailwind layer. Icon containers therefore need !flex to win
        when the element itself is the <i>. */
     .icon-chip {
-        @apply flex! h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100;
+        @apply flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100;
     }
 
     .icon-chip-accent {
-        @apply flex! h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime-100 text-emerald-800 ring-1 ring-lime-300;
+        @apply flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl bg-lime-100 text-emerald-800 ring-1 ring-lime-300;
     }
 
     .brand-mark {
-        @apply flex! h-9 w-9 items-center justify-center rounded-full bg-emerald-900 text-lime-300 ring-1 ring-emerald-800/80;
+        @apply flex! h-9 w-9 items-center justify-center rounded-3xl bg-emerald-900 text-lime-300 ring-1 ring-emerald-800/80;
     }
 
     /* ---------- Dark chrome: navbar + footer ---------- */
     .nav-dark-link {
-        @apply inline-flex min-h-10 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300;
+        @apply inline-flex min-h-10 items-center gap-2 rounded px-3 py-2 text-sm font-medium text-emerald-100/80 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300;
     }
 
     .nav-dark-link-active {
@@ -214,7 +214,7 @@
     }
 
     .footer-link {
-        @apply -ml-2 inline-flex min-h-11 items-center rounded-lg px-2 text-emerald-100/75 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300;
+        @apply -ml-2 inline-flex min-h-11 items-center rounded px-2 text-emerald-100/75 transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300;
     }
 
     .footer-heading {
@@ -224,7 +224,7 @@
     /* ---------- Forms ----------
        Single source of truth: use class="field" from templates or widget attrs. */
     .field {
-        @apply w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 outline-none transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20;
+        @apply w-full rounded border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 outline-none transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20;
     }
 
     /* Disabled fields must not look editable. Read-only is deliberately left
@@ -248,27 +248,27 @@
 
     /* ---------- Badges ---------- */
     .badge {
-        @apply inline-flex items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700;
+        @apply inline-flex items-center gap-1 rounded-3xl border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700;
     }
 
     .badge-accent {
-        @apply inline-flex items-center gap-1 rounded-full border border-lime-300 bg-lime-100 px-2.5 py-1 text-xs font-semibold text-emerald-900;
+        @apply inline-flex items-center gap-1 rounded-3xl border border-lime-300 bg-lime-100 px-2.5 py-1 text-xs font-semibold text-emerald-900;
     }
 
     .badge-dark {
-        @apply inline-flex items-center gap-1 rounded-full border border-emerald-800 bg-emerald-900 px-2.5 py-1 text-xs font-medium text-emerald-200;
+        @apply inline-flex items-center gap-1 rounded-3xl border border-emerald-800 bg-emerald-900 px-2.5 py-1 text-xs font-medium text-emerald-200;
     }
 
     .badge-success {
-        @apply inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800;
+        @apply inline-flex items-center gap-1 rounded-3xl border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800;
     }
 
     .badge-warn {
-        @apply inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800;
+        @apply inline-flex items-center gap-1 rounded-3xl border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800;
     }
 
     .badge-danger {
-        @apply inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700;
+        @apply inline-flex items-center gap-1 rounded-3xl border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700;
     }
 
     /* ---------- Pagination ---------- */
@@ -278,7 +278,7 @@
 
     /* ---------- Feedback ---------- */
     .alert {
-        @apply flex items-start gap-3 rounded-lg border px-4 py-3 text-sm;
+        @apply flex items-start gap-3 rounded border px-4 py-3 text-sm;
     }
 
     .alert-error {
@@ -295,7 +295,7 @@
 
     /* ---------- Sub-navigation ---------- */
     .nav-pill {
-        @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700;
+        @apply inline-flex min-h-10 items-center justify-center gap-2 rounded px-3 py-2 text-sm font-medium text-gray-600 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700;
     }
 
     .nav-pill-active {

@@ -3,40 +3,40 @@
 {% block title %}Delete post{% endblock %}
 
 {% block content %}
-<div class="container-narrow page-body">
-    <form method="post" class="card card-pad flex w-full flex-col">
+<div class="mx-auto w-full max-w-2xl px-4 sm:px-6 py-8 sm:py-12">
+    <form method="post" class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6 flex w-full flex-col">
         {% csrf_token %}
 
         <div class="flex items-start gap-4">
-            <span class="icon-chip bg-red-50 text-red-600 ring-red-100" aria-hidden="true">
+            <span class="flex! h-11 w-11 shrink-0 items-center justify-center rounded-3xl ring-1 bg-red-50 text-red-600 ring-red-100" aria-hidden="true">
                 <i class="fas fa-trash text-base" aria-hidden="true"></i>
             </span>
             <header class="flex min-w-0 flex-col">
-                <p class="eyebrow text-red-600">Confirm deletion</p>
-                <h1 class="page-title mt-1.5">Delete post</h1>
-                <span class="accent-bar mt-3" aria-hidden="true"></span>
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-red-600">Confirm deletion</p>
+                <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5">Delete post</h1>
+                <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
             </header>
         </div>
 
-        <div class="alert alert-error mt-6">
+        <div class="flex items-start gap-3 rounded border px-4 py-3 text-sm border-red-200 bg-red-50 text-red-800 mt-6">
             <i class="fas fa-triangle-exclamation mt-0.5 shrink-0 text-red-600" aria-hidden="true"></i>
             <span>This permanently removes the post and its comments. This action cannot be undone.</span>
         </div>
 
         <dl class="mt-6 flex w-full flex-col gap-4">
             <div class="w-full">
-                <dt class="field-label">Title</dt>
+                <dt class="mb-1.5 block text-sm font-semibold text-gray-700">Title</dt>
                 <dd class="wrap-break-word text-sm font-medium text-gray-900">{{ object.title }}</dd>
             </div>
             <div class="w-full">
-                <dt class="field-label">Content</dt>
-                <dd class="max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-3 wrap-break-word whitespace-pre-line text-sm leading-6 text-gray-600">{{ object.content }}</dd>
+                <dt class="mb-1.5 block text-sm font-semibold text-gray-700">Content</dt>
+                <dd class="max-h-48 overflow-y-auto rounded border border-gray-200 bg-gray-50 px-3.5 py-3 wrap-break-word whitespace-pre-line text-sm leading-6 text-gray-600">{{ object.content }}</dd>
             </div>
         </dl>
 
         <div class="mt-8 flex w-full flex-col-reverse gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-end">
-            <a href="{% url 'forum-posts-list' %}" class="btn-secondary">Cancel</a>
-            <button type="submit" class="btn-danger">
+            <a href="{% url 'forum-posts-list' %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-gray-800 shadow-xs hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-emerald-700">Cancel</a>
+            <button type="submit" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-red-600 text-white shadow-xs hover:bg-red-700 focus-visible:outline-red-700">
                 <i class="fas fa-trash text-xs" aria-hidden="true"></i>
                 Delete post
             </button>

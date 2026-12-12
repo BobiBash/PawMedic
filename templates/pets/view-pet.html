@@ -3,26 +3,26 @@
 {% block title %}{{ object.name }}{% endblock %}
 
 {% block content %}
-<div class="container-account page-body">
+<div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-0 py-8 sm:py-12">
 
-    <a href="{% url 'pets' %}" class="link inline-flex items-center gap-2">
+    <a href="{% url 'pets' %}" class="font-medium text-emerald-700 underline-offset-2 transition-colors duration-150 hover:text-emerald-800 hover:underline inline-flex items-center gap-2">
         <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
         My pets
     </a>
 
     <header class="mt-6 flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div class="flex min-w-0 flex-col">
-            <p class="eyebrow">Pet record</p>
-            <h1 class="page-title mt-1.5 break-words">{{ object.name }}</h1>
-            <span class="accent-bar mt-3" aria-hidden="true"></span>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Pet record</p>
+            <h1 class="text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl mt-1.5 break-words">{{ object.name }}</h1>
+            <span class="block h-1 w-12 rounded-3xl bg-lime-400 mt-3" aria-hidden="true"></span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{% url 'edit-pet' object.id %}" class="btn-primary">
+            <a href="{% url 'edit-pet' object.id %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700">
                 <i class="fas fa-pen text-xs" aria-hidden="true"></i>
                 Edit pet
             </a>
-            <a href="{% url 'delete-pet' object.id %}" class="btn-danger-ghost" aria-label="Delete {{ object.name }}">
+            <a href="{% url 'delete-pet' object.id %}" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 border border-gray-300 bg-white text-red-600 hover:border-red-300 hover:bg-red-50 focus-visible:outline-red-600" aria-label="Delete {{ object.name }}">
                 <i class="fas fa-trash-can text-xs" aria-hidden="true"></i>
                 Delete
             </a>
@@ -32,9 +32,9 @@
     <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-5 lg:items-start">
 
         <div class="lg:col-span-3">
-            <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-200 bg-emerald-50 shadow-sm">
+            <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-gray-200 bg-emerald-50 shadow-sm">
                 <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                    <span class="icon-chip h-16 w-16 bg-white" aria-hidden="true">
+                    <span class="flex! shrink-0 items-center justify-center rounded-3xl text-emerald-700 ring-1 ring-emerald-100 h-16 w-16 bg-white" aria-hidden="true">
                         <i class="fas fa-paw text-xl"></i>
                     </span>
                     <span class="text-xs font-medium text-gray-600">No photo yet</span>
@@ -46,24 +46,24 @@
         </div>
 
         <div class="lg:col-span-2">
-            <div class="card card-pad">
-                <h2 class="section-title">Details</h2>
+            <div class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6">
+                <h2 class="text-lg font-semibold tracking-tight text-gray-900">Details</h2>
 
                 <dl class="mt-5 grid grid-cols-1 gap-x-6 gap-y-6 border-t border-gray-100 pt-5 sm:grid-cols-2">
                     <div class="min-w-0">
-                        <dt class="eyebrow">Species</dt>
+                        <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Species</dt>
                         <dd class="mt-1 break-words text-sm font-semibold text-gray-900">{{ object.species }}</dd>
                     </div>
                     <div class="min-w-0">
-                        <dt class="eyebrow">Breed</dt>
+                        <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Breed</dt>
                         <dd class="mt-1 break-words text-sm font-semibold text-gray-900">{{ object.breed }}</dd>
                     </div>
                     <div class="min-w-0">
-                        <dt class="eyebrow">Date of birth</dt>
-                        <dd class="mt-1 text-sm font-semibold tabular text-gray-900">{{ object.date_of_birth|date:"j M Y" }}</dd>
+                        <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Date of birth</dt>
+                        <dd class="mt-1 text-sm font-semibold tabular-nums text-gray-900">{{ object.date_of_birth|date:"j M Y" }}</dd>
                     </div>
                     <div class="min-w-0">
-                        <dt class="eyebrow">Owner</dt>
+                        <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Owner</dt>
                         <dd class="mt-1 break-words text-sm font-semibold text-gray-900">{{ object.owner.username }}</dd>
                     </div>
                 </dl>

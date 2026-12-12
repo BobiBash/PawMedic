@@ -12,24 +12,29 @@
 
 {% block extra_fields %}
             <div class="border-t border-gray-200 pt-5 sm:col-span-2">
-                <h2 class="section-title">Professional details</h2>
-                <p class="prose-muted mt-1">Shown on your veterinarian profile.</p>
+                <h2 class="text-lg font-semibold tracking-tight text-gray-900">Professional details</h2>
+                <p class="text-sm leading-6 text-gray-600 mt-1">Shown on your veterinarian profile.</p>
             </div>
 
             <div>
-                <label for="{{ vet_form.specialization.id_for_label }}" class="field-label">{{ vet_form.specialization.label }}</label>
+                <label for="{{ vet_form.specialization.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ vet_form.specialization.label }}</label>
                 {{ vet_form.specialization }}
                 {{ vet_form.specialization.errors }}
             </div>
 
             <div>
-                <label for="{{ vet_form.years_of_experience.id_for_label }}" class="field-label">{{ vet_form.years_of_experience.label }}</label>
+                <label for="{{ vet_form.years_of_experience.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ vet_form.years_of_experience.label }}</label>
                 {{ vet_form.years_of_experience }}
                 {{ vet_form.years_of_experience.errors }}
             </div>
+            <div>
+                <label for="{{ vet_form.address.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ vet_form.address.label }}</label>
+                {{ vet_form.address }}
+                {{ vet_form.address.errors }}
+            </div>
 
             <div class="sm:col-span-2">
-                <label for="{{ vet_form.bio.id_for_label }}" class="field-label">{{ vet_form.bio.label }}</label>
+                <label for="{{ vet_form.bio.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ vet_form.bio.label }}</label>
                 {{ vet_form.bio }}
                 {{ vet_form.bio.errors }}
             </div>
