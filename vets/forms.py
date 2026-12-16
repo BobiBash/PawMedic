@@ -1,6 +1,8 @@
 from django import forms
 from django.core.exceptions import ValidationError
 
+from accounts.forms import INPUT_CLASSES
+from accounts.models import Review
 from appointments.models import Appointment
 from pets.models import Pet
 
@@ -23,4 +25,38 @@ class VetAppointmentForm(forms.ModelForm):
                     "id": "pet-select",
                 }
             )
+        }
+
+class VetReviewForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.empty_label = None
+
+    class Meta:
+        model = Review
+        fields = ["review_body", "stars"]
+
+        choices = [
+            ("1", ""),
+            ("2", ""),
+            ("3", ""),
+            ("4", ""),
+            ("5", "")
+        ]
+
+        widgets = {
+            "review_body": forms.Textarea(
+                attrs={
+                    "class": INPUT_CLASSES,
+                    "rows": 4,
+                    "style": "resize:none",
+                    "placeholder": "Share your experience with this vet.",
+                }
+            ),
+            "stars": forms.RadioSelect(choices=choices,
+                attrs={
+                    "class": "sr-only accent-emerald-700 focus:ring-2 focus:ring-emerald-700/20",
+                }
+            ),
         }

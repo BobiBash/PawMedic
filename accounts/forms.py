@@ -83,7 +83,7 @@ class VetProfileForm(forms.ModelForm):
             ),
             "years_of_experience": forms.NumberInput(attrs={}),
             "address": forms.TextInput(attrs={
-                "autocomplete": "street-address"
+                "autocomplete": "off",
             }),
         }
 

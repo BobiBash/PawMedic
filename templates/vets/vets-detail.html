@@ -19,7 +19,7 @@
     <div class="mt-8 grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-3">
 
         <!-- Left: profile and supporting information -->
-        <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
+        <div class="flex min-w-0 flex-col gap-10 lg:col-span-2">
 
             <section class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6" aria-labelledby="profile-heading">
                 <h2 id="profile-heading" class="sr-only">Profile</h2>
@@ -42,6 +42,16 @@
                                 <span class="tabular-nums">{{ vet.years_of_experience }} year{{ vet.years_of_experience|pluralize }} of experience</span>
                             </span>
                         </div>
+
+                        <p class="mt-3 flex items-center gap-1.5 text-sm leading-6 text-gray-600">
+                            {% if avg_rating %}
+                                <i class="fas fa-star text-amber-500" aria-hidden="true"></i>
+                                <span class="font-semibold tabular-nums text-gray-900">{{ avg_rating|floatformat:1 }}</span>
+                                <span class="text-gray-500">out of 5</span>
+                            {% else %}
+                                No reviews yet
+                            {% endif %}
+                        </p>
 
                         <form method="post" action="{% url 'add-favoriteVet' pk=vet.pk %}" class="mt-4">
                             {% csrf_token %}
@@ -91,6 +101,62 @@
                 </ol>
             </section>
 
+            <section class="rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6" aria-labelledby="review-heading">
+                <h2 id="review-heading" class="text-lg font-semibold tracking-tight text-gray-900">Leave a review</h2>
+                <p class="text-sm leading-6 text-gray-600 mt-1">Share your experience to help other pet owners choose a vet.</p>
+
+                <form method="post" action="{% url 'vets-detail' slug=vet.slug pk=vet.pk %}" class="mt-5 flex flex-col gap-5">
+                    {% csrf_token %}
+                    <div>
+                        <label for="{{ form.review_body.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">Your review</label>
+                        {{ form.review_body }}
+                        {{ form.review_body.errors }}
+                    </div>
+
+                    <fieldset>
+                        <legend class="mb-1.5 block text-sm font-semibold text-gray-700">Rating</legend>
+                        <div class="flex items-center">
+                            {% for radio in form.stars %}
+                                <label for="{{ radio.id_for_label }}" class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded text-3xl leading-none text-gray-300 transition-colors duration-150 hover:text-gray-400 has-checked:text-amber-500 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-emerald-700 [&:has(~label_input:checked)]:text-amber-500">
+                                    {{ radio.tag }}
+                                    <span class="sr-only">{{ forloop.counter }} star{{ forloop.counter|pluralize }}</span>
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                </label>
+                            {% endfor %}
+                        </div>
+                        {{ form.stars.errors }}
+                    </fieldset>
+
+                    <button type="submit" class="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 bg-lime-300 text-emerald-950 shadow-xs hover:bg-lime-200 focus-visible:outline-emerald-700 self-start w-full sm:w-auto">Post review</button>
+                </form>
+            </section>
+
+            <section class="mt-10 rounded-lg border border-gray-200 bg-white shadow-xs p-5 sm:p-6" aria-labelledby="reviews-heading">
+                <h2 id="reviews-heading" class="text-lg font-semibold tracking-tight text-gray-900">Reviews</h2>
+                {% if reviews %}
+                    <ul class="mt-3 divide-y divide-gray-100">
+                        {% for review in reviews %}
+                            <li class="py-4 first:pt-0 last:pb-0">
+                                <div class="flex items-start justify-between gap-4">
+                                    <p class="min-w-0 break-words text-sm font-semibold text-gray-900">{{ review.full_name }}</p>
+                                    <span class="flex shrink-0 items-center gap-0.5 text-xs text-amber-500" role="img" aria-label="{{ review.stars }} out of 5 stars">
+                                        {% for star in "12345" %}
+                                            {% if forloop.counter <= review.stars %}
+                                                <i class="fas fa-star" aria-hidden="true"></i>
+                                            {% else %}
+                                                <i class="far fa-star text-gray-300" aria-hidden="true"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </span>
+                                </div>
+                                <p class="mt-1.5 break-words text-sm leading-6 text-gray-600">{{ review.review_body }}</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-sm leading-6 text-gray-600 mt-1">No reviews yet. Be the first to share your experience.</p>
+                {% endif %}
+            </section>
         </div>
 
         <!-- Right: the booking panel -->

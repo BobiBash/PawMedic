@@ -29,7 +29,9 @@
             </div>
             <div class="sm:col-span-2">
                 <label for="{{ vet_form.address.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-gray-700">{{ vet_form.address.label }}</label>
-                {{ vet_form.address }}
+                <mapbox-address-autofill id="address-autofill" access-token="pk.eyJ1IjoiYm9iZ29uMDUwIiwiYSI6ImNteGphbWgyejBpbzQzMHNha2RkZDJnaTYifQ.dPARXbQ43-xsqwLB1L2xnA">
+                    {{ vet_form.address }}
+                </mapbox-address-autofill>
                 {{ vet_form.address.errors }}
             </div>
 
@@ -39,13 +41,4 @@
                 {{ vet_form.bio.errors }}
             </div>
 
-<script>
-  const ACCESS_TOKEN = ('{{ mapbox_token|escapejs }}')
-  window.addEventListener('load', () => {
-
-    const collection = mapboxsearch.autofill({
-      accessToken: ACCESS_TOKEN
-    })
-  })
-</script>
 {% endblock %}

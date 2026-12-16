@@ -39,11 +39,22 @@ class VetProfile(models.Model):
     photo = CloudinaryField("vet_photos", blank=True, null=True)
     is_published = models.BooleanField(default=False)
     slug = AutoSlugField(populate_from="get_fullname", unique=True)
-    address = models.CharField()
+    address = models.CharField(unique=True)
 
     def get_fullname(self):
         return f"{self.user.first_name} {self.user.last_name}"
 
+    def get_average_rating(self):
+        reviews = Review.objects.filter(vet_id=self.pk)
+        amount_of_reviews = len(reviews)
+        total_stars = 0
+        for review in reviews:
+            total_stars += review.stars
+
+        if amount_of_reviews == 0:
+            return 0
+
+        return total_stars / amount_of_reviews
 
 class FavoriteVet(models.Model):
     owner = models.ForeignKey(
@@ -55,4 +66,6 @@ class FavoriteVet(models.Model):
 class Review(models.Model):
     vet = models.ForeignKey(VetProfile, on_delete=models.CASCADE, related_name="vet_review")
     full_name = models.CharField()
+    review_body = models.TextField(max_length=300)
     stars = models.IntegerField()
+

@@ -1,4 +1,6 @@
-from vets.forms import VetAppointmentForm
+from django.db.models.aggregates import Avg
+
+from vets.forms import VetAppointmentForm, VetReviewForm
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core import serializers
 from django.core.paginator import Paginator
@@ -8,7 +10,7 @@ from django.views import View
 from django.views.generic import DetailView, ListView
 
 from accounts.choices import PawMedicUserType
-from accounts.models import VetProfile
+from accounts.models import Review, VetProfile
 from appointments.models import Appointment, AppointmentSlot
 from pets.models import Pet
 
@@ -22,8 +24,11 @@ class VetListView(LoginRequiredMixin, ListView):
     paginate_by = 9
     context_object_name = "vets"
 
+
     def get_queryset(self):
-        return VetProfile.objects.exclude(is_published=False)
+        return VetProfile.objects.exclude(is_published=False).annotate(
+            avg_rating=Avg("vet_review__stars")
+        )
 
 
 class VetPublishView(PermissionRequiredMixin, LoginRequiredMixin, View):
@@ -43,33 +48,45 @@ class VetPublishView(PermissionRequiredMixin, LoginRequiredMixin, View):
 
 
 class VetDetailView(LoginRequiredMixin, View):
-    def get(self, request, slug, pk):
-        user = request.user
+    def get_context(self, request, pk, form=None):
         vet = get_object_or_404(VetProfile, pk=pk)
-        pets = Pet.objects.filter(owner_id=user.id)
-
-        context = {
-            "user": user,
-            "pets": pets,
+        avg_rating = VetProfile.get_average_rating(vet)
+        return {
             "vet": vet,
+            "reviews": Review.objects.filter(vet_id=pk),
+            "pets": Pet.objects.filter(owner_id=request.user.id),
+            "form": form if form is not None else VetReviewForm(),
+            "avg_rating": avg_rating,
         }
 
-        return render(request, "vets/vets-detail.html", context)
+    def get(self, request, slug, pk):
+        return render(request, "vets/vets-detail.html", self.get_context(request, pk))
 
+    def post(self, request, slug, pk):
+        form = VetReviewForm(request.POST, request.FILES)
+        if form.is_valid():
+            vet = get_object_or_404(VetProfile, pk=pk)
+            review = form.save(commit=False)
+            review.full_name = VetProfile.get_fullname(vet)
+            review.vet_id = vet.pk
+            review.save()
+
+            return redirect("vets-detail", slug=vet.slug, pk=vet.pk)
+
+        return render(request, "vets/vets-detail.html", self.get_context(request, pk, form))
 
 class VetSearchView(LoginRequiredMixin, View):
     def get(self, request):
         query = request.GET.get("search", "")
-        print(query)
         vets_found = VetProfile.objects.filter(
             Q(user__first_name__icontains=query) | Q(user__last_name__icontains=query)
         ).exclude(is_published=False)
+
 
         paginator = Paginator(vets_found, 9)
         page_number = request.GET.get("page")
         page_obj = paginator.get_page(page_number)
         context = {
-            "query": query,
             "vets": vets_found,
             "page_obj": page_obj,
         }
@@ -92,7 +109,6 @@ class AppointmentView(LoginRequiredMixin, View):
             "pets": pets,
             "form": form
         }
-        print(form)
 
         return render(request, "vets/vet-confirm_appointment.html", context)
 
@@ -118,5 +134,4 @@ class AppointmentView(LoginRequiredMixin, View):
             "pets": pets,
             "form": form
         }
-        print(form)
         return render(request, "vets/vet-confirm_appointment.html", context)

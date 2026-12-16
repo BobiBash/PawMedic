@@ -18,7 +18,7 @@ import os
 from .choices import PawMedicUserType
 from .forms import LoginForm, RegistrationForm, VetProfileForm
 from .mixins import AnonymousRequiredMixin
-from .models import EmailConfirmation, FavoriteVet, VetProfile
+from .models import EmailConfirmation, FavoriteVet, Review, VetProfile
 
 # Create your views here.
 
@@ -69,16 +69,24 @@ class RegisterVetView(View):
     def get(self, request):
         user_form = RegistrationForm(role=PawMedicUserType.VET)
         vet_form = VetProfileForm()
-        load_dotenv()
-        mapbox_token = os.getenv("MAPBOX_USAGE_TOKEN")
-        context = {"form": user_form, "vet_form": vet_form, "mapbox_token": mapbox_token}
+        context = {
+            "form": user_form,
+            "vet_form": vet_form,
+            "mapbox_token": os.getenv("MAPBOX_USAGE_TOKEN"),
+        }
         return render(request, self.template_name, context)
 
     def post(self, request):
+        # Mapbox Search JS renames the address input to "address address-search";
+        # map it back so the form field binds.
+        data = request.POST.copy()
+        if "address" not in data and "address address-search" in data:
+            data["address"] = data["address address-search"]
+
         user_form = RegistrationForm(
-            request.POST, request.FILES, role=PawMedicUserType.VET
+            data, request.FILES, role=PawMedicUserType.VET
         )
-        vet_form = VetProfileForm(request.POST, request.FILES)
+        vet_form = VetProfileForm(data, request.FILES)
 
         if user_form.is_valid() and vet_form.is_valid():
             user = user_form.save(commit=False)
@@ -124,7 +132,6 @@ class UserProfileView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         user = self.request.user
-        print(user, user.email, user.role)
         context["profile"] = user
         return context
 
@@ -205,3 +212,6 @@ class VetFavoritedBy(LoginRequiredMixin, ListView):
     model = FavoriteVet
     template_name = "accounts/favorited_by.html"
     paginate_by = 10
+
+
+        

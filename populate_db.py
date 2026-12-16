@@ -100,6 +100,29 @@ def create_vet_users():
         "Robinson",
     ]
 
+    addresses = [
+        "address 1",
+        "address 2",
+        "address 3",
+        "address 4",
+        "address 5",
+        "address 6",
+        "address 7",
+        "address 8",
+        "address 9",
+        "address 10",
+        "address 11",
+        "address 12",
+        "address 13",
+        "address 14",
+        "address 15",
+        "address 16",
+        "address 17",
+        "address 18",
+        "address 19",
+        "address 20",
+    ]
+
     created_users = []
 
     for i in range(1, 21):
@@ -136,6 +159,7 @@ def create_vet_users():
                 specialization=random.choice(specializations),
                 years_of_experience=random.randint(1, 30),
                 bio=f"Dr. {first_name} {last_name} is a dedicated veterinarian with expertise in their field. They have a passion for animal welfare and providing the best care possible.",
+                address=random.choice(addresses),
                 is_published=True,
             )
 
